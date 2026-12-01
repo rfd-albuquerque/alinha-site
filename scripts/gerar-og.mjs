@@ -29,8 +29,7 @@ if (!navegador) {
 
 const config = JSON.parse(readFileSync(join(RAIZ, 'config.json'), 'utf8'));
 const textos = JSON.parse(readFileSync(join(RAIZ, 'src/textos.json'), 'utf8'));
-const complemento = config.nome_completo.split(' — ')[1] || '';
-const dados = { site: config, t: textos, complemento, marca_css: pathToFileURL(join(RAIZ, 'css/marca.css')).href };
+const dados = { site: config, t: textos, marca_css: pathToFileURL(join(RAIZ, 'css/marca.css')).href };
 const html = renderizar(compilar(readFileSync(join(RAIZ, 'src/og.html'), 'utf8'), 'og.html'), [dados], { origem: 'og.html', parcial: () => [] });
 
 const pasta = mkdtempSync(join(tmpdir(), 'og-'));

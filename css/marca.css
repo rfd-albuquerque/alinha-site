@@ -1,46 +1,55 @@
 /*
-  Identidade PROVISÓRIA (nome provisório "Alinha").
-  Cores e fontes vivem SÓ aqui. Para aplicar a identidade final, troque os valores
-  abaixo, confira o contraste (docs/pendencias-pagina.md) e rode node scripts/gerar.mjs
-  para atualizar a versão do arquivo nas páginas.
-  Fontes do sistema: nenhuma fonte é baixada.
+  Identidade FINAL — Alinha Processos e Sistemas (paleta Ameixa e Sol, 01/12/2026).
+  Cores e fontes vivem SÓ aqui. Depois de alterar, rode node scripts/contraste.mjs
+  e node scripts/gerar.mjs. Guia da marca: docs/identidade-visual.md.
+  Fonte: Montserrat (SIL OFL 1.1), hospedada no próprio site, em fontes/.
 */
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fontes/montserrat-latin-400-700.woff") format("woff");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Fundos */
-  --cor-fundo: #f7f5f0;          /* papel quente */
+  --cor-fundo: #f7f5f8;          /* névoa */
   --cor-superficie: #ffffff;
-  --cor-superficie-suave: #ecf2ef;
-  --cor-linha: #d9d4ca;
-  --cor-borda-campo: #77818b;    /* borda de campo de formulário: mínimo 3:1 */
+  --cor-superficie-suave: #efeaf3;
+  --cor-linha: #ddd6e3;
+  --cor-borda-campo: #6f6580;    /* borda de campo de formulário: mínimo 3:1 */
 
   /* Texto */
-  --cor-texto: #17222b;
-  --cor-texto-suave: #4b5864;
+  --cor-texto: #22172c;
+  --cor-texto-suave: #5e5468;
 
   /* Marca */
-  --cor-marca: #0e5a52;          /* petróleo */
-  --cor-marca-forte: #0a443e;
-  --cor-marca-suave: #d7e8e3;
+  --cor-marca: #2d1e3a;          /* ameixa */
+  --cor-marca-forte: #1e1428;
+  --cor-marca-suave: #eae3f0;
   --cor-sobre-marca: #ffffff;
-  --cor-destaque: #a85a17;       /* cobre: detalhes e marcadores */
+  --cor-destaque: #8a5a00;       /* ouro queimado: texto e detalhes sobre fundo claro */
+  --cor-sol: #f2b731;            /* sol: só sobre ameixa (fundo escuro) e em botões com texto ameixa */
+  --cor-ouro-logo: #a0700a;      /* losango do logo sobre fundo claro (elemento gráfico) */
 
   /* Faixa escura */
-  --cor-escuro: #10302c;
-  --cor-escuro-2: #17413c;
-  --cor-sobre-escuro: #eef4f1;
-  --cor-sobre-escuro-suave: #b8ccc6;
+  --cor-escuro: #2d1e3a;
+  --cor-escuro-2: #3a2a4a;
+  --cor-sobre-escuro: #f7f5f8;
+  --cor-sobre-escuro-suave: #cfc6da;
 
   /* Fases do método */
-  --fase-1: #0e5a52;
-  --fase-2: #a85a17;
-  --fase-3: #3a5a8c;
-  --fase-4: #3f6e2f;
+  --fase-1: #2d1e3a;
+  --fase-2: #8a5a00;
+  --fase-3: #4f3f7e;
+  --fase-4: #36604e;
 
   /* Estados */
   --cor-erro: #b42318;
-  --cor-foco: #a85a17;
+  --cor-foco: #8a5a00;
 
   /* Tipografia */
   --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --fonte-titulo: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, "Noto Serif", serif;
+  --fonte-titulo: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }

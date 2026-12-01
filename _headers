@@ -9,6 +9,10 @@
   Cross-Origin-Opener-Policy: same-origin
   Strict-Transport-Security: max-age=31536000
 
+# A fonte não muda de conteúdo sem mudar de nome: pode ficar em cache por um ano.
+/fontes/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # Arquivos internos do repositório: não precisam ser lidos por ninguém no site.
 /config.json
   X-Robots-Tag: noindex
