@@ -24,7 +24,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fontes/montserrat-latin-400-700.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/css/marca.css?v=5a16d4d4">
-  <link rel="stylesheet" href="/css/estilo.css?v=06538cb7">
+  <link rel="stylesheet" href="/css/estilo.css?v=7a2cd421">
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Alinha Processos e Sistemas","slogan":"Do papel ao sistema","description":"Consultoria em gestão de processos para pequenas e médias empresas: mapeamento, POPs, treinamento de equipes e sistemas sob medida, conduzidos com a diretoria.","url":"https://alinha-processos.pages.dev/","image":"https://alinha-processos.pages.dev/og.png","telephone":"+5581991239087","address":{"@type":"PostalAddress","addressLocality":"Caruaru","addressRegion":"PE","addressCountry":"BR"},"inLanguage":"pt-BR"}</script>
   <script src="/js/formulario.js?v=0380f071" defer></script>
@@ -362,18 +362,18 @@
           <div class="campo">
             <label for="campo-nome">Seu nome</label>
             <input id="campo-nome" type="text" autocomplete="name" maxlength="80" required aria-describedby="erro-nome">
-            <p class="campo__erro" id="erro-nome" hidden></p>
+            <p class="campo__erro" id="erro-nome" aria-live="polite" hidden></p>
           </div>
           <div class="campo">
             <label for="campo-empresa">Empresa</label>
             <input id="campo-empresa" type="text" autocomplete="organization" maxlength="100" required aria-describedby="erro-empresa">
-            <p class="campo__erro" id="erro-empresa" hidden></p>
+            <p class="campo__erro" id="erro-empresa" aria-live="polite" hidden></p>
           </div>
           <div class="campo">
             <label for="campo-necessidade">O que você precisa organizar?</label>
             <textarea id="campo-necessidade" rows="4" maxlength="500" required aria-describedby="dica-necessidade erro-necessidade"></textarea>
             <p class="campo__dica" id="dica-necessidade">Por exemplo: o setor de compras, a entrada de novos funcionários, o controle de estoque.</p>
-            <p class="campo__erro" id="erro-necessidade" hidden></p>
+            <p class="campo__erro" id="erro-necessidade" aria-live="polite" hidden></p>
           </div>
           <button class="botao botao--primario botao--largo" type="submit"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>Abrir no WhatsApp</button>
           <p class="formulario__aviso">Nada fica guardado nesta página. O WhatsApp abre com a mensagem pronta, e você decide se envia.</p>
@@ -385,7 +385,7 @@
   <footer class="rodape">
     <div class="envoltorio rodape__grade">
       <div class="rodape__marca">
-        <img class="rodape__logo" src="/img/marca/alinha-horizontal-escuro.svg" alt="Alinha Processos e Sistemas" width="224" height="64">
+        <img class="rodape__logo" src="/img/marca/alinha-horizontal-escuro.svg" alt="Alinha Processos e Sistemas" width="224" height="64" loading="lazy">
         <p class="rodape__assinatura">por Rafael Albuquerque</p>
         <p>Do papel ao sistema</p>
         <p>Caruaru-PE</p>
@@ -398,7 +398,7 @@
         
         <li><a href="/privacidade">Privacidade</a></li>
       </ul>
-      <p class="rodape__direitos">© 2026 Alinha Processos e Sistemas</p>
+      <p class="rodape__direitos">© 2026 <span translate="no">Alinha Processos e Sistemas</span></p>
     </div>
   </footer>
 

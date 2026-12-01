@@ -119,6 +119,8 @@ try {
       new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
       document.addEventListener('securitypolicyviolation', (e) => window.__violacoes.push(e.violatedDirective + ' ' + e.blockedURI));` });
     await aba.abrir(`${BASE}/`);
+    // Rola até o fim e volta, para carregar o que é preguiçoso (logo do rodapé).
+    await aba.avaliar(`(async () => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, document.body.scrollHeight); await new Promise(r => setTimeout(r, 700)); scrollTo(0, 0); await new Promise(r => setTimeout(r, 300)); document.documentElement.style.scrollBehavior = ''; })()`);
     const medidas = await aba.avaliar(`({
       cls: Number(window.__cls.toFixed(4)),
       violacoesCsp: window.__violacoes,

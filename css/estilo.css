@@ -2,7 +2,7 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
 body {
   margin: 0;
   background: var(--cor-fundo);
@@ -349,7 +349,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .rodape__dados { margin: 0; padding: 0; list-style: none; }
 .rodape__dados li { margin-bottom: 0.25rem; }
 .rodape a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--cor-sobre-escuro); }
-.rodape a:hover { color: var(--cor-sobre-escuro); }
+.rodape a:hover { color: var(--cor-sol); }
 .rodape__direitos { grid-column: 1 / -1; max-width: none; padding-top: 1.5rem; border-top: 1px solid var(--cor-linha-escura); font-size: 0.85rem; }
 @media (min-width: 48rem) { .rodape__grade { grid-template-columns: 2fr 1fr; } }
 

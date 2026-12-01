@@ -17,18 +17,18 @@
           <div class="campo">
             <label for="campo-nome">{{t.final.campo_nome}}</label>
             <input id="campo-nome" type="text" autocomplete="name" maxlength="80" required aria-describedby="erro-nome">
-            <p class="campo__erro" id="erro-nome" hidden></p>
+            <p class="campo__erro" id="erro-nome" aria-live="polite" hidden></p>
           </div>
           <div class="campo">
             <label for="campo-empresa">{{t.final.campo_empresa}}</label>
             <input id="campo-empresa" type="text" autocomplete="organization" maxlength="100" required aria-describedby="erro-empresa">
-            <p class="campo__erro" id="erro-empresa" hidden></p>
+            <p class="campo__erro" id="erro-empresa" aria-live="polite" hidden></p>
           </div>
           <div class="campo">
             <label for="campo-necessidade">{{t.final.campo_necessidade}}</label>
             <textarea id="campo-necessidade" rows="4" maxlength="500" required aria-describedby="dica-necessidade erro-necessidade"></textarea>
             <p class="campo__dica" id="dica-necessidade">{{t.final.dica_necessidade}}</p>
-            <p class="campo__erro" id="erro-necessidade" hidden></p>
+            <p class="campo__erro" id="erro-necessidade" aria-live="polite" hidden></p>
           </div>
           <button class="botao botao--primario botao--largo" type="submit"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>{{t.final.botao_formulario}}</button>
           <p class="formulario__aviso">{{t.final.aviso_formulario}}</p>
