@@ -125,6 +125,7 @@ try {
       cls: Number(window.__cls.toFixed(4)),
       violacoesCsp: window.__violacoes,
       fonteMontserrat: [...document.fonts].filter(f => f.family.includes('Montserrat')).map(f => f.status),
+      foraDasDuasFamilias: [...document.querySelectorAll('body *')].filter(e => !/^"?(system-ui|Montserrat)/.test(getComputedStyle(e).fontFamily)).map(e => e.tagName + '.' + (e.getAttribute('class') || '') + ': ' + getComputedStyle(e).fontFamily.slice(0, 30)),
       familias: [...new Set([...document.querySelectorAll('body *')].map(e => getComputedStyle(e).fontFamily.split(',')[0].replace(/"/g, '')))],
       logos: [...document.querySelectorAll('img[src*="/img/marca/"]')].map(i => { const r = i.getBoundingClientRect(); return { src: i.getAttribute('src'), l: Math.round(r.width * 10) / 10, a: Math.round(r.height * 10) / 10, ok: i.complete && i.naturalWidth > 0 }; }),
       cabecalho: (() => { const m = document.querySelector('.marca').getBoundingClientRect(); const c = document.querySelector('.menu__contato').getBoundingClientRect(); const h = document.querySelector('.cabecalho').getBoundingClientRect(); return { folgaHorizontal: Math.round(c.left - m.right), alturaCabecalho: Math.round(h.height), direitaContato: Math.round(c.right) }; })(),

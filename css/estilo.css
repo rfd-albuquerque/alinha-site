@@ -152,17 +152,20 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   background-color: var(--cor-escuro);
 }
 /* Diagrama discreto: fica nas margens de cima e de baixo, fora do texto e do logo. */
-.secao--escura::before, .secao--escura::after, .rodape::before {
+.secao--escura::before, .secao--escura::after {
   content: ""; position: absolute; right: 0; left: 0; z-index: -1; height: 3.5rem; pointer-events: none;
   background: url("../img/marca/padrao-bpmn.svg#faixa") right center / 26.25rem 3.5rem no-repeat;
 }
 .secao--escura::before { top: 0.25rem; }
 .secao--escura::after { bottom: 0.25rem; background-image: url("../img/marca/padrao-bpmn.svg#caminho"); }
-.rodape::before { top: 0; height: 2.75rem; background-size: 20.625rem 2.75rem; }
 @media (min-width: 60rem) {
   .secao--escura::before, .secao--escura::after { height: 4.5rem; background-size: 33.75rem 4.5rem; }
   .secao--escura::before { left: 40%; }
-  .rodape::before { left: 45%; }
+  /* No rodapé, só em telas largas: no celular invadiria a área de proteção do logo. */
+  .rodape::before {
+    content: ""; position: absolute; top: 0; right: 0; left: 45%; z-index: -1; height: 2.75rem; pointer-events: none;
+    background: url("../img/marca/padrao-bpmn.svg#faixa") right center / 20.625rem 2.75rem no-repeat;
+  }
 }
 
 /* Problema */
