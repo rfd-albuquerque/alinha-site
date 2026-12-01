@@ -32,7 +32,7 @@ const PARES = [
   ['cor-marca', 'cor-superficie', 'frase de fecho do problema', 4.5],
   ['cor-marca', 'cor-marca-suave', 'ícones dos serviços', 3],
   ['cor-destaque', 'cor-fundo', 'rótulo do topo (texto pequeno)', 4.5],
-  ['cor-sobre-marca', 'cor-destaque', 'teto dos pilares e etapa 5', 4.5],
+  ['cor-marca', 'cor-sol', 'texto ameixa no teto dos pilares (Sol)', 4.5],
   ['cor-sobre-escuro', 'cor-escuro', 'texto na faixa escura', 4.5],
   ['cor-sobre-escuro-suave', 'cor-escuro', 'texto secundário na faixa escura', 4.5],
   ['cor-sobre-escuro', 'cor-escuro-2', 'título dos pilares', 4.5],
@@ -45,8 +45,22 @@ const PARES = [
   ['cor-foco', 'cor-fundo', 'contorno de foco', 3],
   ['cor-foco', 'cor-superficie', 'contorno de foco em cartões', 3],
   ['cor-foco', 'cor-superficie-suave', 'contorno de foco na chamada final', 3],
-  ['cor-sobre-escuro', 'cor-escuro', 'contorno de foco na faixa escura', 3],
+  ['cor-sol', 'cor-escuro', 'Sol sobre ameixa: foco e barra na faixa escura', 3],
+  ['cor-sol', 'cor-marca', 'detalhe em Sol nos ícones sobre ameixa', 3],
+  ['cor-sol', 'cor-escuro-claro', 'foco em Sol no trecho mais claro do degradê', 3],
+  ['cor-sobre-escuro', 'cor-escuro-claro', 'texto no trecho mais claro do degradê', 4.5],
+  ['cor-sobre-escuro-suave', 'cor-escuro-claro', 'texto secundário (lavanda) no trecho mais claro', 4.5],
+  ['cor-sobre-escuro-suave', 'brilho', 'lavanda sob o brilho Sol (pior caso)', 4.5],
+  ['cor-sobre-escuro-suave', 'cor-escuro-fundo', 'lavanda no fim do degradê', 4.5],
+  ['cor-destaque', 'cor-superficie', 'ouro queimado em cartões', 4.5],
+  ['cor-destaque', 'cor-superficie-suave', 'barra de destaque na chamada final', 3],
+  ['cor-ouro-logo', 'cor-fundo', 'losango do logo sobre névoa', 3],
 ];
+
+// Pior caso do brilho: 10% de Sol (marca.css, --cor-brilho) sobre o ameixa claro do degradê.
+if (cores['cor-sol'] && cores['cor-escuro-claro']) {
+  cores.brilho = '#' + [1, 3, 5].map((i) => Math.round(0.1 * parseInt(cores['cor-sol'].slice(i, i + 2), 16) + 0.9 * parseInt(cores['cor-escuro-claro'].slice(i, i + 2), 16)).toString(16).padStart(2, '0')).join('');
+}
 
 let falhas = 0;
 for (const [frente, fundo, uso, minimo] of PARES) {

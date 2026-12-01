@@ -1,7 +1,7 @@
 /*
   Identidade FINAL — Alinha Processos e Sistemas (paleta Ameixa e Sol, 01/12/2026).
   Cores e fontes vivem SÓ aqui. Depois de alterar, rode node scripts/contraste.mjs
-  e node scripts/gerar.mjs. Guia da marca: docs/identidade-visual.md.
+  e node scripts/gerar.mjs. O guia da marca fica fora deste repositório.
   Fonte: Montserrat (SIL OFL 1.1), hospedada no próprio site, em fontes/.
 */
 @font-face {
@@ -52,4 +52,21 @@
   /* Tipografia */
   --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --fonte-titulo: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- Complementos do site (derivados da paleta do guia) ---------- */
+:root {
+  /* Degradê tonal das faixas escuras: do ameixa claro ao quase preto */
+  --cor-escuro-claro: #46325c;
+  --cor-escuro-fundo: #1a1024;
+
+  /* Transparências */
+  --cor-brilho: color-mix(in srgb, var(--cor-sol) 10%, transparent);
+  --cor-brilho-fim: color-mix(in srgb, var(--cor-sol) 0%, transparent);
+  --cor-sombra: color-mix(in srgb, var(--cor-escuro-fundo) 45%, transparent);
+  --cor-linha-escura: color-mix(in srgb, var(--cor-sobre-marca) 15%, transparent);
+  --cor-estria: color-mix(in srgb, var(--cor-sobre-marca) 7%, transparent);
+
+  /* Cantos: 12 px só em cartões e painéis. Botões, campos e etiquetas são retos. */
+  --raio-painel: 0.75rem;
 }
