@@ -42,11 +42,11 @@
   },
   "impacto": {
     "_leia": "Fonte: conteudo/secao-impacto-sem-processos.md. Trechos copiados exatamente como publicados (no máximo 20 palavras; o gerador recusa mais). Só os cards com exibir: true aparecem. \"ler\" é o texto do link (com o artigo certo). Citações e uso dos nomes dos veículos entram na revisão do advogado.",
-    "titulo": "O que acontece quando a empresa não tem processos definidos",
-    "introducao": "Não sou eu quem diz. Veja o que pesquisas e especialistas publicados na imprensa apontam, e onde o meu trabalho entra em cada caso.",
-    "nota": "Trechos curtos citados com a fonte. Clique no nome do veículo para ler a matéria completa.",
-    "fecho": "Se algum desses pontos parece familiar, vale uma conversa.",
-    "botao": "Falar no WhatsApp",
+    "titulo": "O custo de operar sem processos definidos",
+    "introducao": "Veja o que pesquisas e especialistas publicados na imprensa apontam, e onde o meu trabalho entra em cada caso.",
+    "nota": "As citações são de publicações externas. Acesse a fonte indicada em cada card para ler o conteúdo original.",
+    "fecho": "Se você reconhece algum desses desafios na sua empresa, o primeiro passo é entender como a operação funciona hoje e definir, junto à direção, o que precisa mudar.",
+    "botao": "Conversar comigo",
     "rotulo_atuacao": "Como atuo nesse ponto",
     "nova_aba": "(abre em nova aba)",
     "cards": [
@@ -59,7 +59,7 @@
         "titulo_materia": "Seis em cada dez empresas no Brasil não sobrevivem após cinco anos; má gestão do negócio é uma das causas",
         "data": "31/03/2025",
         "url": "https://www.diariodepernambuco.com.br/amp/noticia/economia/2025/03/seis-em-cada-dez-empresas-no-brasil-nao-sobrevivem-apos-cinco-anos.html",
-        "explicacao": "A má gestão aparece entre as causas de fechamento. Organizar a operação, com cada setor sabendo o que fazer e em que ordem, é a base do meu trabalho: começa pelo diagnóstico de como a empresa funciona hoje.",
+        "explicacao": "Organizar a operação começa por compreender como a empresa funciona hoje. A partir do diagnóstico, apresento os pontos críticos à direção para que possamos definir as prioridades de melhoria.",
         "exibir": false
       },
       {
@@ -71,7 +71,7 @@
         "titulo_materia": "O custo invisível da falta de processos: quanto sua empresa perde sem perceber?",
         "data": "15/09/2026",
         "url": "https://abes.org.br/o-custo-invisivel-da-falta-de-processos-quanto-sua-empresa-perde-sem-perceber/",
-        "explicacao": "Retrabalho, tempo perdido e decisão no improviso não aparecem no balanço, mas pesam no resultado. No mapeamento, esses pontos ficam visíveis no fluxo, e a direção decide o que mudar primeiro.",
+        "explicacao": "Mapeio a rotina de trabalho para identificar gargalos, atividades duplicadas e desperdícios de tempo. Com esse diagnóstico, a diretoria pode definir quais mudanças devem ser priorizadas.",
         "exibir": true
       },
       {
@@ -83,7 +83,7 @@
         "titulo_materia": "Mapeamento de Processos: o pilar invisível que sustenta o crescimento dos empreendedores",
         "data": "11/03/2026",
         "url": "https://www.serasaexperian.com.br/conteudos/planilha-de-mapeamento-de-processos/",
-        "explicacao": "Quando cada pessoa faz de um jeito, o resultado muda conforme quem está no turno. Os POPs e o treinamento colocam a equipe no mesmo padrão, e o padrão pode ser melhorado com o tempo.",
+        "explicacao": "Defino, com a empresa, como cada atividade deve ser executada, quem é responsável e quais critérios devem ser seguidos. Registro esse padrão em procedimentos operacionais (POPs) e preparo a equipe para aplicá-lo.",
         "exibir": true
       },
       {
@@ -92,10 +92,10 @@
         "autor": "Cleiton Celini e Gledson Alves",
         "veiculo": "Contábeis",
         "ler": "Ler no Contábeis",
-        "titulo_materia": "Concentração do conhecimento: riscos e como evitar",
+        "titulo_materia": "Concentração do conhecimento e continuidade das empresas",
         "data": "30/07/2026",
         "url": "https://www.contabeis.com.br/artigos/78425/concentracao-do-conhecimento-riscos-e-como-evitar/",
-        "explicacao": "Férias, saída de um funcionário ou uma promoção não deveriam parar a operação. Documentar os processos transforma o que está na memória de alguém em conhecimento da empresa.",
+        "explicacao": "Transformo o conhecimento das pessoas em conhecimento da empresa, registrando rotinas, orientações e critérios de decisão. Assim, a organização passa a contar com uma base para treinamento, substituições e continuidade das atividades.",
         "exibir": true
       },
       {
@@ -104,34 +104,34 @@
         "autor": "Cleiton Celini e Gledson Alves",
         "veiculo": "Contábeis",
         "ler": "Ler no Contábeis",
-        "titulo_materia": "Desorganização empresarial: o custo invisível e como evitar",
+        "titulo_materia": "O custo invisível da desorganização nas pequenas empresas",
         "data": "28/07/2026",
         "url": "https://www.contabeis.com.br/artigos/78355/desorganizacao-empresarial-o-custo-invisivel-e-como-evitar/",
-        "explicacao": "O fluxo desenhado mostra onde uma área entrega para a outra. É nesses pontos de passagem que o sistema sob medida ajuda: a informação segue junto com a tarefa, sem depender de recado.",
+        "explicacao": "Mapeio os processos de ponta a ponta, definindo o que cada setor recebe, executa e entrega ao próximo. Quando necessário, desenvolvo sistemas e automações para integrar essas etapas e registrar as informações ao longo do fluxo.",
         "exibir": true
       },
       {
         "rotulo": "Processos estruturados",
         "trecho": "Processos bem estruturados reduzem custos, aumentam a produtividade e melhoram a satisfação dos clientes.",
-        "autor": "",
+        "autor": "nIA Bot e Diandra Guedes",
         "veiculo": "Exame",
         "ler": "Ler na Exame",
         "titulo_materia": "7 maneiras de melhorar a eficiência em processos empresariais",
-        "data": "",
+        "data": "24/02/2025",
         "url": "https://exame.com/carreira/guia-de-carreira/7-maneiras-de-melhorar-a-eficiencia-em-processos-empresariais/",
-        "explicacao": "Estruturar não é criar burocracia. Eu desenho o processo com quem faz o trabalho, a direção aprova, e o sistema e a equipe treinada levam isso para a rotina.",
+        "explicacao": "Primeiro, desenho o processo que a empresa precisa; depois da aprovação da direção, desenvolvo as ferramentas necessárias, documento as rotinas e preparo a equipe. A tecnologia deve servir ao processo, e não o contrário.",
         "exibir": false
       },
       {
         "rotulo": "Fluxo de trabalho",
         "trecho": "Um fluxo de trabalho bem estruturado reduz falhas, evita retrabalho e aumenta a produtividade",
-        "autor": "",
+        "autor": "nIA Bot e Luanda Moraes",
         "veiculo": "Exame",
         "ler": "Ler na Exame",
         "titulo_materia": "Como melhorar a gestão do fluxo de trabalho em sua equipe",
-        "data": "",
+        "data": "28/03/2025",
         "url": "https://exame.com/carreira/guia-de-carreira/como-melhorar-a-gestao-do-fluxo-de-trabalho-em-sua-equipe/",
-        "explicacao": "Retrabalho costuma nascer de um passo mal definido. O desenho do fluxo mostra onde o trabalho volta e por quê.",
+        "explicacao": "Analiso onde o trabalho precisa voltar, por que a falha ocorre e quais controles podem evitá-la. A partir disso, proponho um fluxo mais claro, com responsabilidades e critérios de execução definidos.",
         "exibir": false
       }
     ]

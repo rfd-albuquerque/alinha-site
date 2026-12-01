@@ -304,7 +304,12 @@ test('o nome completo vem no título, no og:site_name, no rodapé e no JSON-LD; 
   const ld = JSON.parse(idx.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(ld.name, completo);
   assert.doesNotMatch(JSON.stringify(ld), /pequenas|médias|\bPMEs?\b|audience|porte/i);
-  assert.doesNotMatch(JSON.stringify(textosBase()) + JSON.stringify(configBase()), PORTE);
+  // Textos da Alinha. Os títulos das matérias citadas (impacto.cards[].titulo_materia) são metadados de terceiros,
+  // não aparecem na página e ficam como publicados (um deles fala em "pequenas empresas").
+  const textosAlinha = textosBase();
+  textosAlinha.impacto.cards.forEach((c) => { delete c.titulo_materia; });
+  assert.doesNotMatch(JSON.stringify(textosAlinha) + JSON.stringify(configBase()), PORTE);
+  assert.doesNotMatch(saida['index.html'], /titulo_materia|Concentração do conhecimento e continuidade/, 'título da matéria não é renderizado');
   // O Rafael não aparece no rodapé; a identificação do responsável fica só no aviso de privacidade.
   assert.doesNotMatch(saida['index.html'], /<footer[\s\S]*Rafael[\s\S]*<\/footer>/);
   assert.doesNotMatch(saida['404.html'], /<footer[\s\S]*Rafael[\s\S]*<\/footer>/);
@@ -360,7 +365,7 @@ test('impacto: seção entre problema e serviços, só os cards com exibir: true
   assert.deepEqual(t.cards.map((c) => c.exibir), [false, true, true, true, true, false, false]);
   const secao = secaoImpacto(html);
   assert.equal((secao.match(/<li class="citacao">/g) || []).length, 4);
-  assert.match(secao, /<h2 id="impacto-titulo">O que acontece quando a empresa não tem processos definidos<\/h2>/);
+  assert.match(secao, /<h2 id="impacto-titulo">O custo de operar sem processos definidos<\/h2>/);
   assert.ok(secao.includes(escaparTexto(t.fecho)), 'fecho como texto final');
   assert.doesNotMatch(secao, /wa\.me|botao--primario/, 'sem botão nesta seção');
   // Gerador: card oculto não aparece mesmo se mudar a ordem.

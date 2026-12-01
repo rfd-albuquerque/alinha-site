@@ -37,7 +37,8 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   padding: 0.75rem 1rem; border-radius: var(--raio-botao-pequeno);
   background: var(--cor-marca); color: var(--cor-sobre-marca); font-weight: 700;
 }
-.pular:focus { top: 1rem; color: var(--cor-sobre-marca); }
+.pular:hover, .pular:focus { color: var(--cor-sobre-marca); }
+.pular:focus { top: 1rem; }
 
 /* ---------- Botões ---------- */
 .acoes { margin: 2rem 0 0; }
@@ -331,7 +332,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .citacao__fonte { margin: 0.9rem 0 0; color: var(--cor-texto-suave); font-size: 0.9rem; }
 .citacao__link { margin: 0.2rem 0 0; }
 .citacao__link a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--cor-marca); font-size: 0.95rem; font-weight: 650; }
-.citacao__atuacao-rotulo { margin: 0.9rem 0 0.35rem; padding-top: 1.1rem; border-top: 1px solid var(--cor-linha); color: var(--cor-marca); font-size: 0.8125rem; font-weight: 700; }
+.citacao__atuacao-rotulo { max-width: none; margin: 0.9rem 0 0.35rem; padding-top: 1.1rem; border-top: 1px solid var(--cor-linha); color: var(--cor-marca); font-size: 0.8125rem; font-weight: 700; }
 .citacao__explicacao { margin: 0; color: var(--cor-texto-suave); }
 .impacto__fecho { margin-top: 2.25rem; color: var(--cor-marca); font-family: var(--fonte-titulo); font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); font-weight: 700; }
 @media (min-width: 52rem) { .impacto__cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
@@ -347,12 +348,14 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   grid-row: span 2; width: 2.75rem; height: 2.75rem; padding: 0.55rem; border-radius: var(--raio-botao-pequeno);
   background: var(--cor-marca); color: var(--cor-sobre-marca); --detalhe: var(--cor-sol);
 }
-.cartao__titulo { margin: 0.15rem 0 0.35rem; font-size: 1.1rem; }
+.cartao__titulo { margin: 0.15rem 0 0.35rem; font-size: 1.1rem; line-height: 1.25; }
 .cartao p { color: var(--cor-texto-suave); font-size: 1rem; }
 .cartao--destaque { display: block; padding: 1.75rem; border: 1.5px solid var(--cor-marca); }
 .cartao--destaque::before { content: ""; display: block; width: 4rem; height: 5px; margin-bottom: 1.5rem; background: var(--cor-destaque); }
 .cartao--destaque .cartao__icone { width: 3.5rem; height: 3.5rem; padding: 0.7rem; margin-bottom: 1.1rem; }
-.cartao--destaque .cartao__titulo { margin-bottom: 0.6rem; font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.55rem); }
+.cartao--destaque .cartao__titulo { margin-bottom: 0.6rem; font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.55rem); line-height: 1.2; }
+/* Desktop: os dois cartões em destaque reservam duas linhas de título, para os parágrafos começarem na mesma altura. */
+@media (min-width: 64rem) { .cartao--destaque .cartao__titulo { min-height: 2.4em; } }
 .cartao--destaque p { color: var(--cor-texto); font-size: 1.08rem; }
 .chamada-meio {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;
@@ -391,7 +394,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   box-shadow: inset 3px 0 0 var(--cor-linha-escura), inset -3px 0 0 var(--cor-linha-escura);
   text-align: center; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; word-break: normal;
 }
-.templo__titulo { margin: 0 0 0.6rem; color: var(--cor-sobre-escuro); font-size: 1.05rem; }
+.templo__titulo { margin: 0 0 0.6rem; color: var(--cor-sobre-escuro); font-size: 1.05rem; line-height: 1.25; }
 .templo__texto { margin: 0 auto; max-width: 28ch; color: var(--cor-sobre-escuro-suave); font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
 .templo__base { height: 0.8rem; border-bottom: 0.5rem solid var(--cor-sobre-escuro-suave); background: var(--cor-sobre-escuro); }
 @container (min-width: 27.5rem) {
@@ -436,7 +439,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   background: var(--f); color: var(--cor-sobre-marca); font-weight: 700;
   box-shadow: 0 0 0 4px var(--cor-fundo);
 }
-.etapa__titulo { margin: 0.45rem 0 0.3rem; font-family: var(--fonte-texto); font-size: 1.1rem; font-weight: 700; }
+.etapa__titulo { margin: 0.45rem 0 0.3rem; font-family: var(--fonte-texto); font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
 .etapa p { color: var(--cor-texto-suave); }
 @media (min-width: 60rem) {
   /* Telas largas: nome da fase numa coluna à esquerda, etapas à direita da linha. */
@@ -537,7 +540,11 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .campo__dica { margin: 0.4rem 0 0; color: var(--cor-texto-suave); font-size: 0.9rem; }
 .campo__erro { margin: 0.4rem 0 0; color: var(--cor-erro); font-size: 0.92rem; font-weight: 650; }
 .formulario__aviso { color: var(--cor-texto-suave); font-size: 0.88rem; }
-@media (min-width: 60rem) { .final__grade { grid-template-columns: 1fr 1fr; gap: 4.5rem; } }
+@media (min-width: 60rem) {
+  .final__grade { grid-template-columns: 1fr 1fr; gap: 4.5rem; }
+  /* O texto acompanha a rolagem abaixo do cabeçalho fixo enquanto o formulário (mais alto) passa. */
+  .final__texto { position: sticky; top: 7.5rem; }
+}
 
 /* Faixa de logos: fundo branco (o logo da AutoVip tem fundo branco opaco), cores originais, sem filtro. */
 .logos { padding-block: 2.25rem 2rem; background: var(--cor-superficie); border-top: 1px solid var(--cor-linha); }
@@ -545,11 +552,10 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .logos__titulo { margin: 0; font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem); }
 .logos__pausa {
   min-height: 2rem; min-width: 2rem; padding: 0.25rem 0.65rem;
-  border: 1px solid var(--cor-linha); border-radius: var(--raio-botao-pequeno); background: transparent;
+  border: 1px solid color-mix(in srgb, var(--cor-texto-suave) 45%, var(--cor-linha)); border-radius: var(--raio-botao-pequeno); background: transparent;
   color: var(--cor-texto-suave); font: inherit; font-size: 0.8125rem; font-weight: 400; cursor: pointer;
 }
-.logos__pausa:hover { border-color: var(--cor-texto-suave); color: var(--cor-texto); }
-.logos__pausa[hidden] { display: none; }
+.logos__pausa:hover { border-color: var(--cor-texto-suave); color: var(--cor-texto); }.logos__pausa[hidden] { display: none; }
 .logos__janela {
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, var(--cor-texto) 8%, var(--cor-texto) 92%, transparent);
@@ -602,6 +608,11 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .texto-legal h2 { margin: 2.25rem 0 0.75rem; font-size: 1.25rem; }
 .texto-legal__versao { color: var(--cor-texto-suave); }
 .texto-legal__voltar { margin-top: 2.5rem; }
+.texto-legal__voltar a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+/* Páginas curtas (404): o rodapé acompanha o fim da janela, sem faixa clara embaixo. */
+body:has(> .texto-legal) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body:has(> .texto-legal) > .texto-legal { flex: 1 0 auto; }
+body:has(> .texto-legal) > .rodape { flex: none; }
 .texto-legal ul { margin: 0 0 1rem; padding-left: 1.25rem; }
 .texto-legal li { margin-bottom: 0.35rem; }
 .texto-legal__divisor { margin: 2.5rem 0 1.5rem; border: 0; border-top: 1px solid var(--cor-linha); }
@@ -653,7 +664,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 /* Controles discretos (WCAG 2.2.2): Pausar animação e Ver de novo */
 .desenho__pausa, .exemplo__repetir {
   display: block; min-height: 2rem; min-width: 2rem; padding: 0.25rem 0.65rem;
-  border: 1px solid var(--cor-linha); border-radius: var(--raio-botao-pequeno); background: transparent;
+  border: 1px solid color-mix(in srgb, var(--cor-texto-suave) 45%, var(--cor-linha)); border-radius: var(--raio-botao-pequeno); background: transparent;
   color: var(--cor-texto-suave); font: inherit; font-size: 0.8125rem; font-weight: 400; cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
@@ -664,6 +675,8 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .exemplo__repetir { margin: 0.75rem auto 0; border-color: var(--cor-linha-escura); color: var(--cor-sobre-escuro-suave); }
 .exemplo__repetir:hover { border-color: var(--cor-sobre-escuro-suave); color: var(--cor-sobre-escuro); }
 .exemplo__painel :focus-visible { outline-color: var(--cor-sol); }
+/* Em tela de toque os controles de pausa e repetição chegam a 44 px de altura; o desenho discreto não muda. */
+@media (pointer: coarse) { .logos__pausa, .desenho__pausa, .exemplo__repetir { min-height: 2.75rem; padding-inline: 1rem; } }
 
 /* 1) Topo em ciclo de 12 s: papel parado; o fluxo se monta (0 a 45%), o sistema surge,
    tudo fica parado até 90% (5,4 s) e some suavemente até 100%, que é igual ao início (sem salto). */

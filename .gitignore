@@ -1,0 +1,6 @@
+# O Cloudflare Pages publica a raiz deste repositório (sem build).
+# Contexto de trabalho das skills de design: fica só na máquina, não vai ao site.
+PRODUCT.md
+DESIGN.md
+docs/
+.impeccable/
