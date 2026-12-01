@@ -181,13 +181,16 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .topo { --bpmn-larg: 20rem; --bpmn-direita: -5rem; --bpmn-topo: auto; --bpmn-base: 0; }  /* no celular fica atrás da ilustração, longe do título */
 .texto-legal { --bpmn-larg: 14rem; --bpmn-direita: -2rem; --bpmn-topo: 0.5rem; }
 .secao--escura { --bpmn-larg: 22rem; --bpmn-direita: -5rem; --bpmn-topo: 1rem; }
-.rodape { --bpmn-larg: 15rem; --bpmn-direita: -2rem; --bpmn-topo: auto; --bpmn-base: 0; }
+.rodape { --bpmn-larg: 11rem; --bpmn-direita: -1.5rem; --bpmn-topo: auto; --bpmn-base: 0; }  /* celular: só a parte de baixo, a área do logo fica livre */
 /* Telas médias e largas (desenho horizontal): de 40 a 100% da largura útil, conforme a seção. */
 @media (min-width: 48rem) {
-  .topo { --bpmn-larg: 44rem; --bpmn-direita: -6rem; --bpmn-topo: 0; --bpmn-base: auto; }
+  .topo { --bpmn-larg: 44rem; --bpmn-direita: -6rem; }  /* uma coluna: o desenho fica atrás da ilustração, longe do título */
   .texto-legal { --bpmn-larg: 32rem; --bpmn-direita: -4rem; }
   .secao--escura { --bpmn-larg: 50rem; --bpmn-direita: -12rem; --bpmn-topo: -3rem; }
   .rodape { --bpmn-larg: 34rem; --bpmn-direita: -5rem; --bpmn-topo: -3rem; --bpmn-base: auto; }
+}
+@media (min-width: 60rem) {
+  .topo { --bpmn-topo: 0; --bpmn-base: auto; }  /* duas colunas: canto superior direito, atrás da ilustração */
 }
 @media (min-width: 80rem) {
   .topo { --bpmn-larg: 56rem; --bpmn-direita: -8rem; }

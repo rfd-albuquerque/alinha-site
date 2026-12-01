@@ -178,7 +178,8 @@
     "nota": "Fluxo ilustrativo criado para demonstrar o método. Não representa um processo de cliente.",
     "desenho_titulo": "Exemplo de fluxo de admissão de um novo colaborador",
     "desenho_descricao": "O fluxo começa com a contratação aprovada. O RH recebe os documentos e verifica se estão completos. Se faltarem documentos, solicita os itens pendentes e retorna à etapa de recebimento. Quando a documentação está completa, o RH cadastra o colaborador no sistema. O gestor da área prepara o posto de trabalho e os acessos, depois treina o colaborador na função. O fluxo termina quando o colaborador está pronto para iniciar suas atividades.",
-    "repetir": "Ver de novo"
+    "repetir": "Ver de novo",
+    "repetir_rotulo": "Ver de novo a montagem do fluxo"
   },
   "sobre": {
     "titulo": "Sobre mim",

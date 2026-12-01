@@ -26,7 +26,6 @@
     svg.classList.toggle('desenho--pausado', pausadoPelaPessoa || foraDaTela || abaOculta);
     botao.hidden = !vivo;
     botao.textContent = pausadoPelaPessoa ? textoRetomar : textoPausar;
-    botao.setAttribute('aria-pressed', pausadoPelaPessoa ? 'true' : 'false');
   }
 
   botao.addEventListener('click', function () {
