@@ -3,7 +3,9 @@
 // Antes, em outro terminal: node scripts/servir.mjs 8080
 // Uso: node scripts/verificar-navegador.mjs [url-base] [pasta-capturas]
 // O que faz: capturas em 360 e 1280 px, requisições externas, peso, estouro lateral,
-// erros e violações de CSP no console, formulário (com e sem JavaScript) e foco pelo teclado.
+// erros e violações de CSP no console, formulário (com e sem JavaScript), foco pelo teclado e
+// faixa de logos (sem lacuna em 375, 768, 1280 e 2560 px, pausa por botão, teclado e mouse,
+// menos movimento, sem JavaScript, árvore de acessibilidade).
 // Nenhuma mensagem é enviada: toda navegação para wa.me ou whatsapp.com é bloqueada e só registrada.
 
 import { spawn } from 'node:child_process';
@@ -52,7 +54,8 @@ ws.onmessage = (ev) => {
 };
 const enviar = (method, params = {}, sessionId) => new Promise((ok, erro) => {
   const id = proximoId++;
-  pendentes.set(id, { ok, erro });
+  const limite = setTimeout(() => { if (pendentes.delete(id)) erro(new Error(`sem resposta do navegador em 30 s: ${method}`)); }, 30000);
+  pendentes.set(id, { ok: (v) => { clearTimeout(limite); ok(v); }, erro: (e) => { clearTimeout(limite); erro(e); } });
   ws.send(JSON.stringify({ id, method, params, sessionId }));
 });
 
@@ -265,6 +268,111 @@ try {
       await aba.capturar(`${nome}-${largura}.png`);
       await aba.fechar();
     }
+  }
+
+  // 7. Faixa de logos e exemplo de fluxo
+  resultado.faixa = {};
+  const estadoFaixa = (aba) => aba.avaliar(`(() => {
+    const s = document.getElementById('logos'), t = s.querySelector('.logos__trilho'), j = s.querySelector('.logos__janela'), b = s.querySelector('.logos__pausa');
+    const m = new DOMMatrix(getComputedStyle(t).transform);
+    return { x: Math.round(m.m41 * 10) / 10, animacao: getComputedStyle(t).animationName, estado: getComputedStyle(t).animationPlayState,
+      botaoVisivel: !!b && !b.hidden && b.offsetParent !== null, botaoTexto: b && b.textContent, copiasVisiveis: getComputedStyle(s.querySelector('.logos__copias')).display !== 'none',
+      metadeTrilha: Math.round(t.getBoundingClientRect().width / 2), larguraJanela: Math.round(j.getBoundingClientRect().width) };
+  })()`);
+  const irParaFaixa = (aba) => aba.avaliar(`(async () => { document.documentElement.style.scrollBehavior = 'auto'; document.getElementById('logos').scrollIntoView({ block: 'center' });
+    await Promise.race([Promise.all([...document.querySelectorAll('#logos img')].map(i => i.complete ? 0 : new Promise(r => { i.addEventListener('load', r); i.addEventListener('error', r); }))), new Promise(r => setTimeout(r, 4000))]);
+    await new Promise(r => setTimeout(r, 300)); return [...new Set([...document.querySelectorAll('#logos img')].filter(i => !(i.complete && i.naturalWidth > 0)).map(i => i.src))]; })()`);
+  for (const [largura, altura, movel] of [[375, 812, true], [768, 1024, true], [1280, 800, false], [2560, 1440, false]]) {
+    console.error(`faixa ${largura}`);
+    const aba = await novaAba({ largura, altura, movel });
+    await aba.abrir(`${BASE}/`);
+    const naoCarregadas = await irParaFaixa(aba);
+    const a = await estadoFaixa(aba);
+    await esperar(1000);
+    const b = await estadoFaixa(aba);
+    // Pior caso: o fim do ciclo (quase -50%). A borda direita da trilha precisa passar da janela.
+    const fimDoCiclo = await aba.avaliar(`(async () => { const t = document.querySelector('.logos__trilho'); const d = parseFloat(getComputedStyle(t).animationDuration);
+      t.style.animationDelay = '-' + (d - 0.05) + 's'; t.style.animationPlayState = 'paused'; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const j = document.querySelector('.logos__janela').getBoundingClientRect(), r = t.getBoundingClientRect();
+      return { sobraADireita: Math.round(r.right - j.right), esquerdaDaTrilha: Math.round(r.left - j.left) }; })()`);
+    const caixa = await aba.avaliar(`(() => { const r = document.getElementById('logos').getBoundingClientRect(); return { y: Math.round(r.top + scrollY), h: Math.round(r.height) }; })()`);
+    const { data } = await aba.s('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: caixa.y, width: largura, height: caixa.h, scale: 1 } });
+    writeFileSync(join(CAPTURAS, `faixa-fim-do-ciclo-${largura}.png`), Buffer.from(data, 'base64'));
+    const exemplo = await aba.avaliar(`[...document.querySelectorAll('#exemplo svg.fluxo')].map(s => s.classList[1] + ':' + getComputedStyle(s).display)`);
+    resultado.faixa[largura] = { naoCarregadas, semLacuna: fimDoCiclo.sobraADireita >= 0 && a.metadeTrilha >= a.larguraJanela, fimDoCiclo, pxPorSegundo: Math.round(Math.abs(b.x - a.x)), ...b, exemplo };
+    await aba.fechar();
+  }
+  {
+    // Botão, teclado e mouse (1280 px)
+    console.error('faixa: controle');
+    const aba = await novaAba({ largura: 1280, altura: 800, movel: false });
+    await aba.abrir(`${BASE}/`);
+    await irParaFaixa(aba);
+    const r = {};
+    await aba.avaliar(`document.querySelector('.logos__pausa').click()`);
+    await esperar(150);
+    r.cliquePausa = await estadoFaixa(aba);
+    const x1 = r.cliquePausa.x; await esperar(800); r.paradaDeVerdade = (await estadoFaixa(aba)).x === x1;
+    await aba.avaliar(`document.querySelector('.logos__pausa').focus()`);
+    const enter = async () => {
+      await aba.s('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: String.fromCharCode(13) });
+      await aba.s('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+      await esperar(150);
+    };
+    await enter();
+    r.enterContinua = await estadoFaixa(aba);
+    await aba.s('Input.dispatchKeyEvent', { type: 'keyDown', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
+    await aba.s('Input.dispatchKeyEvent', { type: 'keyUp', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
+    await esperar(150);
+    r.espacoPausa = await estadoFaixa(aba);
+    await enter();
+    // Foco pelo teclado: Shift+Tab e Tab devolvem o foco com contorno visível.
+    await aba.s('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: 8 });
+    await aba.s('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: 8 });
+    await aba.tecla('Tab', 'Tab', 9);
+    r.focoNoBotao = await aba.avaliar(`(() => { const e = document.activeElement; const c = getComputedStyle(e); return { classe: e.className, contorno: c.outlineStyle + ' ' + c.outlineWidth + ' ' + c.outlineColor }; })()`);
+    const caixaBotao = await aba.avaliar(`(() => { const r = document.querySelector('.logos__pausa').getBoundingClientRect(); return { a: Math.round(r.height), l: Math.round(r.width) }; })()`);
+    r.alvoBotao = caixaBotao;
+    const j = await aba.avaliar(`(() => { const r = document.querySelector('.logos__janela').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+    await aba.s('Input.dispatchMouseEvent', { type: 'mouseMoved', x: j.x, y: j.y });
+    await esperar(200);
+    r.mouseEmCima = (await estadoFaixa(aba)).estado;
+    await aba.s('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 5 });
+    await esperar(200);
+    r.mouseFora = (await estadoFaixa(aba)).estado;
+    console.error('faixa: árvore de acessibilidade');
+    // Leitor de tela: só os quatro logos da primeira sequência e um único desenho do exemplo.
+    await aba.s('Accessibility.enable');
+    const { nodes } = await aba.s('Accessibility.getFullAXTree');
+    const imagens = nodes.filter((n) => !n.ignored && n.role?.value === 'image').map((n) => n.name?.value || '');
+    r.imagensNaArvore = imagens;
+    resultado.faixa.controle = r;
+    await aba.fechar();
+  }
+  {
+    const aba = await novaAba({ largura: 375, altura: 812, movel: true });
+    console.error('faixa: menos movimento');
+    await aba.s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await aba.abrir(`${BASE}/`);
+    await irParaFaixa(aba);
+    const e = await estadoFaixa(aba);
+    const dentro = await aba.avaliar(`[...document.querySelectorAll('.logos__lista img')].every(i => { const r = i.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.width > 0; })`);
+    const caixa = await aba.avaliar(`(() => { const r = document.getElementById('logos').getBoundingClientRect(); return { y: Math.round(r.top + scrollY), h: Math.round(r.height) }; })()`);
+    const { data } = await aba.s('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: caixa.y, width: 375, height: caixa.h, scale: 1 } });
+    writeFileSync(join(CAPTURAS, 'faixa-menos-movimento-375.png'), Buffer.from(data, 'base64'));
+    resultado.faixa.menosMovimento = { ...e, quatroLogosNaTela: dentro };
+    await aba.fechar();
+  }
+  {
+    console.error('faixa: sem JavaScript');
+    const aba = await novaAba({ largura: 375, altura: 812, movel: true, semJs: true });
+    await aba.abrir(`${BASE}/`);
+    await irParaFaixa(aba).catch(() => null);
+    const a = await estadoFaixa(aba);
+    await esperar(1000);
+    const b = await estadoFaixa(aba);
+    resultado.faixa.semJavaScript = { rodando: a.x !== b.x, botaoVisivel: b.botaoVisivel, metadeTrilha: b.metadeTrilha };
+    await aba.fechar();
   }
 } finally {
   await enviar('Browser.close').catch(() => {});

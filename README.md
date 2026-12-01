@@ -14,6 +14,8 @@ Site estático: HTML, CSS e JavaScript simples, sem frameworks, sem dependência
 | `css/marca.css` | **Único lugar** do CSS com cores e fontes (identidade visual) |
 | `css/estilo.css` | Layout e componentes, sempre usando as variáveis de `marca.css` |
 | `js/formulario.js` | Monta a mensagem do formulário e abre o WhatsApp. Não guarda nem envia nada |
+| `js/faixa.js` | Botão Pausar/Continuar da faixa de logos (a animação é só CSS) |
+| `img/clientes/` | Logos de clientes autorizados, gerados fora deste repositório |
 | `fontes/` | Montserrat (400 a 700, WOFF) e a licença SIL OFL 1.1 |
 | `img/marca/` | Logo horizontal (fundo claro e escuro) e `padrao-bpmn.svg`, o diagrama decorativo |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Ícones da aba e da tela inicial |
@@ -31,7 +33,7 @@ node scripts/gerar.mjs              # regenera as páginas depois de mudar confi
 node --test scripts/gerar.test.mjs  # testes (links do WhatsApp, seções ocultas, escape de HTML etc.)
 node scripts/contraste.mjs          # confere o contraste AA das cores de marca.css
 node scripts/gerar-og.mjs           # SOBRESCREVE og.png (usa o Chrome ou o Edge do computador); confira antes de commitar
-node scripts/servir.mjs 8080        # abre o site em http://127.0.0.1:8080, com os cabeçalhos do _headers
+node scripts/servir.mjs 8080        # abre o site em http://127.0.0.1:8080, com os cabeçalhos do _headers e compressão (como o Cloudflare)
 node scripts/verificar-navegador.mjs http://127.0.0.1:8080 capturas  # capturas e testes no navegador (com o servidor ligado)
 ```
 
@@ -48,7 +50,7 @@ Mude para `true` somente depois da revisão jurídica do aviso de privacidade. D
 
 ### Ligar seções ocultas
 
-- **Faixa de logos**: em `config.json`, preencha `logos` (cada item com `nome`, `arquivo` e `"autorizado_por_escrito": true`), coloque os arquivos em `img/logos/` e mude `mostrar_logos` para `true`. Logo sem autorização por escrito não entra.
+- **Faixa de logos** (ligada): a lista fica em `config.json` (`logos`), com `nome`, `arquivo` (em `img/clientes/`), `largura` e `altura` do arquivo, `altura_exibicao` e `"autorizado": true`; `alt` é opcional (padrão "Logotipo da <nome>"). Para incluir ou retirar uma empresa, edite só a lista e rode o gerador: ele calcula quantas cópias cobrem telas de até 2560 px. As versões do site saem de `conteudo/logos-clientes/preparar-logos.py`, no repositório privado (recorte, WebP sem perda, sem metadados). Logo sem autorização não entra; se uma empresa pedir a retirada, remova no mesmo dia. `mostrar_logos: false` esconde a faixa.
 - **Sobre mim**: escreva a bio em `src/textos.json` (`sobre.paragrafos`), coloque a foto em `img/` e indique o caminho em `foto_sobre`, depois mude `mostrar_sobre` para `true`.
 - **Rodapé**: `razao_social`, `cnpj` e `email` só aparecem quando preenchidos.
 
@@ -72,3 +74,12 @@ Mude para `true` somente depois da revisão jurídica do aviso de privacidade. D
 - Este repositório é público: nunca coloque aqui chaves, contratos ou dados de clientes.
 - O aviso de `privacidade.html` é o da etapa 1 (site e atendimento humano), em `src/paginas/privacidade.html`. É uma minuta para revisão jurídica: não substitui assessoria de advogado.
 - Células da tabela de fornecedores marcadas como "[a confirmar]" só mudam com confirmação em fonte oficial.
+
+## Pendências (01/12/2026)
+
+- **Aviso de privacidade:** validação definitiva pelo advogado. Trava a divulgação; depois dela, mudar `indexar` para `true`.
+- **Logos de clientes:** a autorização das quatro empresas foi informada pelo Rafael; falta guardar o registro (mensagem, e-mail ou documento), **fora deste repositório**, que é público.
+- Antes de divulgar: conferir se o número usa o WhatsApp Business e rever os "[a confirmar]" da tabela de fornecedores.
+- Seção "Sobre mim" (oculta): bio e foto, quando o Rafael decidir mostrar.
+- Prazo típico de projeto e se a primeira conversa será gratuita (muda o texto do botão final).
+- Depois: depoimentos e cases reais, com autorização.

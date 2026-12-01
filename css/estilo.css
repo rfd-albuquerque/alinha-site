@@ -165,11 +165,6 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   }
 }
 
-/* Seções abaixo da dobra: o navegador só calcula o layout quando chegam perto da tela.
-   Corta a tarefa longa do primeiro layout no celular (TBT). O conteúdo continua acessível
-   e encontrável; 'auto' guarda a altura real depois da primeira vez. */
-.servicos, .diferencial, .metodo, .exemplo, .perguntas, .final { content-visibility: auto; contain-intrinsic-size: auto 60rem; }
-
 /* Problema */
 .problema { background: var(--cor-superficie); border-block: 1px solid var(--cor-linha); }
 .problema__grade { display: grid; gap: 1rem; }
