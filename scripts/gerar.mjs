@@ -197,6 +197,29 @@ export function montarFaixa(logos) {
   return { primeira, copias, repeticoes, largura_metade: larguraConjunto * repeticoes };
 }
 
+// Seção "O custo de operar sem processos definidos": só os cards com exibir: true, na ordem dos dados.
+// Trava editorial: citação curta (até 20 palavras), link https e data DD/MM/AAAA em todo card exibido.
+export const MAX_PALAVRAS_TRECHO = 20;
+export function montarImpacto(impacto) {
+  if (!impacto || !Array.isArray(impacto.cards)) return [];
+  const erros = [];
+  impacto.cards.forEach((c, i) => {
+    const onde = `textos.impacto.cards[${i}]`;
+    if (typeof c.trecho !== 'string' || !c.trecho.trim()) erros.push(`${onde}.trecho está vazio`);
+    else if (c.trecho.trim().split(/\s+/).length > MAX_PALAVRAS_TRECHO) erros.push(`${onde}.trecho passa de ${MAX_PALAVRAS_TRECHO} palavras`);
+    if (typeof c.exibir !== 'boolean') erros.push(`${onde}.exibir deve ser true ou false`);
+    if (c.exibir !== true) return;
+    if (!/^https:\/\/[^\s"<>]+$/.test(c.url || '')) erros.push(`${onde}.url deve ser um endereço https`);
+    if (!/^\d{2}\/\d{2}\/\d{4}$/.test(c.data || '')) erros.push(`${onde}.data deve ser DD/MM/AAAA`);
+    for (const campo of ['rotulo', 'veiculo', 'ler', 'explicacao']) if (typeof c[campo] !== 'string' || !c[campo].trim()) erros.push(`${onde}.${campo} está vazio`);
+  });
+  if (erros.length) throw new Error('Seção impacto inválida:\n- ' + erros.join('\n- '));
+  return impacto.cards.filter((c) => c.exibir === true).map((c) => {
+    const [d, m, a] = c.data.split('/');
+    return { ...c, autor_virgula: c.autor ? `${c.autor}, ` : '', data_iso: `${a}-${m}-${d}` };
+  });
+}
+
 export function montarDados(config, textos, versoes = {}) {
   validarConfig(config);
   const avisos = [];
@@ -242,6 +265,7 @@ export function montarDados(config, textos, versoes = {}) {
       mostrar_logos: mostrarLogos,
       faixa: montarFaixa(logosAutorizados),
       mostrar_sobre: mostrarSobre,
+      impacto_cards: montarImpacto(textos.impacto),
       tem_foto_sobre: Boolean(config.foto_sobre),
       jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
       v: versoes,

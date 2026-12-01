@@ -117,6 +117,20 @@ if (num['bpmn-claro'] !== undefined) {
   );
 }
 
+// Missão 09: faixa do copyright (quase preto a 88% sobre o degradê do rodapé; pior caso no trecho mais claro).
+cores['faixa-rodape'] = mistura(cores['cor-escuro-fundo'], cores['cor-escuro-claro'], 0.88);
+PARES.push(
+  ['cor-sobre-escuro-suave', 'faixa-rodape', 'copyright na faixa inferior do rodapé', 4.5],
+  ['cor-destaque', 'cor-superficie', 'rótulo editorial dos cards de citação (dourado em detalhe)', 4.5],
+  ['cor-texto', 'cor-superficie', 'citação nos cards da seção impacto', 4.5],
+  ['cor-texto-suave', 'cor-superficie', 'atribuição e texto da Alinha nos cards', 4.5],
+  ['cor-texto-suave', 'cor-superficie-suave', 'nome do veículo na barra da janela', 4.5],
+  ['cor-marca', 'cor-superficie', 'link Ler no veículo e rótulo Como atuo nesse ponto', 4.5],
+  ['cor-destaque', 'cor-superficie', 'fio dourado à esquerda da citação', 3],
+  ['cor-marca', 'cor-fundo', 'fecho da seção impacto', 4.5],
+  ['cor-texto-suave', 'cor-fundo', 'introdução e nota da seção impacto', 4.5],
+);
+
 let falhas = 0;
 for (const [frente, fundo, uso, minimo] of PARES) {
   if (!cores[frente] || !cores[fundo]) {
