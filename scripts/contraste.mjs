@@ -77,6 +77,16 @@ const PARES = [
   ['cor-texto', 'cor-superficie', 'botão Pausar animação', 4.5],
   ['cor-borda-campo', 'cor-fundo', 'borda do botão Pausar animação sobre a página', 3],
   ['cor-sobre-escuro', 'cor-marca', 'botão Ver de novo sobre o painel do exemplo', 4.5],
+  ['cor-sobre-escuro-suave', 'cor-escuro-2', 'descrição dentro do pilar (Empresa organizada)', 4.5],
+  ['cor-sobre-escuro', 'cor-escuro-2', 'título dentro do pilar', 4.5],
+  ['cor-sol', 'cor-escuro-claro', 'slogan do rodapé em Sol (texto), trecho mais claro', 4.5],
+  ['cor-sol', 'cor-escuro-fundo', 'slogan do rodapé em Sol (texto), fim do degradê', 4.5],
+  ['cor-sol', 'brilho', 'slogan do rodapé em Sol sob o brilho Sol (pior caso)', 4.5],
+  ['cor-sobre-escuro', 'cor-escuro-claro', 'número do WhatsApp e botão Aviso de privacidade no rodapé', 4.5],
+  ['cor-sobre-escuro-suave', 'cor-escuro-claro', 'borda do botão Aviso de privacidade', 3],
+  ['cor-texto-suave', 'cor-fundo', 'botões Pausar animação e Retomar animação (cinza sobre névoa)', 4.5],
+  ['cor-texto-suave', 'cor-superficie', 'botões Pausar e Retomar da faixa (cinza sobre branco)', 4.5],
+  ['cor-sobre-escuro-suave', 'cor-marca', 'botão Ver de novo (cinza claro sobre ameixa) e nota em itálico', 4.5],
   ['cor-sol', 'cor-marca', 'Ver de novo com o mouse e foco no painel do exemplo', 4.5],
 ];
 

@@ -2,16 +2,17 @@
     <div class="envoltorio rodape__grade">
       <div class="rodape__marca">
         <img class="rodape__logo" src="/img/marca/alinha-horizontal-escuro.svg" alt="{{site.nome_completo}}" width="224" height="64" loading="lazy">
-        <p>{{site.slogan}}</p>
+        <p class="rodape__slogan">{{site.slogan}}</p>
         <p>{{site.cidade}}-{{site.uf}}</p>
       </div>
       <ul class="rodape__dados">
-        <li>{{t.rodape.whatsapp}}: {{telefone_exibicao}}</li>
+        {{! Ícone: glifo oficial do WhatsApp (Meta, Brand Resource Center, versão digital RGB branca), sem alteração. Mensagem: a do botão do topo. }}
+        <li><a class="rodape__whatsapp" href="{{wa.topo}}" data-origem="rodape" aria-label="{{t.rodape.whatsapp}}: {{telefone_exibicao}}"><img class="rodape__whatsapp-icone" src="/img/whatsapp.svg" alt="" width="20" height="20" loading="lazy"><strong>{{telefone_exibicao}}</strong></a></li>
         {{#se site.email}}<li><a href="mailto:{{site.email}}">{{site.email}}</a></li>{{/se}}
         {{#se site.razao_social}}<li>{{site.razao_social}}</li>{{/se}}
         {{#se site.cnpj}}<li>CNPJ {{site.cnpj}}</li>{{/se}}
         {{! PENDENTE: razão social, CNPJ e e-mail entram pelo config.json (docs/pendencias-pagina.md). }}
-        <li><a href="/privacidade">{{t.rodape.privacidade}}</a></li>
+        <li><a class="rodape__privacidade" href="/privacidade">{{t.rodape.privacidade}}</a></li>
       </ul>
       <p class="rodape__direitos">© {{ano}} <span translate="no">{{site.nome_completo}}</span></p>
     </div>

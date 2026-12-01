@@ -20,6 +20,7 @@ Site estático: HTML, CSS e JavaScript simples, sem frameworks, sem dependência
 | `js/exemplo.js` | Monta o diagrama do exemplo uma vez, ao entrar na tela, e atende o botão "Ver de novo" |
 | `img/clientes/` | Logos de clientes autorizados, gerados fora deste repositório |
 | `fontes/` | Montserrat (400 a 700, WOFF) e a licença SIL OFL 1.1 |
+| `img/whatsapp.svg` | Glifo oficial do WhatsApp (Meta, Brand Resource Center, versão digital RGB branca), sem alteração. Não redesenhe nem gire |
 | `img/marca/` | Logo horizontal (fundo claro e escuro), `fundo-bpmn*.svg` (quatro máscaras dos fundos BPMN, geradas por `scripts/gerar-fundos.mjs`) e `padrao-bpmn.svg` (padrão antigo, sem uso no CSS) |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Ícones da aba e da tela inicial |
 | `_headers` | Cabeçalhos de segurança do Cloudflare Pages (CSP sem scripts inline) e cache da fonte |
@@ -72,7 +73,7 @@ Mude para `true` somente depois da revisão jurídica do aviso de privacidade. D
 - Logo horizontal nunca abaixo de 52 px de altura (180 px de largura).
 - Sol (`--cor-sol`) só sobre ameixa; em fundo claro, ouro queimado (`--cor-destaque`).
 - Pontas retas em fios, barras, divisórias e traços de ícone. Cantos arredondados por tokens de `marca.css` (aprovado em 01/12/2026): 6 px botões pequenos, 8 px botões e campos, 12 px cartões, 14 px destaques, 16 px formulário; nada em cápsula. Formas BPMN não usam os tokens.
-- Fundos BPMN em `mask-image`, com cor e opacidade em `marca.css` (`--bpmn-*`); o contraste do texto sobre eles é conferido por `scripts/contraste.mjs`.
+- Fundos BPMN em `mask-image` (no topo e nos pilares, ancorados no desenho, com furo em degradê), com cor e opacidade em `marca.css` (`--bpmn-*`); o contraste do texto sobre eles é conferido por `scripts/contraste.mjs`.
 - Movimento: só com JavaScript e sem `prefers-reduced-motion: reduce`; qualquer animação com mais de 5 s tem botão de pausa; sem listener de rolagem.
 
 ## Privacidade e segurança

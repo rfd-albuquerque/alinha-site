@@ -28,11 +28,11 @@ test('os arquivos gravados estão atualizados em relação a config e modelos', 
   }
 });
 
-test('três botões de WhatsApp, cada um com a mensagem aprovada e a origem certa', () => {
+test('três botões de WhatsApp e o link do rodapé, cada um com a mensagem aprovada e a origem certa', () => {
   const html = gerar()['index.html'];
   const config = configBase();
   const links = [...html.matchAll(/<a [^>]*href="(https:\/\/wa\.me\/[^"]+)"[^>]*data-origem="([a-z]+)"/g)];
-  assert.equal(links.length, 3);
+  assert.equal(links.length, 4);
   const porOrigem = Object.fromEntries(links.map(([, href, origem]) => [origem, decodificarEntidades(href)]));
   for (const origem of ['topo', 'meio', 'final']) {
     const url = new URL(porOrigem[origem]);
@@ -40,6 +40,9 @@ test('três botões de WhatsApp, cada um com a mensagem aprovada e a origem cert
     assert.equal(url.searchParams.get('text'), config.mensagens[origem]);
   }
   assert.match(porOrigem.topo, /Ol%C3%A1!%20Conheci%20a%20Alinha%20pelo%20site/);
+  // O link do rodapé usa a mensagem do topo.
+  assert.equal(new URL(porOrigem.rodape).searchParams.get('text'), config.mensagens.topo);
+  assert.equal(new URL(porOrigem.rodape).pathname, `/${config.whatsapp}`);
 });
 
 test('um único h1 e todas as âncoras internas existem', () => {
@@ -156,7 +159,8 @@ test('como funciona: uma linha do tempo com as quatro fases e as etapas 1 a 7 em
   const metodo = html.match(/<section id="metodo"[\s\S]*?<\/section>\s*<\/div>\s*<\/div>\s*<\/section>/)[0];
   assert.equal((metodo.match(/class="linha-tempo"/g) || []).length, 1);
   assert.doesNotMatch(metodo, /class="regua"/);
-  const fases = [...metodo.matchAll(/<h3 id="fase-\d"[^>]*>[\s\S]*?<\/span>([^<]+)</g)].map((m) => m[1].trim());
+  const fases = [...metodo.matchAll(/<h3 id="fase-\d"[^>]*>([^<]+)<span/g)].map((m) => m[1].trim());
+  assert.doesNotMatch(metodo, /fase__marca/, 'os losangos antes dos nomes das fases saíram');
   assert.deepEqual(fases, ['Diagnóstico', 'Direção', 'Desenho', 'Implantação']);
   const numeros = [...metodo.matchAll(/<li class="etapa" value="(\d)">/g)].map((m) => Number(m[1]));
   assert.deepEqual(numeros, [1, 2, 3, 4, 5, 6, 7]);
