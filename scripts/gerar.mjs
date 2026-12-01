@@ -159,6 +159,7 @@ export function validarConfig(config) {
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(config.data_atualizacao || '')) erros.push('config.data_atualizacao deve ser AAAA-MM-DD');
   if (!Array.isArray(config.logos)) erros.push('config.logos deve ser uma lista');
+  if (typeof config.indexar !== 'boolean') erros.push('config.indexar deve ser true ou false, sem aspas');
   if (erros.length) throw new Error('Configuração inválida:\n- ' + erros.join('\n- '));
 }
 
@@ -253,15 +254,15 @@ export function gerarSite({ raiz = RAIZ, config, textos } = {}) {
   for (const p of PAGINAS) {
     const t = textos;
     const titulos = {
-      'index.html': `${t.titulo_pagina} | ${config.nome}`,
-      'privacidade.html': `${t.privacidade.titulo} | ${config.nome}`,
-      '404.html': `${t.pagina_404.titulo} | ${config.nome}`,
+      'index.html': `${t.titulo_pagina} | ${config.nome_completo}`,
+      'privacidade.html': `${t.privacidade.titulo} | ${config.nome_completo}`,
+      '404.html': `${t.pagina_404.titulo} | ${config.nome_completo}`,
     };
     const pagina = {
       titulo: titulos[p.saida],
       descricao: p.saida === 'privacidade.html' ? t.privacidade.descricao : config.descritivo,
       url: `${config.url_site}${p.caminho}`,
-      indexar: p.indexar,
+      indexar: config.indexar && p.indexar,
       inicial: p.saida === 'index.html',
       prefixo: p.prefixo,
     };

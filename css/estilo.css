@@ -345,6 +345,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .rodape__grade { display: grid; gap: 1.5rem; }
 .rodape p { margin: 0 0 0.25rem; }
 .rodape__logo { height: 4rem; width: auto; margin-bottom: 1.5rem; }
+.rodape__assinatura { color: var(--cor-sobre-escuro); font-weight: 650; }
 .rodape__dados { margin: 0; padding: 0; list-style: none; }
 .rodape__dados li { margin-bottom: 0.25rem; }
 .rodape a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--cor-sobre-escuro); }

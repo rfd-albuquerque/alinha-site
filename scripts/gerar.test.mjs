@@ -135,3 +135,53 @@ test('JavaScript do site tem sintaxe válida e nenhum caractere invisível em JS
     assert.doesNotMatch(texto, /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2060-\u206F\uFEFF]/, `${arq}: caractere invisível`);
   }
 });
+
+const metaRobots = (html) => [...html.matchAll(/<meta name="robots" content="([^"]+)"/g)].map((m) => m[1]);
+
+test('indexar false (pré-divulgação): noindex em tudo, sem canonical, sem URL no sitemap nem linha Sitemap', () => {
+  const saida = gerar((c) => { c.indexar = false; });
+  for (const nome of ['index.html', 'privacidade.html', '404.html']) {
+    assert.deepEqual(metaRobots(saida[nome]), ['noindex'], nome);
+    assert.doesNotMatch(saida[nome], /rel="canonical"/, nome);
+  }
+  assert.match(saida['robots.txt'], /^User-agent: \*\nAllow: \/$/m);
+  assert.doesNotMatch(saida['robots.txt'], /Disallow|Sitemap/);
+  assert.match(saida['sitemap.xml'], /<urlset [^>]+>[\s\S]*<\/urlset>/);
+  assert.doesNotMatch(saida['sitemap.xml'], /<loc>|<url>/);
+});
+
+test('indexar true: páginas indexáveis com canonical, sitemap e linha Sitemap; 404 continua fora', () => {
+  const saida = gerar((c) => { c.indexar = true; });
+  const url = configBase().url_site;
+  for (const [nome, caminho] of [['index.html', '/'], ['privacidade.html', '/privacidade']]) {
+    assert.deepEqual(metaRobots(saida[nome]), ['index, follow'], nome);
+    assert.ok(saida[nome].includes(`<link rel="canonical" href="${url}${caminho}">`), nome);
+  }
+  assert.deepEqual(metaRobots(saida['404.html']), ['noindex']);
+  assert.doesNotMatch(saida['404.html'], /rel="canonical"/);
+  assert.ok(saida['robots.txt'].includes(`Sitemap: ${url}/sitemap.xml`));
+  assert.equal((saida['sitemap.xml'].match(/<loc>/g) || []).length, 2);
+});
+
+test('indexar precisa ser true ou false de verdade (texto "false" é erro)', () => {
+  assert.throws(() => validarConfig({ ...configBase(), indexar: 'false' }), /indexar/);
+  const semChave = configBase();
+  delete semChave.indexar;
+  assert.throws(() => validarConfig(semChave), /indexar/);
+});
+
+test('o nome aparece sempre completo no texto, e o público é pequenas e médias empresas', () => {
+  const saida = gerar();
+  for (const nome of ['index.html', 'privacidade.html', '404.html']) {
+    // Nas páginas geradas, "Alinha" vem sempre acompanhado do descritor.
+    assert.doesNotMatch(saida[nome], /Alinha(?! Processos e Sistemas)/, `${nome}: "Alinha" sem o descritor`);
+    assert.doesNotMatch(saida[nome], /qualquer porte|grandes empresas|e grandes/i, nome);
+  }
+  assert.match(saida['index.html'], /<title>Consultoria em gestão de processos \| Alinha Processos e Sistemas<\/title>/);
+  assert.match(saida['index.html'], /<footer[\s\S]*por Rafael Albuquerque[\s\S]*<\/footer>/);
+});
+
+test('theme-color igual à cor de fundo de marca.css', () => {
+  const fundo = readFileSync(join(RAIZ, 'css/marca.css'), 'utf8').match(/--cor-fundo:\s*(#[0-9a-f]{6})/i)[1];
+  assert.ok(gerar()['index.html'].includes(`<meta name="theme-color" content="${fundo}">`));
+});

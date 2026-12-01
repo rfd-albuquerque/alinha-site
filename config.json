@@ -4,9 +4,11 @@
   "nome": "Alinha",
   "nome_completo": "Alinha Processos e Sistemas",
   "slogan": "Do papel ao sistema",
-  "descritivo": "Consultoria em gestão de processos para empresas de qualquer porte: mapeamento, POPs, treinamento de equipes e sistemas sob medida, conduzidos com a diretoria.",
+  "descritivo": "Consultoria em gestão de processos para pequenas e médias empresas: mapeamento, POPs, treinamento de equipes e sistemas sob medida, conduzidos com a diretoria.",
 
   "url_site": "https://alinha-processos.pages.dev",
+  "indexar": false,
+  "_indexar_leia": "false = pré-divulgação: todas as páginas pedem aos buscadores para não indexar. Mude para true só depois da revisão do advogado no aviso de privacidade (docs/publicacao-cloudflare.md).",
   "cidade": "Caruaru",
   "uf": "PE",
   "idioma": "pt-BR",
@@ -31,5 +33,5 @@
   "foto_sobre": "",
   "_foto_sobre_exemplo": "img/rafael-500.jpg (só quando a bio estiver pronta)",
 
-  "data_atualizacao": "2026-11-30"
+  "data_atualizacao": "2026-12-01"
 }

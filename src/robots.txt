@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
-
+{{#se site.indexar}}
 Sitemap: {{url_base}}/sitemap.xml
+{{/se}}

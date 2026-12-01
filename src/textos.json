@@ -15,7 +15,7 @@
     "titulo": "Sua empresa organizada, com cada pessoa sabendo o que fazer.",
     "subtitulo": "Eu mapeio e desenho seus processos, crio a documentação, treino sua equipe e entrego o sistema que faz tudo funcionar no dia a dia.",
     "botao": "Falar no WhatsApp",
-    "apoio": "Para pequenas, médias e grandes empresas. A conversa é com o dono ou a diretoria.",
+    "apoio": "Para pequenas e médias empresas. A conversa é com o dono ou a diretoria.",
     "desenho_rotulo": "Do papel ao sistema: uma folha com anotações vira um fluxo de processo, que vira a tela de um sistema."
   },
 
@@ -114,7 +114,7 @@
     "itens": [
       {
         "pergunta": "Que porte de empresa você atende?",
-        "resposta": "Pequenas, médias e grandes empresas. Em todos os casos, o trabalho é conduzido com o dono ou a diretoria, que decide e aprova cada fase."
+        "resposta": "Pequenas e médias empresas. Em todos os casos, o trabalho é conduzido com o dono ou a diretoria, que decide e aprova cada fase."
       },
       {
         "pergunta": "Como é o trabalho, na prática?",
@@ -163,7 +163,8 @@
 
   "rodape": {
     "privacidade": "Privacidade",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "assinatura": "por Rafael Albuquerque"
   },
 
   "privacidade": {
