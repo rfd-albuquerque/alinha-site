@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{{url_base}}/</loc>
+    <lastmod>{{site.data_atualizacao}}</lastmod>
+  </url>
+  <url>
+    <loc>{{url_base}}/privacidade</loc>
+    <lastmod>{{site.data_atualizacao}}</lastmod>
+  </url>
+</urlset>

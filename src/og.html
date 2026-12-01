@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="{{marca_css}}">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    display: grid; grid-template-columns: 1fr 430px; align-items: center; gap: 40px;
+    box-sizing: border-box; padding: 0 80px;
+    background: var(--cor-escuro); color: var(--cor-sobre-escuro); font-family: var(--fonte-texto);
+  }
+  .rotulo { margin: 0 0 22px; color: #e0a062; font-size: 22px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { margin: 0; font-family: var(--fonte-titulo); font-size: 112px; line-height: 1; letter-spacing: -.01em; }
+  .sub { margin: 14px 0 0; font-family: var(--fonte-titulo); font-size: 40px; color: var(--cor-sobre-escuro-suave); }
+  .slogan { display: inline-block; margin-top: 44px; padding: 14px 24px; border-radius: 12px; background: var(--cor-marca); font-size: 30px; font-weight: 650; }
+  svg { width: 430px; height: auto; }
+</style>
+</head>
+<body>
+  <div>
+    <p class="rotulo">{{t.titulo_pagina}}</p>
+    <h1>{{site.nome}}</h1>
+    {{#se complemento}}<p class="sub">{{complemento}}</p>{{/se}}
+    <p class="slogan">{{site.slogan}}</p>
+  </div>
+  <svg viewBox="0 0 430 300" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="10" y="40" width="120" height="160" rx="8" fill="#eef4f1" transform="rotate(-6 70 120)"/>
+    <path d="M32 80h70M32 102h80M32 124h56M32 146h74M32 168h44" stroke="#b8ccc6" stroke-width="7" transform="rotate(-6 70 120)"/>
+    <path d="M140 120h30" stroke="#b8ccc6" stroke-width="3"/>
+    <circle cx="186" cy="120" r="14" stroke="#eef4f1" stroke-width="4"/>
+    <path d="M200 120h18" stroke="#b8ccc6" stroke-width="3"/>
+    <rect x="220" y="96" width="74" height="48" rx="10" stroke="#eef4f1" stroke-width="4"/>
+    <path d="M294 120h18" stroke="#b8ccc6" stroke-width="3"/>
+    <path d="M340 92l28 28-28 28-28-28z" fill="#e0a062" stroke="#e0a062" stroke-width="3"/>
+    <path d="M340 148v42" stroke="#b8ccc6" stroke-width="3"/>
+    <rect x="150" y="192" width="270" height="100" rx="12" fill="#eef4f1"/>
+    <rect x="170" y="212" width="230" height="26" rx="6" fill="#0e5a52"/>
+    <rect x="170" y="248" width="230" height="26" rx="6" fill="#d7e8e3"/>
+  </svg>
+</body>
+</html>

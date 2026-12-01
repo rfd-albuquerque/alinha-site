@@ -1,0 +1,37 @@
+<section id="contato" class="secao final" aria-labelledby="contato-titulo">
+      <div class="envoltorio final__grade">
+        <div class="final__texto">
+          <h2 id="contato-titulo">{{t.final.titulo}}</h2>
+          <p>{{t.final.texto}}</p>
+          <p class="acoes">
+            <a class="botao botao--primario botao--grande" href="{{wa.final}}" data-origem="final"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>{{t.final.botao}}</a>
+          </p>
+          <p class="final__numero">{{t.rodape.whatsapp}} {{telefone_exibicao}}</p>
+        </div>
+        <form class="formulario" id="formulario" action="https://wa.me/{{site.whatsapp}}" method="get" novalidate
+          data-whatsapp="{{site.whatsapp}}" data-modelo="{{site.mensagens.formulario}}" data-erro="{{t.final.erro_obrigatorio}}" data-origem="formulario"
+          aria-labelledby="formulario-titulo">
+          <h3 id="formulario-titulo" class="formulario__titulo">{{t.final.formulario_titulo}}</h3>
+          {{! Sem JavaScript, o formulário abre o WhatsApp com a mensagem do botão final. }}
+          <input type="hidden" name="text" value="{{site.mensagens.final}}">
+          <div class="campo">
+            <label for="campo-nome">{{t.final.campo_nome}}</label>
+            <input id="campo-nome" type="text" autocomplete="name" maxlength="80" required aria-describedby="erro-nome">
+            <p class="campo__erro" id="erro-nome" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="campo-empresa">{{t.final.campo_empresa}}</label>
+            <input id="campo-empresa" type="text" autocomplete="organization" maxlength="100" required aria-describedby="erro-empresa">
+            <p class="campo__erro" id="erro-empresa" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="campo-necessidade">{{t.final.campo_necessidade}}</label>
+            <textarea id="campo-necessidade" rows="4" maxlength="500" required aria-describedby="dica-necessidade erro-necessidade"></textarea>
+            <p class="campo__dica" id="dica-necessidade">{{t.final.dica_necessidade}}</p>
+            <p class="campo__erro" id="erro-necessidade" hidden></p>
+          </div>
+          <button class="botao botao--primario botao--largo" type="submit"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>{{t.final.botao_formulario}}</button>
+          <p class="formulario__aviso">{{t.final.aviso_formulario}}</p>
+        </form>
+      </div>
+    </section>

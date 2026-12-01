@@ -1,0 +1,46 @@
+/*
+  Identidade PROVISÓRIA (nome provisório "Alinha").
+  Cores e fontes vivem SÓ aqui. Para aplicar a identidade final, troque os valores
+  abaixo, confira o contraste (docs/pendencias-pagina.md) e rode node scripts/gerar.mjs
+  para atualizar a versão do arquivo nas páginas.
+  Fontes do sistema: nenhuma fonte é baixada.
+*/
+:root {
+  /* Fundos */
+  --cor-fundo: #f7f5f0;          /* papel quente */
+  --cor-superficie: #ffffff;
+  --cor-superficie-suave: #ecf2ef;
+  --cor-linha: #d9d4ca;
+  --cor-borda-campo: #77818b;    /* borda de campo de formulário: mínimo 3:1 */
+
+  /* Texto */
+  --cor-texto: #17222b;
+  --cor-texto-suave: #4b5864;
+
+  /* Marca */
+  --cor-marca: #0e5a52;          /* petróleo */
+  --cor-marca-forte: #0a443e;
+  --cor-marca-suave: #d7e8e3;
+  --cor-sobre-marca: #ffffff;
+  --cor-destaque: #a85a17;       /* cobre: detalhes e marcadores */
+
+  /* Faixa escura */
+  --cor-escuro: #10302c;
+  --cor-escuro-2: #17413c;
+  --cor-sobre-escuro: #eef4f1;
+  --cor-sobre-escuro-suave: #b8ccc6;
+
+  /* Fases do método */
+  --fase-1: #0e5a52;
+  --fase-2: #a85a17;
+  --fase-3: #3a5a8c;
+  --fase-4: #3f6e2f;
+
+  /* Estados */
+  --cor-erro: #b42318;
+  --cor-foco: #a85a17;
+
+  /* Tipografia */
+  --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fonte-titulo: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, "Noto Serif", serif;
+}

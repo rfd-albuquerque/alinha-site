@@ -1,0 +1,12 @@
+<section id="perguntas" class="secao perguntas" aria-labelledby="perguntas-titulo">
+      <div class="envoltorio perguntas__grade">
+        <h2 id="perguntas-titulo">{{t.perguntas.titulo}}</h2>
+        <div class="perguntas__lista">
+          {{#cada t.perguntas.itens}}<details class="pergunta">
+            <summary>{{pergunta}}</summary>
+            <p>{{resposta}}</p>
+          </details>
+          {{/cada}}
+        </div>
+      </div>
+    </section>

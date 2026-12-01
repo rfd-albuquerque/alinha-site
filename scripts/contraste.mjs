@@ -1,0 +1,64 @@
+#!/usr/bin/env node
+// Confere o contraste (WCAG 2.2, nível AA) dos pares de cores usados na página, lendo css/marca.css.
+// Uso: node scripts/contraste.mjs   (rode sempre que trocar as cores da marca)
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
+const css = readFileSync(join(RAIZ, 'css/marca.css'), 'utf8');
+const cores = Object.fromEntries([...css.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => [m[1], m[2]]));
+
+const canal = (x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+const luminancia = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => canal(parseInt(hex.slice(i, i + 2), 16) / 255));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const razao = (a, b) => {
+  const [l1, l2] = [luminancia(a), luminancia(b)].sort((x, y) => y - x);
+  return (l1 + 0.05) / (l2 + 0.05);
+};
+
+// [frente, fundo, uso, mínimo] — 4,5 para texto; 3 para bordas, ícones e contorno de foco.
+const PARES = [
+  ['cor-texto', 'cor-fundo', 'texto', 4.5],
+  ['cor-texto-suave', 'cor-fundo', 'texto secundário', 4.5],
+  ['cor-texto-suave', 'cor-superficie', 'texto secundário em cartões', 4.5],
+  ['cor-texto-suave', 'cor-superficie-suave', 'texto secundário na chamada final', 4.5],
+  ['cor-texto', 'cor-marca-suave', 'texto na faixa do meio', 4.5],
+  ['cor-sobre-marca', 'cor-marca', 'texto do botão', 4.5],
+  ['cor-sobre-marca', 'cor-marca-forte', 'botão com o mouse em cima', 4.5],
+  ['cor-marca', 'cor-fundo', 'links e botão Contato', 4.5],
+  ['cor-marca', 'cor-superficie', 'frase de fecho do problema', 4.5],
+  ['cor-marca', 'cor-marca-suave', 'ícones dos serviços', 3],
+  ['cor-destaque', 'cor-fundo', 'rótulo do topo (texto pequeno)', 4.5],
+  ['cor-sobre-marca', 'cor-destaque', 'teto dos pilares e etapa 5', 4.5],
+  ['cor-sobre-escuro', 'cor-escuro', 'texto na faixa escura', 4.5],
+  ['cor-sobre-escuro-suave', 'cor-escuro', 'texto secundário na faixa escura', 4.5],
+  ['cor-sobre-escuro', 'cor-escuro-2', 'título dos pilares', 4.5],
+  ['cor-sobre-marca', 'fase-1', 'números das etapas 1 a 4', 4.5],
+  ['cor-sobre-marca', 'fase-2', 'número da etapa 5', 4.5],
+  ['cor-sobre-marca', 'fase-3', 'número da etapa 6', 4.5],
+  ['cor-sobre-marca', 'fase-4', 'número da etapa 7', 4.5],
+  ['cor-erro', 'cor-superficie', 'mensagem de erro do formulário', 4.5],
+  ['cor-borda-campo', 'cor-superficie', 'borda dos campos', 3],
+  ['cor-foco', 'cor-fundo', 'contorno de foco', 3],
+  ['cor-foco', 'cor-superficie', 'contorno de foco em cartões', 3],
+  ['cor-foco', 'cor-superficie-suave', 'contorno de foco na chamada final', 3],
+  ['cor-sobre-escuro', 'cor-escuro', 'contorno de foco na faixa escura', 3],
+];
+
+let falhas = 0;
+for (const [frente, fundo, uso, minimo] of PARES) {
+  if (!cores[frente] || !cores[fundo]) {
+    console.log(`FALTA  variável --${!cores[frente] ? frente : fundo} em marca.css`);
+    falhas++;
+    continue;
+  }
+  const r = razao(cores[frente], cores[fundo]);
+  const ok = r >= minimo;
+  if (!ok) falhas++;
+  console.log(`${ok ? 'OK   ' : 'FALHA'}  ${r.toFixed(2).padStart(5)}:1 (mín. ${minimo})  ${uso}: ${cores[frente]} sobre ${cores[fundo]}`);
+}
+console.log(falhas ? `\n${falhas} par(es) abaixo do mínimo AA.` : '\nTodos os pares atendem ao nível AA.');
+process.exit(falhas ? 1 : 0);

@@ -1,0 +1,35 @@
+{
+  "_leia_me": "Dados da página. Depois de alterar, rode: node scripts/gerar.mjs. Campos vazios simplesmente não aparecem na página.",
+
+  "nome": "Alinha",
+  "nome_completo": "Alinha — Processos e Sistemas",
+  "slogan": "Do papel ao sistema",
+  "descritivo": "Consultoria em gestão de processos para empresas de qualquer porte: mapeamento, POPs, treinamento de equipes e sistemas sob medida, conduzidos com a diretoria.",
+
+  "url_site": "https://alinha-processos.pages.dev",
+  "cidade": "Caruaru",
+  "uf": "PE",
+  "idioma": "pt-BR",
+
+  "whatsapp": "5581991239087",
+  "mensagens": {
+    "topo": "Olá! Vi sua página e quero conversar sobre como organizar os processos da minha empresa.",
+    "meio": "Olá! Quero entender como funciona o diagnóstico de processos para a minha empresa.",
+    "final": "Olá! Quero marcar uma conversa com a diretoria da minha empresa sobre organização de processos.",
+    "formulario": "Olá! Meu nome é {nome}, da empresa {empresa}. Preciso de ajuda com: {necessidade}"
+  },
+
+  "email": "",
+  "razao_social": "",
+  "cnpj": "",
+
+  "mostrar_logos": false,
+  "logos": [],
+  "_logos_exemplo": "Cada item: { \"nome\": \"Nome da empresa\", \"arquivo\": \"img/logos/empresa.svg\", \"autorizado_por_escrito\": true }. Sem autorização por escrito, o logo não entra.",
+
+  "mostrar_sobre": false,
+  "foto_sobre": "",
+  "_foto_sobre_exemplo": "img/rafael-500.jpg (só quando a bio estiver pronta)",
+
+  "data_atualizacao": "2026-11-30"
+}

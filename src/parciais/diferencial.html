@@ -1,0 +1,15 @@
+<section id="diferencial" class="secao secao--escura diferencial" aria-labelledby="diferencial-titulo">
+      <div class="envoltorio diferencial__grade">
+        <div class="diferencial__texto">
+          <h2 id="diferencial-titulo">{{t.diferencial.titulo}}</h2>
+          {{#cada t.diferencial.paragrafos}}<p>{{.}}</p>
+          {{/cada}}
+        </div>
+        <div class="templo">
+          <p class="templo__teto">{{t.diferencial.teto}}</p>
+          {{#cada t.diferencial.pilares}}<h3 class="templo__pilar templo__pilar--{{@numero}}">{{titulo}}</h3>
+          <p class="templo__texto templo__texto--{{@numero}}">{{texto}}</p>
+          {{/cada}}<div class="templo__base" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>

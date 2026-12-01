@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{site.idioma}}">
+<head>
+  {{> cabeca}}
+</head>
+<body>
+  {{> icones}}
+  {{> cabecalho}}
+  {{! AVISO: redação-base. Passa por revisão de advogado antes do uso (docs/pendencias-pagina.md). Não substitui assessoria jurídica. }}
+  <main id="conteudo" class="texto-legal">
+    <div class="envoltorio envoltorio--estreito">
+      <h1>{{t.privacidade.titulo}}</h1>
+      <p class="texto-legal__versao">Versão de {{data_extenso}}.</p>
+
+      <h2>Quem é responsável por esta página</h2>
+      <p>Esta página divulga a consultoria {{site.nome_completo}}, de Rafael Albuquerque, com base em {{site.cidade}}-{{site.uf}}.{{#se site.razao_social}} Razão social: {{site.razao_social}}.{{/se}}{{#se site.cnpj}} CNPJ {{site.cnpj}}.{{/se}}</p>
+
+      <h2>O que esta página coleta</h2>
+      <p>Nada que identifique você. A página não tem cadastro, não usa cookies próprios e não guarda informações no seu navegador.</p>
+
+      <h2>Formulário e WhatsApp</h2>
+      <p>O formulário de contato não envia dados para nenhum servidor. Ele apenas monta, no seu próprio navegador, o texto da mensagem e abre o WhatsApp. A mensagem só chega até nós se você decidir enviá-la por lá.</p>
+      <p>A partir desse momento, a conversa acontece no WhatsApp, que segue os próprios termos de uso e a política de privacidade da empresa responsável pelo aplicativo. As informações que você enviar na conversa, como nome, empresa e necessidade, são usadas somente para responder ao seu contato e conduzir a conversa comercial.</p>
+
+      <h2>Medição de visitas</h2>
+      <p>Para saber quantas pessoas visitam a página e se ela carrega rápido, usamos o Cloudflare Web Analytics. Essa ferramenta não usa cookies e não identifica visitantes individualmente: mostra apenas números agrupados, como páginas vistas, origem das visitas, tipo de aparelho e tempo de carregamento.</p>
+
+      <h2>Hospedagem</h2>
+      <p>A página é hospedada na Cloudflare, que processa dados técnicos da conexão, como o endereço IP, para entregar a página e protegê-la contra abusos.</p>
+
+      <h2>Seus direitos</h2>
+      <p>Nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode pedir acesso, correção ou exclusão das informações que tiver enviado na conversa pelo WhatsApp. Basta pedir pelo WhatsApp {{telefone_exibicao}}{{#se site.email}} ou pelo e-mail <a href="mailto:{{site.email}}">{{site.email}}</a>{{/se}}.</p>
+
+      <h2>Mudanças neste aviso</h2>
+      <p>Se a página passar a coletar algum dado, este aviso será atualizado antes, com nova data de versão.</p>
+
+      <p class="texto-legal__voltar"><a href="/">{{t.privacidade.voltar}}</a></p>
+    </div>
+  </main>
+  {{> rodape}}
+</body>
+</html>

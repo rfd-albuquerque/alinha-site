@@ -1,0 +1,16 @@
+<section id="topo" class="topo" aria-labelledby="topo-titulo">
+      <div class="envoltorio topo__grade">
+        <div class="topo__texto entrada">
+          <p class="rotulo">{{t.topo.rotulo}}</p>
+          <h1 id="topo-titulo">{{t.topo.titulo}}</h1>
+          <p class="topo__sub">{{t.topo.subtitulo}}</p>
+          <p class="acoes">
+            <a class="botao botao--primario" href="{{wa.topo}}" data-origem="topo"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>{{t.topo.botao}}</a>
+          </p>
+          <p class="topo__apoio">{{t.topo.apoio}}</p>
+        </div>
+        <div class="topo__desenho entrada entrada--atraso">
+          {{> desenho-topo}}
+        </div>
+      </div>
+    </section>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{site.idioma}}">
+<head>
+  {{> cabeca}}
+  <script type="application/ld+json">{{{jsonld}}}</script>
+  <script src="/js/formulario.js?v={{v.formulario}}" defer></script>
+</head>
+<body>
+  {{> icones}}
+  {{> cabecalho}}
+  <main id="conteudo">
+    {{> topo}}
+    {{#se mostrar_logos}}{{> logos}}{{/se}}
+    {{! PENDENTE: faixa de logos. Liga com config.mostrar_logos e a lista config.logos (só com autorização por escrito). }}
+    {{> problema}}
+    {{> servicos}}
+    {{> diferencial}}
+    {{> metodo}}
+    {{#se mostrar_sobre}}{{> sobre}}{{/se}}
+    {{! PENDENTE: seção Sobre mim. Liga com config.mostrar_sobre quando textos.sobre.paragrafos tiver a bio. }}
+    {{> perguntas}}
+    {{> final}}
+  </main>
+  {{> rodape}}
+</body>
+</html>

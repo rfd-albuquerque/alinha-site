@@ -1,0 +1,18 @@
+<footer class="rodape">
+    <div class="envoltorio rodape__grade">
+      <div class="rodape__marca">
+        <p class="rodape__nome" translate="no">{{site.nome_completo}}</p>
+        <p>{{site.slogan}}</p>
+        <p>{{site.cidade}}-{{site.uf}}</p>
+      </div>
+      <ul class="rodape__dados">
+        <li>{{t.rodape.whatsapp}}: {{telefone_exibicao}}</li>
+        {{#se site.email}}<li><a href="mailto:{{site.email}}">{{site.email}}</a></li>{{/se}}
+        {{#se site.razao_social}}<li>{{site.razao_social}}</li>{{/se}}
+        {{#se site.cnpj}}<li>CNPJ {{site.cnpj}}</li>{{/se}}
+        {{! PENDENTE: razão social, CNPJ e e-mail entram pelo config.json (docs/pendencias-pagina.md). }}
+        <li><a href="/privacidade">{{t.rodape.privacidade}}</a></li>
+      </ul>
+      <p class="rodape__direitos">© {{ano}} {{site.nome_completo}}</p>
+    </div>
+  </footer>

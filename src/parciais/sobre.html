@@ -1,0 +1,10 @@
+<section id="sobre" class="secao sobre" aria-labelledby="sobre-titulo">
+      <div class="envoltorio sobre__grade">
+        {{#se tem_foto_sobre}}<img class="sobre__foto" src="/{{site.foto_sobre}}" alt="{{t.sobre.foto_alt}}" width="500" height="500" loading="lazy" decoding="async">{{/se}}
+        <div class="sobre__texto">
+          <h2 id="sobre-titulo">{{t.sobre.titulo}}</h2>
+          {{#cada t.sobre.paragrafos}}<p>{{.}}</p>
+          {{/cada}}
+        </div>
+      </div>
+    </section>

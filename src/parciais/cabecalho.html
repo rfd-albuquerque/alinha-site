@@ -1,0 +1,15 @@
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabecalho">
+    <div class="envoltorio cabecalho__linha">
+      <a class="marca" href="{{pagina.prefixo}}#topo" aria-label="{{site.nome_completo}}, início">
+        <span class="marca__nome" translate="no">{{site.nome}}</span>
+        <span class="marca__slogan" aria-hidden="true">{{site.slogan}}</span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <ul class="menu__lista">
+          {{#cada t.menu}}<li class="menu__item"><a href="{{pagina.prefixo}}{{ancora}}">{{rotulo}}</a></li>
+          {{/cada}}<li><a class="menu__contato" href="{{pagina.prefixo}}#contato">{{t.menu_contato}}</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>

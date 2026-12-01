@@ -1,0 +1,180 @@
+{
+  "_leia_me": "Textos da página (aprovados em conteudo/landing-page.md). Depois de alterar, rode: node scripts/gerar.mjs.",
+
+  "titulo_pagina": "Consultoria em gestão de processos",
+
+  "menu": [
+    { "rotulo": "Serviços", "ancora": "#servicos" },
+    { "rotulo": "Método", "ancora": "#metodo" },
+    { "rotulo": "Perguntas", "ancora": "#perguntas" }
+  ],
+  "menu_contato": "Contato",
+
+  "topo": {
+    "rotulo": "Consultoria em gestão de processos",
+    "titulo": "Sua empresa organizada, com cada pessoa sabendo o que fazer.",
+    "subtitulo": "Eu mapeio e desenho seus processos, crio a documentação, treino sua equipe e entrego o sistema que faz tudo funcionar no dia a dia.",
+    "botao": "Falar no WhatsApp",
+    "apoio": "Para pequenas, médias e grandes empresas. A conversa é com o dono ou a diretoria.",
+    "desenho_rotulo": "Do papel ao sistema: uma folha com anotações vira um fluxo de processo, que vira a tela de um sistema."
+  },
+
+  "logos": {
+    "titulo": "Empresas que confiam no meu trabalho",
+    "pausar": "Pausar a faixa de logos"
+  },
+
+  "problema": {
+    "titulo": "Quando o processo mora na cabeça das pessoas, a empresa paga caro",
+    "sinais": [
+      "Cada tarefa depende de quem “sabe fazer”.",
+      "O mesmo erro se repete e o retrabalho vira rotina.",
+      "Funcionário novo demora meses para render.",
+      "A diretoria não enxerga o que acontece na operação.",
+      "Os dados ficam em papel e planilhas espalhadas."
+    ],
+    "fecho": "O objetivo é que cada funcionário saiba exatamente o que fazer, e que a empresa pare de depender de papel, planilha e memória das pessoas."
+  },
+
+  "servicos": {
+    "titulo": "O que eu entrego",
+    "itens": [
+      { "icone": "fluxo", "titulo": "Mapeamento e fluxos BPMN", "texto": "Como a empresa funciona hoje e como deve funcionar." },
+      { "icone": "documento", "titulo": "POPs e manuais", "texto": "Cada atividade documentada, passo a passo." },
+      { "icone": "pessoas", "titulo": "Treinamento de equipe e líderes", "texto": "Todos aprendem o novo jeito de trabalhar." },
+      { "icone": "regimento", "titulo": "Regimentos e minutas", "texto": "Elaboro os regimentos e a redação-base das minutas; antes de qualquer uso, a parte jurídica passa por revisão de advogado." },
+      { "icone": "bussola", "titulo": "Missão, visão e valores", "texto": "Construídos com a diretoria, quando a empresa ainda não tem." },
+      { "icone": "sistema", "titulo": "Sistemas e automações sob medida", "texto": "Aplicativos com a cara da empresa, entregues prontos para uso." }
+    ],
+    "chamada": "Quer entender como o diagnóstico funciona na sua empresa?",
+    "botao": "Perguntar sobre o diagnóstico"
+  },
+
+  "diferencial": {
+    "titulo": "O mesmo profissional desenha o processo e entrega o sistema",
+    "paragrafos": [
+      "Processo no papel não muda a rotina de ninguém. Por isso, junto com o desenho dos fluxos, eu crio o sistema que os executa.",
+      "A empresa recebe processo, documentação e ferramenta alinhados, e os POPs já explicam como usar o sistema."
+    ],
+    "teto": "Empresa organizada",
+    "pilares": [
+      { "titulo": "Processos", "texto": "Fluxos desenhados e documentados em POPs e manuais." },
+      { "titulo": "Pessoas", "texto": "Equipe e líderes treinados no novo jeito de trabalhar." },
+      { "titulo": "Sistema", "texto": "A ferramenta que executa o processo no dia a dia." }
+    ]
+  },
+
+  "metodo": {
+    "titulo": "Como funciona",
+    "introducao": "O trabalho segue sete etapas, com a diretoria acompanhando e aprovando cada fase.",
+    "desenho_rotulo": "Linha das sete etapas, agrupadas em quatro fases: Diagnóstico (etapas 1 a 4), Direção (etapa 5), Desenho (etapa 6) e Implantação (etapa 7).",
+    "fases": [
+      {
+        "nome": "Diagnóstico",
+        "faixa": "Etapas 1 a 4",
+        "etapas": [
+          { "numero": 1, "titulo": "Reunião com a diretoria", "texto": "Entender o momento atual da empresa, levantar dados e definir aonde se quer chegar." },
+          { "numero": 2, "titulo": "Painel de acompanhamento", "texto": "Crio um ambiente estilo Trello, onde toda a diretoria acompanha os entregáveis em tempo real." },
+          { "numero": 3, "titulo": "Levantamento do As Is", "texto": "Entrevisto os responsáveis indicados pela diretoria em todos os setores, para encontrar gargalos e entender onde a empresa está." },
+          { "numero": 4, "titulo": "Apresentação do As Is", "texto": "Desenho o momento atual e mostro à diretoria o que está acontecendo." }
+        ]
+      },
+      {
+        "nome": "Direção",
+        "faixa": "Etapa 5",
+        "etapas": [
+          { "numero": 5, "titulo": "Definição do destino", "texto": "Discutimos as mudanças necessárias e o que o dono e a diretoria querem. Já nessa fase idealizo as automações e os aplicativos do dia a dia." }
+        ]
+      },
+      {
+        "nome": "Desenho",
+        "faixa": "Etapa 6",
+        "etapas": [
+          { "numero": 6, "titulo": "Desenho do To Be", "texto": "Apresento o desenho preliminar de como a empresa vai funcionar e só sigo após a aprovação." }
+        ]
+      },
+      {
+        "nome": "Implantação",
+        "faixa": "Etapa 7",
+        "etapas": [
+          { "numero": 7, "titulo": "Implantação", "texto": "Crio POPs, regimentos e demais documentos (que explicam o sistema criado para a empresa), entrego o sistema e treino a equipe e os líderes." }
+        ]
+      }
+    ]
+  },
+
+  "sobre": {
+    "titulo": "Sobre mim",
+    "foto_alt": "Rafael Albuquerque",
+    "paragrafos": []
+  },
+
+  "perguntas": {
+    "titulo": "Perguntas frequentes",
+    "itens": [
+      {
+        "pergunta": "Que porte de empresa você atende?",
+        "resposta": "Pequenas, médias e grandes empresas. Em todos os casos, o trabalho é conduzido com o dono ou a diretoria, que decide e aprova cada fase."
+      },
+      {
+        "pergunta": "Como é o trabalho, na prática?",
+        "resposta": "São sete etapas, em quatro fases: diagnóstico, direção, desenho e implantação. Começa com uma reunião com a diretoria, passa por entrevistas nos setores e pelo desenho de como a empresa funciona hoje e de como deve funcionar, e termina com documentos, sistema entregue e equipe treinada."
+      },
+      {
+        "pergunta": "Quem acompanha o andamento?",
+        "resposta": "A diretoria. Crio um painel estilo Trello, onde toda a diretoria acompanha os entregáveis em tempo real, e cada fase só avança após aprovação."
+      },
+      {
+        "pergunta": "Quem participa das entrevistas?",
+        "resposta": "Os responsáveis indicados pela diretoria, em todos os setores. As entrevistas servem para encontrar gargalos e entender onde a empresa está."
+      },
+      {
+        "pergunta": "O sistema é um programa pronto de mercado?",
+        "resposta": "Não. É feito sob medida, a partir dos processos desenhados para a empresa, e entregue pronto para uso. Os POPs já explicam como usar o sistema."
+      },
+      {
+        "pergunta": "Você faz regimentos e minutas?",
+        "resposta": "Elaboro os regimentos e a redação-base das minutas. Antes de qualquer uso, a parte jurídica passa por revisão de advogado: esse trabalho não substitui assessoria jurídica."
+      },
+      {
+        "pergunta": "Minha empresa não tem missão, visão e valores. Isso é um problema?",
+        "resposta": "Não. Quando a empresa ainda não tem, eles são construídos com a diretoria durante o trabalho."
+      },
+      {
+        "pergunta": "Com quem é a primeira conversa?",
+        "resposta": "Com a diretoria, para entender onde vocês estão e aonde querem chegar."
+      }
+    ]
+  },
+
+  "final": {
+    "titulo": "Vamos entender o momento da sua empresa?",
+    "texto": "A primeira conversa é com a diretoria, para entender onde vocês estão e aonde querem chegar.",
+    "botao": "Chamar no WhatsApp",
+    "formulario_titulo": "Prefere deixar a mensagem pronta?",
+    "campo_nome": "Seu nome",
+    "campo_empresa": "Empresa",
+    "campo_necessidade": "O que você precisa organizar?",
+    "dica_necessidade": "Por exemplo: o setor de compras, a entrada de novos funcionários, o controle de estoque.",
+    "botao_formulario": "Abrir no WhatsApp",
+    "aviso_formulario": "Nada fica guardado nesta página. O WhatsApp abre com a mensagem pronta, e você decide se envia.",
+    "erro_obrigatorio": "Preencha este campo."
+  },
+
+  "rodape": {
+    "privacidade": "Privacidade",
+    "whatsapp": "WhatsApp"
+  },
+
+  "privacidade": {
+    "titulo": "Privacidade",
+    "descricao": "Como esta página trata a sua privacidade: sem cadastro, sem cookies próprios e sem coleta de dados. O contato acontece pelo WhatsApp.",
+    "voltar": "Voltar para a página inicial"
+  },
+
+  "pagina_404": {
+    "titulo": "Página não encontrada",
+    "texto": "O endereço que você abriu não existe nesta página.",
+    "voltar": "Ir para a página inicial"
+  }
+}

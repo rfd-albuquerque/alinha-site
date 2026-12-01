@@ -1,0 +1,14 @@
+<section id="logos" class="logos" aria-labelledby="logos-titulo">
+      <div class="envoltorio">
+        <h2 id="logos-titulo" class="logos__titulo">{{t.logos.titulo}}</h2>
+        <input type="checkbox" id="logos-pausa" class="logos__pausa-campo">
+        <label for="logos-pausa" class="logos__pausa">{{t.logos.pausar}}</label>
+        <div class="logos__janela">
+          <ul class="logos__trilho">
+            {{#cada logos}}<li><img src="/{{arquivo}}" alt="{{nome}}" width="160" height="64" loading="lazy" decoding="async"></li>
+            {{/cada}}{{#cada logos}}<li aria-hidden="true"><img src="/{{arquivo}}" alt="" width="160" height="64" loading="lazy" decoding="async"></li>
+            {{/cada}}
+          </ul>
+        </div>
+      </div>
+    </section>

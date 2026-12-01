@@ -1,0 +1,12 @@
+<section id="problema" class="secao problema" aria-labelledby="problema-titulo">
+      <div class="envoltorio problema__grade">
+        <h2 id="problema-titulo">{{t.problema.titulo}}</h2>
+        <div class="problema__corpo">
+          <ul class="sinais">
+            {{#cada t.problema.sinais}}<li>{{.}}</li>
+            {{/cada}}
+          </ul>
+          <p class="problema__fecho">{{t.problema.fecho}}</p>
+        </div>
+      </div>
+    </section>
