@@ -24,11 +24,14 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fontes/montserrat-latin-400-700.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/css/marca.css?v=2e28d5b4">
-  <link rel="stylesheet" href="/css/estilo.css?v=1fe55258">
+  <link rel="stylesheet" href="/css/estilo.css?v=a124d8c3">
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Alinha Processos e Sistemas","slogan":"Do papel ao sistema","description":"Consultoria em gestão de processos, documentação, treinamento de equipes e desenvolvimento de sistemas sob medida. Da organização da operação à implantação de soluções, com acompanhamento da direção da empresa.","url":"https://alinha-processos.pages.dev/","image":"https://alinha-processos.pages.dev/og.png","telephone":"+5581991239087","address":{"@type":"PostalAddress","addressLocality":"Caruaru","addressRegion":"PE","addressCountry":"BR"},"inLanguage":"pt-BR"}</script>
   <script src="/js/formulario.js?v=0380f071" defer></script>
   <script src="/js/faixa.js?v=458dece1" defer></script>
+  <script src="/js/desenho-topo.js?v=7c4daef1" defer></script>
+  <script src="/js/linha-tempo.js?v=71194765" defer></script>
+  <script src="/js/exemplo.js?v=a43eb7a6" defer></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -75,43 +78,40 @@
             <defs>
               <marker id="seta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-seta" d="M0 0 10 5 0 10z"/></marker>
             </defs>
-            <!-- Papel -->
+            <!-- Papel: fica sempre visível (é o ponto de partida do ciclo) -->
             <g transform="rotate(-6 100 150)">
               <rect class="d-papel" x="24" y="48" width="152" height="196"/>
               <path class="d-rabisco" d="M46 84h96M46 106h108M46 128h74M46 150h100M46 172h60M46 194h92M46 216h50"/>
               <circle class="d-alfinete" cx="100" cy="58" r="5"/>
             </g>
-            <!-- Fluxo -->
-            <path class="d-ligacao" d="M184 128h24" marker-end="url(#seta)"/>
-            <circle class="d-evento" cx="222" cy="128" r="12"/>
-            <path class="d-ligacao" d="M234 128h16" marker-end="url(#seta)"/>
-            <rect class="d-tarefa" x="252" y="106" width="78" height="44" rx="9"/>
-            <path class="d-tarefa-linha" d="M266 124h50M266 134h34"/>
-            <path class="d-ligacao" d="M330 128h14" marker-end="url(#seta)"/>
-            <path class="d-decisao" d="M370 104 394 128 370 152 346 128z"/>
-            <path class="d-ligacao" d="M394 128h14" marker-end="url(#seta)"/>
-            <rect class="d-tarefa" x="410" y="106" width="78" height="44" rx="9"/>
-            <path class="d-tarefa-linha" d="M424 124h50M424 134h30"/>
-            <path class="d-ligacao" d="M488 128h22" marker-end="url(#seta)"/>
-            <circle class="d-evento d-evento--fim" cx="524" cy="128" r="12"/>
-            <path class="d-ligacao" d="M370 152v30" marker-end="url(#seta)"/>
+            <!-- Fluxo: aparece em etapas (est-1 a est-6) e some no fim do ciclo -->
+            <g class="est est-1"><path class="d-ligacao" d="M184 128h24" marker-end="url(#seta)"/><circle class="d-evento" cx="222" cy="128" r="12"/></g>
+            <g class="est est-2"><path class="d-ligacao" d="M234 128h16" marker-end="url(#seta)"/><rect class="d-tarefa" x="252" y="106" width="78" height="44" rx="9"/><path class="d-tarefa-linha" d="M266 124h50M266 134h34"/></g>
+            <g class="est est-3"><path class="d-ligacao" d="M330 128h14" marker-end="url(#seta)"/><path class="d-decisao" d="M370 104 394 128 370 152 346 128z"/></g>
+            <g class="est est-4"><path class="d-ligacao" d="M394 128h14" marker-end="url(#seta)"/><rect class="d-tarefa" x="410" y="106" width="78" height="44" rx="9"/><path class="d-tarefa-linha" d="M424 124h50M424 134h30"/></g>
+            <g class="est est-5"><path class="d-ligacao" d="M488 128h22" marker-end="url(#seta)"/><circle class="d-evento d-evento--fim" cx="524" cy="128" r="12"/></g>
+            <g class="est est-6"><path class="d-ligacao" d="M370 152v30" marker-end="url(#seta)"/></g>
             <path class="d-pulso" d="M184 128h326"/>
-            <!-- Sistema -->
-            <rect class="d-tela" x="196" y="188" width="340" height="208" rx="12"/>
-            <path class="d-tela-barra" d="M196 200a12 12 0 0 1 12-12h316a12 12 0 0 1 12 12v16H196z"/>
-            <circle class="d-ponto" cx="214" cy="202" r="3.5"/><circle class="d-ponto" cx="227" cy="202" r="3.5"/><circle class="d-ponto" cx="240" cy="202" r="3.5"/>
-            <path class="d-menu" d="M216 240h52M216 260h40M216 280h46M216 300h34"/>
-            <rect class="d-linha-tela d-linha-tela--ativa" x="290" y="230" width="226" height="40"/>
-            <circle class="d-check-fundo" cx="310" cy="250" r="9"/><path class="d-check" d="m305.5 250 3.2 3.2 6-6.4"/>
-            <path class="d-texto-tela d-texto-tela--claro" d="M330 246h96M330 256h58"/>
-            <rect class="d-linha-tela" x="290" y="280" width="226" height="40"/>
-            <circle class="d-check-fundo d-check-fundo--claro" cx="310" cy="300" r="9"/><path class="d-check d-check--escuro" d="m305.5 300 3.2 3.2 6-6.4"/>
-            <path class="d-texto-tela" d="M330 296h84M330 306h52"/>
-            <rect class="d-linha-tela" x="290" y="330" width="226" height="40"/>
-            <circle class="d-check-vazio" cx="310" cy="350" r="8.5"/>
-            <path class="d-texto-tela" d="M330 346h104M330 356h40"/>
+            <!-- Sistema: a tela surge por último (est-7) -->
+            <g class="est est-7">
+              <rect class="d-tela" x="196" y="188" width="340" height="208" rx="12"/>
+              <path class="d-tela-barra" d="M196 200a12 12 0 0 1 12-12h316a12 12 0 0 1 12 12v16H196z"/>
+              <circle class="d-ponto" cx="214" cy="202" r="3.5"/><circle class="d-ponto" cx="227" cy="202" r="3.5"/><circle class="d-ponto" cx="240" cy="202" r="3.5"/>
+              <path class="d-menu" d="M216 240h52M216 260h40M216 280h46M216 300h34"/>
+              <rect class="d-linha-tela d-linha-tela--ativa" x="290" y="230" width="226" height="40"/>
+              <circle class="d-check-fundo" cx="310" cy="250" r="9"/><path class="d-check" d="m305.5 250 3.2 3.2 6-6.4"/>
+              <path class="d-texto-tela d-texto-tela--claro" d="M330 246h96M330 256h58"/>
+              <rect class="d-linha-tela" x="290" y="280" width="226" height="40"/>
+              <circle class="d-check-fundo d-check-fundo--claro" cx="310" cy="300" r="9"/><path class="d-check d-check--escuro" d="m305.5 300 3.2 3.2 6-6.4"/>
+              <path class="d-texto-tela" d="M330 296h84M330 306h52"/>
+              <rect class="d-linha-tela" x="290" y="330" width="226" height="40"/>
+              <circle class="d-check-vazio" cx="310" cy="350" r="8.5"/>
+              <path class="d-texto-tela" d="M330 346h104M330 356h40"/>
+            </g>
           </svg>
 
+          
+          <button type="button" class="desenho__pausa" data-pausar="Pausar animação" data-continuar="Retomar animação" hidden>Pausar animação</button>
         </div>
       </div>
     </section>
@@ -257,6 +257,7 @@
         </div>
         <div class="linha-tempo">
           <section class="fase fase--1" aria-labelledby="fase-1">
+            <span class="fase__progresso" aria-hidden="true"></span>
             <h3 id="fase-1" class="fase__titulo"><span class="fase__marca" aria-hidden="true"></span>Diagnóstico <span class="fase__faixa">Etapas 1 a 4</span></h3>
             <ol class="etapas">
               <li class="etapa" value="1">
@@ -291,6 +292,7 @@
             </ol>
           </section>
           <section class="fase fase--2" aria-labelledby="fase-2">
+            <span class="fase__progresso" aria-hidden="true"></span>
             <h3 id="fase-2" class="fase__titulo"><span class="fase__marca" aria-hidden="true"></span>Direção <span class="fase__faixa">Etapa 5</span></h3>
             <ol class="etapas">
               <li class="etapa" value="5">
@@ -304,6 +306,7 @@
             </ol>
           </section>
           <section class="fase fase--3" aria-labelledby="fase-3">
+            <span class="fase__progresso" aria-hidden="true"></span>
             <h3 id="fase-3" class="fase__titulo"><span class="fase__marca" aria-hidden="true"></span>Desenho <span class="fase__faixa">Etapa 6</span></h3>
             <ol class="etapas">
               <li class="etapa" value="6">
@@ -317,6 +320,7 @@
             </ol>
           </section>
           <section class="fase fase--4" aria-labelledby="fase-4">
+            <span class="fase__progresso" aria-hidden="true"></span>
             <h3 id="fase-4" class="fase__titulo"><span class="fase__marca" aria-hidden="true"></span>Implantação <span class="fase__faixa">Etapa 7</span></h3>
             <ol class="etapas">
               <li class="etapa" value="7">
@@ -346,76 +350,60 @@
           <svg class="fluxo fluxo--vertical" viewBox="0 0 360 716" role="img" aria-labelledby="exemplo-v-titulo exemplo-v-desc" xmlns="http://www.w3.org/2000/svg">
             <title id="exemplo-v-titulo">Exemplo de fluxo de admissão de um novo colaborador</title>
             <desc id="exemplo-v-desc">O fluxo começa com a contratação aprovada. O RH recebe os documentos e verifica se estão completos. Se faltarem documentos, solicita os itens pendentes e retorna à etapa de recebimento. Quando a documentação está completa, o RH cadastra o colaborador no sistema. O gestor da área prepara o posto de trabalho e os acessos, depois treina o colaborador na função. O fluxo termina quando o colaborador está pronto para iniciar suas atividades.</desc>
-            <defs><marker id="fv-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-seta" d="M0 0 10 5 0 10z"/></marker></defs>
             <rect class="f-raia" x="8" y="8" width="344" height="398"/>
             <rect class="f-raia" x="8" y="414" width="344" height="294"/>
             <text class="f-raia-nome" x="24" y="36">RH</text>
             <text class="f-raia-nome" x="24" y="442">Gestor da área</text>
-            <circle class="f-evento" cx="112" cy="64" r="14"/>
-            <text class="f-rotulo" x="138" y="69">Contratação aprovada</text>
-            <path class="f-ligacao" d="M112 78V104" marker-end="url(#fv-seta)"/>
-            <rect class="f-tarefa" rx="8" x="24" y="106" width="176" height="50"/>
-            <text class="f-texto" x="112" y="136">Receber documentos</text>
-            <path class="f-ligacao" d="M112 156V216" marker-end="url(#fv-seta)"/>
-            <path class="f-decisao" d="M112 218 138 244 112 270 86 244z"/>
-            <text class="f-rotulo f-rotulo--fim"><tspan x="104" y="186">Documentos</tspan><tspan x="104" y="203">completos?</tspan></text>
-            <path class="f-ligacao" d="M138 244H176" marker-end="url(#fv-seta)"/>
-            <text class="f-rotulo" x="146" y="236">Não</text>
-            <rect class="f-tarefa" rx="8" x="178" y="219" width="170" height="50"/>
-            <text class="f-texto"><tspan x="263" y="240">Solicitar documentos</tspan><tspan x="263" y="258">pendentes</tspan></text>
-            <path class="f-ligacao" d="M263 219V131H202" marker-end="url(#fv-seta)"/>
-            <path class="f-ligacao" d="M112 270V316" marker-end="url(#fv-seta)"/>
-            <text class="f-rotulo" x="120" y="300">Sim</text>
-            <rect class="f-tarefa f-tarefa--sistema" rx="8" x="24" y="318" width="176" height="50"/>
-            <text class="f-texto f-texto--sistema" x="112" y="348">Cadastrar no sistema</text>
-            <path class="f-ligacao" d="M112 368V446" marker-end="url(#fv-seta)"/>
-            <rect class="f-tarefa" rx="8" x="24" y="448" width="176" height="50"/>
-            <text class="f-texto"><tspan x="112" y="469">Preparar posto</tspan><tspan x="112" y="487">e acessos</tspan></text>
-            <path class="f-ligacao" d="M112 498V536" marker-end="url(#fv-seta)"/>
-            <rect class="f-tarefa" rx="8" x="24" y="538" width="176" height="50"/>
-            <text class="f-texto" x="112" y="568">Treinar na função</text>
-            <path class="f-ligacao" d="M112 588V626" marker-end="url(#fv-seta)"/>
-            <circle class="f-evento f-evento--fim" cx="112" cy="642" r="14"/>
-            <text class="f-rotulo"><tspan x="138" y="638">Colaborador pronto</tspan><tspan x="138" y="655">para iniciar</tspan></text>
-          </svg>
-          <svg class="fluxo fluxo--horizontal" viewBox="0 0 1080 352" role="img" aria-labelledby="exemplo-h-titulo exemplo-h-desc" xmlns="http://www.w3.org/2000/svg">
+            <g class="x x1"><circle class="f-evento" cx="112" cy="64" r="14"/><text class="f-rotulo" x="138" y="69">Contratação aprovada</text></g>
+            <g class="x x2"><rect class="f-tarefa" rx="8" x="24" y="106" width="176" height="50"/><text class="f-texto" x="112" y="136">Receber documentos</text></g>
+            <path class="f-ligacao x x3" pathLength="1" d="M112 78V106"/><path class="f-ponta x x3" d="M112 106l-5.5 -11h11z"/>
+            <path class="f-ligacao x x4" pathLength="1" d="M112 156V218"/><path class="f-ponta x x4" d="M112 218l-5.5 -11h11z"/>
+            <g class="x x5"><path class="f-decisao" d="M112 218 138 244 112 270 86 244z"/><text class="f-rotulo f-rotulo--fim"><tspan x="104" y="186">Documentos</tspan><tspan x="104" y="203">completos?</tspan></text></g>
+            <path class="f-ligacao x x6" pathLength="1" d="M138 244H178"/><path class="f-ponta x x6" d="M178 244l-11 -5.5v11z"/>
+            <g class="x x6"><text class="f-rotulo" x="146" y="236">Não</text></g>
+            <path class="f-ligacao x x6" pathLength="1" d="M112 270V318"/><path class="f-ponta x x6" d="M112 318l-5.5 -11h11z"/>
+            <g class="x x6"><text class="f-rotulo" x="120" y="300">Sim</text></g>
+            <g class="x x7"><rect class="f-tarefa" rx="8" x="178" y="219" width="170" height="50"/><text class="f-texto"><tspan x="263" y="240">Solicitar documentos</tspan><tspan x="263" y="258">pendentes</tspan></text></g>
+            <path class="f-ligacao x x8" pathLength="1" d="M263 219V131H200"/><path class="f-ponta x x8" d="M200 131l11 -5.5v11z"/>
+            <g class="x x9 x-destaque"><rect class="f-tarefa f-tarefa--sistema" rx="8" x="24" y="318" width="176" height="50"/><text class="f-texto f-texto--sistema" x="112" y="348">Cadastrar no sistema</text></g>
+            <path class="f-ligacao x x10" pathLength="1" d="M112 368V448"/><path class="f-ponta x x10" d="M112 448l-5.5 -11h11z"/>
+            <g class="x x10"><rect class="f-tarefa" rx="8" x="24" y="448" width="176" height="50"/><text class="f-texto"><tspan x="112" y="469">Preparar posto</tspan><tspan x="112" y="487">e acessos</tspan></text></g>
+            <path class="f-ligacao x x11" pathLength="1" d="M112 498V538"/><path class="f-ponta x x11" d="M112 538l-5.5 -11h11z"/>
+            <g class="x x11"><rect class="f-tarefa" rx="8" x="24" y="538" width="176" height="50"/><text class="f-texto" x="112" y="568">Treinar na função</text></g>
+            <path class="f-ligacao x x12" pathLength="1" d="M112 588V628"/><path class="f-ponta x x12" d="M112 628l-5.5 -11h11z"/>
+            <g class="x x12"><circle class="f-evento f-evento--fim" cx="112" cy="642" r="14"/><text class="f-rotulo"><tspan x="138" y="638">Colaborador pronto</tspan><tspan x="138" y="655">para iniciar</tspan></text></g>
+            </svg>
+<svg class="fluxo fluxo--horizontal" viewBox="0 0 1080 352" role="img" aria-labelledby="exemplo-h-titulo exemplo-h-desc" xmlns="http://www.w3.org/2000/svg">
             <title id="exemplo-h-titulo">Exemplo de fluxo de admissão de um novo colaborador</title>
             <desc id="exemplo-h-desc">O fluxo começa com a contratação aprovada. O RH recebe os documentos e verifica se estão completos. Se faltarem documentos, solicita os itens pendentes e retorna à etapa de recebimento. Quando a documentação está completa, o RH cadastra o colaborador no sistema. O gestor da área prepara o posto de trabalho e os acessos, depois treina o colaborador na função. O fluxo termina quando o colaborador está pronto para iniciar suas atividades.</desc>
-            <defs><marker id="fh-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-seta" d="M0 0 10 5 0 10z"/></marker></defs>
             <rect class="f-raia" x="8" y="8" width="1064" height="196"/>
             <rect class="f-raia" x="8" y="212" width="1064" height="132"/>
             <path class="f-raia-divisa" d="M48 8V204M48 212V344"/>
             <text class="f-raia-nome f-raia-nome--centro" transform="rotate(-90 34 106)" x="34" y="111">RH</text>
             <text class="f-raia-nome f-raia-nome--centro" transform="rotate(-90 34 278)" x="34" y="283">Gestor da área</text>
-            <circle class="f-evento" cx="96" cy="66" r="14"/>
-            <text class="f-rotulo f-rotulo--centro"><tspan x="96" y="104">Contratação</tspan><tspan x="96" y="121">aprovada</tspan></text>
-            <path class="f-ligacao" d="M110 66H146" marker-end="url(#fh-seta)"/>
-            <rect class="f-tarefa" rx="8" x="148" y="41" width="160" height="50"/>
-            <text class="f-texto" x="228" y="71">Receber documentos</text>
-            <path class="f-ligacao" d="M308 66H352" marker-end="url(#fh-seta)"/>
-            <path class="f-decisao" d="M380 40 406 66 380 92 354 66z"/>
-            <text class="f-rotulo f-rotulo--centro" x="380" y="28">Documentos completos?</text>
-            <path class="f-ligacao" d="M406 66H458" marker-end="url(#fh-seta)"/>
-            <text class="f-rotulo" x="414" y="58">Sim</text>
-            <path class="f-ligacao" d="M380 92V150H315" marker-end="url(#fh-seta)"/>
-            <text class="f-rotulo" x="388" y="124">Não</text>
-            <rect class="f-tarefa" rx="8" x="143" y="125" width="170" height="50"/>
-            <text class="f-texto"><tspan x="228" y="146">Solicitar documentos</tspan><tspan x="228" y="164">pendentes</tspan></text>
-            <path class="f-ligacao" d="M228 125V93" marker-end="url(#fh-seta)"/>
-            <rect class="f-tarefa f-tarefa--sistema" rx="8" x="460" y="41" width="180" height="50"/>
-            <text class="f-texto f-texto--sistema" x="550" y="71">Cadastrar no sistema</text>
-            <path class="f-ligacao" d="M640 66H730V244" marker-end="url(#fh-seta)"/>
-            <rect class="f-tarefa" rx="8" x="630" y="246" width="200" height="50"/>
-            <text class="f-texto" x="730" y="276">Preparar posto e acessos</text>
-            <path class="f-ligacao" d="M830 271H868" marker-end="url(#fh-seta)"/>
-            <rect class="f-tarefa" rx="8" x="870" y="246" width="150" height="50"/>
-            <text class="f-texto" x="945" y="276">Treinar na função</text>
-            <path class="f-ligacao" d="M1020 271H1033" marker-end="url(#fh-seta)"/>
-            <circle class="f-evento f-evento--fim" cx="1050" cy="271" r="14"/>
-            <text class="f-rotulo f-rotulo--fim"><tspan x="1066" y="314">Colaborador pronto</tspan><tspan x="1066" y="331">para iniciar</tspan></text>
+            <g class="x x1"><circle class="f-evento" cx="96" cy="66" r="14"/><text class="f-rotulo f-rotulo--centro"><tspan x="96" y="104">Contratação</tspan><tspan x="96" y="121">aprovada</tspan></text></g>
+            <g class="x x2"><rect class="f-tarefa" rx="8" x="148" y="41" width="160" height="50"/><text class="f-texto" x="228" y="71">Receber documentos</text></g>
+            <path class="f-ligacao x x3" pathLength="1" d="M110 66H148"/><path class="f-ponta x x3" d="M148 66l-11 -5.5v11z"/>
+            <path class="f-ligacao x x4" pathLength="1" d="M308 66H354"/><path class="f-ponta x x4" d="M354 66l-11 -5.5v11z"/>
+            <g class="x x5"><path class="f-decisao" d="M380 40 406 66 380 92 354 66z"/><text class="f-rotulo f-rotulo--centro" x="380" y="28">Documentos completos?</text></g>
+            <path class="f-ligacao x x6" pathLength="1" d="M406 66H460"/><path class="f-ponta x x6" d="M460 66l-11 -5.5v11z"/>
+            <g class="x x6"><text class="f-rotulo" x="414" y="58">Sim</text></g>
+            <path class="f-ligacao x x6" pathLength="1" d="M380 92V150H313"/><path class="f-ponta x x6" d="M313 150l11 -5.5v11z"/>
+            <g class="x x6"><text class="f-rotulo" x="388" y="124">Não</text></g>
+            <g class="x x7"><rect class="f-tarefa" rx="8" x="143" y="125" width="170" height="50"/><text class="f-texto"><tspan x="228" y="146">Solicitar documentos</tspan><tspan x="228" y="164">pendentes</tspan></text></g>
+            <path class="f-ligacao x x8" pathLength="1" d="M228 125V91"/><path class="f-ponta x x8" d="M228 91l-5.5 11h11z"/>
+            <g class="x x9 x-destaque"><rect class="f-tarefa f-tarefa--sistema" rx="8" x="460" y="41" width="180" height="50"/><text class="f-texto f-texto--sistema" x="550" y="71">Cadastrar no sistema</text></g>
+            <path class="f-ligacao x x10" pathLength="1" d="M640 66H730V246"/><path class="f-ponta x x10" d="M730 246l-5.5 -11h11z"/>
+            <g class="x x10"><rect class="f-tarefa" rx="8" x="630" y="246" width="200" height="50"/><text class="f-texto" x="730" y="276">Preparar posto e acessos</text></g>
+            <path class="f-ligacao x x11" pathLength="1" d="M830 271H870"/><path class="f-ponta x x11" d="M870 271l-11 -5.5v11z"/>
+            <g class="x x11"><rect class="f-tarefa" rx="8" x="870" y="246" width="150" height="50"/><text class="f-texto" x="945" y="276">Treinar na função</text></g>
+            <path class="f-ligacao x x12" pathLength="1" d="M1020 271H1036"/><path class="f-ponta x x12" d="M1036 271l-11 -5.5v11z"/>
+            <g class="x x12"><circle class="f-evento f-evento--fim" cx="1050" cy="271" r="14"/><text class="f-rotulo f-rotulo--fim"><tspan x="1066" y="314">Colaborador pronto</tspan><tspan x="1066" y="331">para iniciar</tspan></text></g>
           </svg>
 
           <figcaption class="exemplo__nota">Fluxo ilustrativo criado para demonstrar o método. Não representa um processo de cliente.</figcaption>
+          
+          <button type="button" class="exemplo__repetir" hidden>Ver de novo</button>
         </figure>
       </div>
     </section>

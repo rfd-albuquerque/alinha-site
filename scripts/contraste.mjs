@@ -70,6 +70,14 @@ const PARES = [
   ['fase-2', 'cor-fundo', 'trecho da linha do tempo na fase Direção', 3],
   ['fase-3', 'cor-fundo', 'trecho da linha do tempo na fase Desenho', 3],
   ['fase-4', 'cor-fundo', 'trecho da linha do tempo na fase Implantação', 3],
+  ['fase-1', 'cor-fundo', 'número da etapa ainda não alcançada (linha animada), fase 1', 4.5],
+  ['fase-2', 'cor-fundo', 'número da etapa ainda não alcançada, fase 2', 4.5],
+  ['fase-3', 'cor-fundo', 'número da etapa ainda não alcançada, fase 3', 4.5],
+  ['fase-4', 'cor-fundo', 'número da etapa ainda não alcançada, fase 4', 4.5],
+  ['cor-texto', 'cor-superficie', 'botão Pausar animação', 4.5],
+  ['cor-borda-campo', 'cor-fundo', 'borda do botão Pausar animação sobre a página', 3],
+  ['cor-sobre-escuro', 'cor-marca', 'botão Ver de novo sobre o painel do exemplo', 4.5],
+  ['cor-sol', 'cor-marca', 'Ver de novo com o mouse e foco no painel do exemplo', 4.5],
 ];
 
 // Pior caso do brilho: 10% de Sol (marca.css, --cor-brilho) sobre o ameixa claro do degradê.

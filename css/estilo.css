@@ -505,3 +505,98 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   .logos__copias, .logos__pausa { display: none; }
   .logos__janela { -webkit-mask-image: none; mask-image: none; }
 }
+
+/* ---------- Animações (missão 06) ----------
+   Todas só existem com JavaScript e com movimento permitido: os js põem as classes (desenho--vivo,
+   linha-tempo--viva, exemplo--armado). Sem eles, ou com prefers-reduced-motion, tudo fica no estado final. */
+
+/* Controles discretos (WCAG 2.2.2): Pausar animação e Ver de novo */
+.desenho__pausa, .exemplo__repetir {
+  display: block; min-height: 2.75rem; min-width: 2.75rem; padding: 0.4rem 0.9rem;
+  border: 1.5px solid var(--cor-borda-campo); border-radius: var(--raio-botao-pequeno); background: var(--cor-superficie);
+  color: var(--cor-texto); font: inherit; font-size: 0.9rem; font-weight: 650; cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.desenho__pausa { margin: 0.75rem 0 0 auto; }
+.desenho__pausa:hover { border-color: var(--cor-marca); color: var(--cor-marca); }
+.desenho__pausa:active, .exemplo__repetir:active { transform: scale(0.98); }
+.desenho__pausa[hidden], .exemplo__repetir[hidden] { display: none; }
+.exemplo__repetir { margin: 1rem auto 0; border-color: var(--cor-sobre-escuro-suave); background: transparent; color: var(--cor-sobre-escuro); }
+.exemplo__repetir:hover { border-color: var(--cor-sol); color: var(--cor-sol); }
+.exemplo__painel :focus-visible { outline-color: var(--cor-sol); }
+
+/* 1) Topo em ciclo de 12 s: papel parado; o fluxo se monta (0 a 45%), o sistema surge,
+   tudo fica parado até 90% (5,4 s) e some suavemente até 100%, que é igual ao início (sem salto). */
+.desenho { --ciclo: 12s; }
+@media (prefers-reduced-motion: no-preference) {
+  .desenho--vivo .est { animation: var(--ciclo) linear infinite both; }
+  .desenho--vivo .est-1 { animation-name: ciclo-1; }
+  .desenho--vivo .est-2 { animation-name: ciclo-2; }
+  .desenho--vivo .est-3 { animation-name: ciclo-3; }
+  .desenho--vivo .est-4 { animation-name: ciclo-4; }
+  .desenho--vivo .est-5 { animation-name: ciclo-5; }
+  .desenho--vivo .est-6 { animation-name: ciclo-6; }
+  .desenho--vivo .est-7 { animation-name: ciclo-7; }
+  .desenho--vivo .d-pulso { animation: ciclo-pulso var(--ciclo) linear infinite both; }
+  .desenho--vivo.desenho--pausado .est, .desenho--vivo.desenho--pausado .d-pulso { animation-play-state: paused; }
+}
+@keyframes ciclo-1 { 0%, 6% { opacity: 0; } 9%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ciclo-2 { 0%, 11% { opacity: 0; } 15%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ciclo-3 { 0%, 17% { opacity: 0; } 21%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ciclo-4 { 0%, 23% { opacity: 0; } 27%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ciclo-5 { 0%, 29% { opacity: 0; } 33%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ciclo-6 { 0%, 34% { opacity: 0; } 37%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ciclo-7 { 0%, 38% { opacity: 0; } 45%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ciclo-pulso {
+  0%, 33% { opacity: 0; stroke-dashoffset: 18; }
+  34% { opacity: 1; stroke-dashoffset: 18; }
+  40% { opacity: 1; stroke-dashoffset: -330; }
+  41%, 100% { opacity: 0; stroke-dashoffset: -330; }
+}
+
+/* 2) Linha do "Como funciona": o trilho fica claro e o progresso (cor da fase) o preenche conforme a rolagem. */
+.fase__progresso { display: none; }
+.linha-tempo--viva .fase::before { background: color-mix(in srgb, var(--f) 20%, var(--cor-fundo)); }
+.linha-tempo--viva .fase__progresso {
+  display: block; position: absolute; top: 0; bottom: 0; left: calc(var(--coluna) + var(--trilho) - 2px); width: 4px;
+  background: var(--f); transform: scaleY(0); transform-origin: top;
+}
+.linha-tempo--viva .fase:last-child .fase__progresso { bottom: 1.5rem; }
+.linha-tempo--viva .etapa__num {
+  background: var(--cor-fundo); color: var(--f);
+  box-shadow: 0 0 0 4px var(--cor-fundo), inset 0 0 0 3px var(--f);
+}
+/* Reserva (IntersectionObserver): a linha avança por etapa alcançada e volta quando a rolagem volta. */
+.linha-tempo--observada .fase__progresso { transform: scaleY(var(--progresso, 0)); transition: transform 0.5s ease; }
+.linha-tempo--observada .etapa__num { transition: background-color 0.3s ease, color 0.3s ease; }
+.linha-tempo--observada .etapa--alcancada .etapa__num { background: var(--f); color: var(--cor-sobre-marca); }
+@media (min-width: 60rem) { .linha-tempo--viva .fase:first-child .fase__progresso { top: 1rem; } }
+@keyframes crescer { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes acender { from { background-color: var(--cor-fundo); color: var(--f); } to { background-color: var(--f); color: var(--cor-sobre-marca); } }
+/* Navegadores com animation-timeline: tudo em CSS, nos dois sentidos da rolagem. A frente da linha acompanha
+   a altura de 60% da tela: começa quando o topo da fase chega lá e termina quando o fim da fase chega lá. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .linha-tempo--nativa .fase { view-timeline: --fase block; }
+    .linha-tempo--nativa .etapa { view-timeline: --etapa block; }
+    .linha-tempo--nativa .fase__progresso { animation: crescer linear both; animation-timeline: --fase; animation-range: cover 40vh cover calc(100% - 60vh); }
+    .linha-tempo--nativa .etapa__num { animation: acender linear both; animation-timeline: --etapa; animation-range: cover 40vh cover calc(40vh + 2.5rem); }
+  }
+}
+
+/* 3) Exemplo de fluxo: monta uma vez (cerca de 6,7 s) quando entra na tela; "Ver de novo" repete. */
+.f-ponta { fill: var(--cor-sobre-escuro-suave); }
+.x-destaque { transform-box: fill-box; transform-origin: center; }
+.x1 { --t: 0s; } .x2 { --t: 0.6s; } .x3 { --t: 1.2s; } .x4 { --t: 1.55s; } .x5 { --t: 2s; } .x6 { --t: 2.7s; }
+.x7 { --t: 3.3s; } .x8 { --t: 3.8s; } .x9 { --t: 4.4s; } .x10 { --t: 5.1s; } .x11 { --t: 5.65s; } .x12 { --t: 6.2s; }
+@media (prefers-reduced-motion: no-preference) {
+  .exemplo--armado .x { opacity: 0; }
+  .exemplo--armado .f-ligacao.x { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .exemplo--rodando .x { animation: x-surgir 0.45s ease-out var(--t, 0s) both; }
+  .exemplo--rodando .f-ligacao.x { animation-name: x-tracar; animation-duration: 0.5s; animation-timing-function: ease-in-out; }
+  .exemplo--rodando .f-ponta.x { animation-name: x-surgir; animation-duration: 0.2s; animation-delay: calc(var(--t, 0s) + 0.4s); }
+  .exemplo--rodando .x-destaque { animation-name: x-destacar; animation-duration: 0.7s; }
+}
+@keyframes x-surgir { from { opacity: 0; } to { opacity: 1; } }
+@keyframes x-tracar { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+@keyframes x-destacar { 0% { opacity: 0; transform: scale(0.94); } 60% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: scale(1); } }

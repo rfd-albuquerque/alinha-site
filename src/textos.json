@@ -21,7 +21,9 @@
     "subtitulo": "Organizo os processos da sua empresa, documento as rotinas, preparo sua equipe e desenvolvo sistemas sob medida para transformar o planejamento em prática.",
     "botao": "Falar no WhatsApp",
     "apoio": "Consultoria conduzida em conjunto com a direção da empresa.",
-    "desenho_rotulo": "Do papel ao sistema: anotações de trabalho se transformam em um fluxo organizado e, em seguida, na interface de um sistema."
+    "desenho_rotulo": "Do papel ao sistema: anotações de trabalho se transformam em um fluxo organizado e, em seguida, na interface de um sistema.",
+    "animacao_pausar": "Pausar animação",
+    "animacao_retomar": "Retomar animação"
   },
   "logos": {
     "titulo": "Algumas empresas que confiam no meu trabalho",
@@ -175,7 +177,8 @@
     "introducao": "A admissão de um novo colaborador ilustra como um fluxo torna visíveis as responsabilidades de cada setor, a sequência das atividades, os pontos de decisão e o momento de utilização do sistema.",
     "nota": "Fluxo ilustrativo criado para demonstrar o método. Não representa um processo de cliente.",
     "desenho_titulo": "Exemplo de fluxo de admissão de um novo colaborador",
-    "desenho_descricao": "O fluxo começa com a contratação aprovada. O RH recebe os documentos e verifica se estão completos. Se faltarem documentos, solicita os itens pendentes e retorna à etapa de recebimento. Quando a documentação está completa, o RH cadastra o colaborador no sistema. O gestor da área prepara o posto de trabalho e os acessos, depois treina o colaborador na função. O fluxo termina quando o colaborador está pronto para iniciar suas atividades."
+    "desenho_descricao": "O fluxo começa com a contratação aprovada. O RH recebe os documentos e verifica se estão completos. Se faltarem documentos, solicita os itens pendentes e retorna à etapa de recebimento. Quando a documentação está completa, o RH cadastra o colaborador no sistema. O gestor da área prepara o posto de trabalho e os acessos, depois treina o colaborador na função. O fluxo termina quando o colaborador está pronto para iniciar suas atividades.",
+    "repetir": "Ver de novo"
   },
   "sobre": {
     "titulo": "Sobre mim",
