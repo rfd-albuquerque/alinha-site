@@ -116,10 +116,85 @@ test('exemplo animado: linhas com pathLength, doze passos nos dois desenhos, sem
   assert.match(js, /exemplo--armado/);
 });
 
-test('controles novos: alvo de toque de 44 px e foco visível herdado', () => {
+test('controles de pausa e repetição: discretos (13 px, peso normal, cinza), alvo de 24 px ou mais e contorno de foco', () => {
   const c = css();
-  for (const sel of ['.desenho__pausa', '.exemplo__repetir']) {
-    const regra = c.match(new RegExp(`${sel.replace('.', '\\.')}[^{]*\\{[^}]*min-height:\\s*2\\.75rem`));
-    assert.ok(regra, `${sel}: min-height 2.75rem (44 px)`);
+  for (const sel of ['.desenho__pausa', '.exemplo__repetir', '.logos__pausa']) {
+    const regra = c.match(new RegExp(`${sel.replace('.', '\.')}[^{]*\{([^}]*)\}`));
+    assert.ok(regra, sel);
+    assert.match(regra[1], /font-size:\s*0\.8125rem/, `${sel}: 13 px`);
+    assert.match(regra[1], /font-weight:\s*400/, `${sel}: peso normal`);
+    assert.match(regra[1], /min-height:\s*2rem/, `${sel}: alvo de 32 px (mínimo de 24 px do WCAG 2.5.8)`);
+    assert.doesNotMatch(regra[1], /var\(--cor-marca\)/, `${sel}: sem cor de ação`);
   }
+  assert.match(c, /:focus-visible \{ outline: 3px solid var\(--cor-foco\)/);
+  assert.match(c, /\.exemplo__painel :focus-visible \{ outline-color: var\(--cor-sol\)/);
+});
+
+test('item 0: nenhuma linha do desenho vertical cruza o rótulo das raias', () => {
+  const h = html();
+  const v = h.match(/<svg class="fluxo fluxo--vertical"[\s\S]*?<\/svg>/)[0];
+  const nomes = [...v.matchAll(/<text class="f-raia-nome f-raia-nome--fim" x="(\d+)" y="(\d+)">([^<]+)<\/text>/g)];
+  assert.deepEqual(nomes.map((m) => m[3]), ['RH', 'Gestor da área']);
+  // Rótulos ancorados à direita (x = 336): ocupam no máximo 130 px à esquerda desse ponto; as linhas verticais (x = 112 e x = 263) ficam longe.
+  for (const [, x, y, nome] of nomes) {
+    const largura = nome.length * 8.5;
+    const xi = Number(x) - largura, xf = Number(x);
+    const linhas = [...v.matchAll(/d="M(\d+) (\d+)V(\d+)(?:H\d+)?"/g)].map((m) => ({ x: Number(m[1]), a: Math.min(Number(m[2]), Number(m[3])), b: Math.max(Number(m[2]), Number(m[3])) }));
+    for (const l of linhas) {
+      const cruza = l.x >= xi - 4 && l.x <= xf + 4 && l.a <= Number(y) + 4 && l.b >= Number(y) - 16;
+      assert.ok(!cruza, `linha x=${l.x} (${l.a}-${l.b}) cruza o rótulo ${nome}`);
+    }
+  }
+});
+
+test('topo sem frase de apoio; rodapé com slogan em destaque, link do WhatsApp com glifo oficial e botão de privacidade', () => {
+  const h = html();
+  assert.doesNotMatch(h, /topo__apoio|Consultoria conduzida em conjunto/);
+  assert.doesNotMatch(css(), /topo__apoio/);
+  assert.ok(!('apoio' in JSON.parse(ler('src/textos.json')).topo));
+  const rodape = h.match(/<footer[\s\S]*<\/footer>/)[0];
+  assert.match(rodape, /<p class="rodape__slogan">Do papel ao sistema<\/p>/);
+  assert.match(rodape, /<a class="rodape__whatsapp" href="https:\/\/wa\.me\/5581991239087\?text=[^"]+" data-origem="rodape" aria-label="WhatsApp: \(81\) 99123-9087"><img class="rodape__whatsapp-icone" src="\/img\/whatsapp\.svg" alt="" width="20" height="20"[^>]*><strong>\(81\) 99123-9087<\/strong><\/a>/);
+  assert.match(rodape, /<a class="rodape__privacidade" href="\/privacidade">Aviso de privacidade<\/a>/);
+  const svg = ler('img/whatsapp.svg');
+  assert.match(svg, /viewBox="0 0 720 720"/);
+  assert.equal((svg.match(/<path /g) || []).length, 2, 'glifo oficial: dois caminhos, sem redesenho');
+  assert.doesNotMatch(svg, /<script|onload|xlink:href|<image/i);
+  assert.doesNotMatch(css(), /rodape__slogan[^}]*font-style/, 'sem itálico no slogan');
+  assert.match(css(), /\.rodape__marca \.rodape__slogan \{[^}]*color: var\(--cor-sol\)[^}]*font-weight: 700/);
+});
+
+test('pilares: texto dentro de cada pilar, sem hifenização, 14 px no mínimo e pilares empilhados quando não cabem', () => {
+  const h = html();
+  const miolo = h.match(/<div class="templo__miolo">[\s\S]*?<div class="templo__base"/)[0];
+  const pilares = [...miolo.matchAll(/<div class="templo__pilar[^"]*">\s*<h3 class="templo__titulo">([^<]+)<\/h3>\s*<p class="templo__texto">([^<]+)<\/p>\s*<\/div>/g)];
+  assert.deepEqual(pilares.map((m) => m[1]), ['Processos', 'Pessoas', 'Sistemas']);
+  const c = css();
+  for (const m of c.matchAll(/\.templo[^{]*\{[^}]*\}/g)) assert.doesNotMatch(m[0], /hyphens:\s*auto/, 'nenhuma hifenização automática nos pilares');
+  assert.match(c, /\.templo__pilar \{[^}]*hyphens: manual/);
+  for (const m of c.matchAll(/\.templo__texto \{[^}]*font-size:\s*([\d.]+)rem/g)) assert.ok(Number(m[1]) >= 0.875, `texto do pilar abaixo de 14 px (${m[1]}rem)`);
+  assert.match(c, /@container \(min-width: 27\.5rem\)/);
+  assert.match(c, /\.templo \{[^}]*container-type: inline-size/);
+});
+
+test('fundos BPMN do topo e dos pilares com furo em degradê (mask-composite) e versão própria para o celular', () => {
+  const c = css();
+  assert.match(c, /\.topo__desenho::before, \.topo__desenho::after, \.templo::before, \.templo::after \{/);
+  assert.match(c, /mask-composite: intersect, intersect/);
+  assert.match(c, /--furo: radial-gradient\(ellipse/);
+  assert.match(c, /--furo-linear: linear-gradient\(180deg/);
+  assert.doesNotMatch(c, /\.topo::before|\.topo::after/);
+  assert.doesNotMatch(c, /#[0-9a-fA-F]{3,8}\b/, 'cor fora de marca.css');
+});
+
+test('método sem losangos, nota do exemplo nova e em itálico, fechamento sem o número repetido', () => {
+  const h = html();
+  assert.doesNotMatch(h, /fase__marca/);
+  assert.doesNotMatch(css(), /fase__marca/);
+  assert.match(h, /<figcaption class="exemplo__nota">Fluxo ilustrativo criado para demonstrar o método\. Não representa um processo real\.<\/figcaption>/);
+  assert.match(css(), /\.exemplo__nota \{[^}]*font-style: italic/);
+  const fechamento = h.match(/<section id="contato"[\s\S]*?<\/section>/)[0];
+  assert.doesNotMatch(fechamento, /final__numero|99123-9087/);
+  assert.match(h, /99123-9087/, 'o número continua no rodapé');
+  assert.match(ler('../conteudo/textos-revisados-2026-12-01.md'), /Não representa um processo real\./);
 });

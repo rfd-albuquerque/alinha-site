@@ -6,10 +6,14 @@
           {{/cada}}
         </div>
         <div class="templo">
-          <p class="templo__teto">{{t.diferencial.teto}}</p>
-          {{#cada t.diferencial.pilares}}<h3 class="templo__pilar templo__pilar--{{@numero}}">{{titulo}}</h3>
-          <p class="templo__texto templo__texto--{{@numero}}">{{texto}}</p>
-          {{/cada}}<div class="templo__base" aria-hidden="true"></div>
+          <div class="templo__miolo">
+            <p class="templo__teto">{{t.diferencial.teto}}</p>
+            {{#cada t.diferencial.pilares}}<div class="templo__pilar templo__pilar--{{@numero}}">
+              <h3 class="templo__titulo">{{titulo}}</h3>
+              <p class="templo__texto">{{texto}}</p>
+            </div>
+            {{/cada}}<div class="templo__base" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
     </section>
