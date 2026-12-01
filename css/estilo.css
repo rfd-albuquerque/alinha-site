@@ -32,7 +32,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 
 .pular {
   position: absolute; left: 1rem; top: -4rem; z-index: 100;
-  padding: 0.75rem 1rem;
+  padding: 0.75rem 1rem; border-radius: var(--raio-botao-pequeno);
   background: var(--cor-marca); color: var(--cor-sobre-marca); font-weight: 700;
 }
 .pular:focus { top: 1rem; color: var(--cor-sobre-marca); }
@@ -42,7 +42,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .botao {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
   min-height: 3rem; padding: 0.8rem 1.5rem;
-  border: 0; border-radius: 0;
+  border: 0; border-radius: var(--raio-botao);
   font: inherit; font-weight: 650; line-height: 1.2; text-align: center; text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
@@ -79,11 +79,12 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .menu__lista a:hover { color: var(--cor-marca); text-decoration: underline; }
 .menu__item { display: none; }
 .menu__lista .menu__contato {
-  margin-left: 0.5rem; padding-inline: 1rem; border: 1.5px solid var(--cor-marca);
+  margin-left: 0.5rem; padding-inline: 1rem; border: 1.5px solid var(--cor-marca); border-radius: var(--raio-botao);
   color: var(--cor-marca); font-weight: 650;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .menu__lista .menu__contato:hover { background: var(--cor-marca); color: var(--cor-sobre-marca); text-decoration: none; }
+.menu__lista .menu__contato:active { background: var(--cor-marca-forte); transform: scale(0.98); }
 @media (min-width: 48rem) {
   html { scroll-padding-top: 6.5rem; }
   .cabecalho__linha { min-height: 5.75rem; }
@@ -92,12 +93,6 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 
 /* ---------- Topo ---------- */
 .topo { position: relative; isolation: isolate; padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3.5rem, 8vw, 6rem); }
-/* Fundo claro: trecho de diagrama quase invisível no canto superior direito. */
-.topo::before, .texto-legal::before {
-  content: ""; position: absolute; top: 0; right: 0; z-index: -1;
-  width: 15rem; height: 2.5rem; pointer-events: none; /* no celular, só a faixa da margem */
-  background: url("../img/marca/padrao-bpmn.svg#claro") right top / 15rem 10rem no-repeat;
-}
 .topo__grade { display: grid; gap: 2.75rem; align-items: center; }
 .topo h1 { max-width: 20ch; }
 .topo__sub { margin-top: 1.25rem; color: var(--cor-texto-suave); font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); }
@@ -106,7 +101,6 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 @media (min-width: 60rem) {
   .topo { display: grid; align-content: center; min-height: min(calc(100svh - 5.75rem), 56rem); }
   .topo__grade { grid-template-columns: 1.05fr 1fr; gap: 4rem; }
-  .topo::before, .texto-legal::before { width: 26rem; height: 17rem; background-size: 26rem 17rem; }
 }
 
 /* Desenho do topo: do papel ao sistema. Traços em lavanda-cinza para ganhar contraste;
@@ -148,21 +142,56 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
     radial-gradient(130% 120% at 80% 15%, var(--cor-escuro-claro) 0%, var(--cor-escuro) 52%, var(--cor-escuro-fundo) 100%);
   background-color: var(--cor-escuro);
 }
-/* Diagrama discreto: fica nas margens de cima e de baixo, fora do texto e do logo. */
-.secao--escura::before, .secao--escura::after {
-  content: ""; position: absolute; right: 0; left: 0; z-index: -1; height: 3.5rem; pointer-events: none;
-  background: url("../img/marca/padrao-bpmn.svg#faixa") right center / 26.25rem 3.5rem no-repeat;
+
+/* ---------- Fundos BPMN (aprovado pelo Rafael em 01/12/2026) ----------
+   Duas máscaras SVG por área: ::before desenha a estrutura (raias, eventos, atividades, gateways, fluxos) e
+   ::after só o caminho principal, em cor de destaque. A cor vem de marca.css; o texto fica por cima (z-index -1)
+   e o contraste do pior caso é conferido em scripts/contraste.mjs. Celular e telas largas têm desenho próprio.
+   Texto e logo ficam fora da área mais carregada do desenho: o fluxo nasce à direita e sangra pela borda. */
+:root {
+  --bpmn-estrutura: url("/img/marca/fundo-bpmn-movel.svg");
+  --bpmn-caminho: url("/img/marca/fundo-bpmn-caminho-movel.svg");
+  --bpmn-proporcao: 480 / 700;
 }
-.secao--escura::before { top: 0.25rem; }
-.secao--escura::after { bottom: 0.25rem; background-image: url("../img/marca/padrao-bpmn.svg#caminho"); }
-@media (min-width: 60rem) {
-  .secao--escura::before, .secao--escura::after { height: 4.5rem; background-size: 33.75rem 4.5rem; }
-  .secao--escura::before { left: 40%; }
-  /* No rodapé, só em telas largas: no celular invadiria a área de proteção do logo. */
-  .rodape::before {
-    content: ""; position: absolute; top: 0; right: 0; left: 45%; z-index: -1; height: 2.75rem; pointer-events: none;
-    background: url("../img/marca/padrao-bpmn.svg#faixa") right center / 20.625rem 2.75rem no-repeat;
+@media (min-width: 48rem) {
+  :root {
+    --bpmn-estrutura: url("/img/marca/fundo-bpmn.svg");
+    --bpmn-caminho: url("/img/marca/fundo-bpmn-caminho.svg");
+    --bpmn-proporcao: 1200 / 720;
   }
+}
+.topo, .texto-legal, .secao--escura, .rodape { overflow: clip; }
+@supports not (overflow: clip) { .topo, .texto-legal, .secao--escura, .rodape { overflow: hidden; } }
+.topo, .texto-legal { --bpmn-cor: var(--cor-marca); --bpmn-cor-caminho: var(--cor-destaque); --bpmn-op: var(--bpmn-claro); --bpmn-op-caminho: var(--bpmn-claro-caminho); }
+.secao--escura, .rodape { --bpmn-cor: var(--cor-sobre-escuro); --bpmn-cor-caminho: var(--cor-sol); --bpmn-op: var(--bpmn-escuro); --bpmn-op-caminho: var(--bpmn-escuro-caminho); }
+.topo::before, .topo::after, .texto-legal::before, .texto-legal::after,
+.secao--escura::before, .secao--escura::after, .rodape::before, .rodape::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: var(--bpmn-topo, 0); right: var(--bpmn-direita, 0); bottom: var(--bpmn-base, auto);
+  width: var(--bpmn-larg); aspect-ratio: var(--bpmn-proporcao);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+}
+.topo::before, .texto-legal::before, .secao--escura::before, .rodape::before {
+  -webkit-mask-image: var(--bpmn-estrutura); mask-image: var(--bpmn-estrutura); background: var(--bpmn-cor); opacity: var(--bpmn-op);
+}
+.topo::after, .texto-legal::after, .secao--escura::after, .rodape::after {
+  -webkit-mask-image: var(--bpmn-caminho); mask-image: var(--bpmn-caminho); background: var(--bpmn-cor-caminho); opacity: var(--bpmn-op-caminho);
+}
+/* Celular (desenho vertical): cerca de 60 a 90% da largura da tela, sangrando pela direita. */
+.topo { --bpmn-larg: 20rem; --bpmn-direita: -5rem; --bpmn-topo: auto; --bpmn-base: 0; }  /* no celular fica atrás da ilustração, longe do título */
+.texto-legal { --bpmn-larg: 14rem; --bpmn-direita: -2rem; --bpmn-topo: 0.5rem; }
+.secao--escura { --bpmn-larg: 22rem; --bpmn-direita: -5rem; --bpmn-topo: 1rem; }
+.rodape { --bpmn-larg: 15rem; --bpmn-direita: -2rem; --bpmn-topo: auto; --bpmn-base: 0; }
+/* Telas médias e largas (desenho horizontal): de 40 a 100% da largura útil, conforme a seção. */
+@media (min-width: 48rem) {
+  .topo { --bpmn-larg: 44rem; --bpmn-direita: -6rem; --bpmn-topo: 0; --bpmn-base: auto; }
+  .texto-legal { --bpmn-larg: 32rem; --bpmn-direita: -4rem; }
+  .secao--escura { --bpmn-larg: 50rem; --bpmn-direita: -12rem; --bpmn-topo: -3rem; }
+  .rodape { --bpmn-larg: 34rem; --bpmn-direita: -5rem; --bpmn-topo: -3rem; --bpmn-base: auto; }
+}
+@media (min-width: 80rem) {
+  .topo { --bpmn-larg: 56rem; --bpmn-direita: -8rem; }
+  .texto-legal { --bpmn-larg: 40rem; }
 }
 
 /* Problema */
@@ -189,11 +218,11 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .cartoes { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
 .cartao {
   display: grid; grid-template-columns: 2.75rem 1fr; column-gap: 1rem; align-items: start;
-  padding: 1.25rem; border: 1px solid var(--cor-linha); border-radius: var(--raio-painel);
+  padding: 1.25rem; border: 1px solid var(--cor-linha); border-radius: var(--raio-cartao);
   background: var(--cor-superficie);
 }
 .cartao__icone {
-  grid-row: span 2; width: 2.75rem; height: 2.75rem; padding: 0.55rem;
+  grid-row: span 2; width: 2.75rem; height: 2.75rem; padding: 0.55rem; border-radius: var(--raio-botao-pequeno);
   background: var(--cor-marca); color: var(--cor-sobre-marca); --detalhe: var(--cor-sol);
 }
 .cartao__titulo { margin: 0.15rem 0 0.35rem; font-size: 1.1rem; }
@@ -205,7 +234,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .cartao--destaque p { color: var(--cor-texto); font-size: 1.08rem; }
 .chamada-meio {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;
-  margin-top: 2.5rem; padding: 1.75rem; border-radius: var(--raio-painel); background: var(--cor-marca-suave);
+  margin-top: 2.5rem; padding: 1.75rem; border-radius: var(--raio-destaque); background: var(--cor-marca-suave);
 }
 .chamada-meio__texto { margin: 0; font-family: var(--fonte-titulo); font-size: clamp(1.15rem, 1rem + 0.7vw, 1.35rem); font-weight: 700; line-height: 1.25; }
 @media (max-width: 30rem) { .chamada-meio .botao { width: 100%; } }
@@ -300,10 +329,10 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .exemplo__cabeca p:last-child { color: var(--cor-texto-suave); font-size: 1.15rem; }
 .etiqueta {
   display: inline-block; margin-bottom: 1rem; padding: 0.2rem 0.65rem;
-  border: 1.5px solid var(--cor-destaque); color: var(--cor-destaque);
+  border: 1.5px solid var(--cor-destaque); border-radius: var(--raio-botao-pequeno); color: var(--cor-destaque);
   font-size: 0.9rem; font-weight: 700; line-height: 1.4;
 }
-.exemplo__painel { margin: 2.25rem 0 0; padding: clamp(0.75rem, 3vw, 2rem); border-radius: var(--raio-painel); background: var(--cor-marca); }
+.exemplo__painel { margin: 2.25rem 0 0; padding: clamp(0.75rem, 3vw, 2rem); border-radius: var(--raio-destaque); background: var(--cor-marca); }
 .exemplo__nota { margin-top: 1rem; color: var(--cor-sobre-escuro-suave); font-size: 0.9rem; text-align: center; }
 /* Só um desenho existe para leitores de tela: o outro fica com display: none. */
 .fluxo { width: 100%; height: auto; }
@@ -334,7 +363,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 
 /* Sobre */
 .sobre__grade { display: grid; gap: 2rem; align-items: center; }
-.sobre__foto { width: 100%; max-width: 20rem; height: auto; border-radius: var(--raio-painel); }
+.sobre__foto { width: 100%; max-width: 20rem; height: auto; border-radius: var(--raio-cartao); }
 @media (min-width: 48rem) { .sobre__grade { grid-template-columns: 20rem 1fr; gap: 3.5rem; } }
 
 /* Perguntas */
@@ -366,13 +395,13 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .final__numero { margin-top: 1rem; color: var(--cor-texto-suave); font-size: 0.95rem; }
 .formulario {
   display: grid; gap: 1.1rem; padding: 1.75rem;
-  border: 1px solid var(--cor-linha); border-radius: var(--raio-painel); background: var(--cor-superficie);
+  border: 1px solid var(--cor-linha); border-radius: var(--raio-formulario); background: var(--cor-superficie);
 }
 .formulario__titulo { font-size: 1.2rem; }
 .campo label { display: block; margin-bottom: 0.4rem; font-weight: 650; }
 .campo input, .campo textarea {
   width: 100%; padding: 0.75rem 0.9rem;
-  border: 1.5px solid var(--cor-borda-campo); border-radius: 0;
+  border: 1.5px solid var(--cor-borda-campo); border-radius: var(--raio-campo);
   background: var(--cor-superficie); color: var(--cor-texto);
   font: inherit; font-size: 1rem;
 }
@@ -390,7 +419,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .logos__titulo { margin: 0; font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem); }
 .logos__pausa {
   min-height: 2.75rem; min-width: 2.75rem; padding: 0.4rem 0.9rem;
-  border: 1.5px solid var(--cor-borda-campo); border-radius: 0; background: var(--cor-superficie);
+  border: 1.5px solid var(--cor-borda-campo); border-radius: var(--raio-botao-pequeno); background: var(--cor-superficie);
   color: var(--cor-texto); font: inherit; font-size: 0.9rem; font-weight: 650; cursor: pointer;
 }
 .logos__pausa:hover { border-color: var(--cor-marca); color: var(--cor-marca); }

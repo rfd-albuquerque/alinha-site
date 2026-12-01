@@ -67,6 +67,20 @@
   --cor-linha-escura: color-mix(in srgb, var(--cor-sobre-marca) 15%, transparent);
   --cor-estria: color-mix(in srgb, var(--cor-sobre-marca) 7%, transparent);
 
-  /* Cantos: 12 px só em cartões e painéis. Botões, campos e etiquetas são retos. */
-  --raio-painel: 0.75rem;
+  /* Cantos arredondados (aprovado pelo Rafael em 01/12/2026): uma só família, sem cápsula.
+     Formas BPMN, fios, barras, divisórias e traços de ícone seguem com pontas retas e não usam estes tokens. */
+  --raio-botao-pequeno: 0.375rem;  /*  6 px: Pausar, Ver de novo, etiqueta, quadro dos ícones, link de pular */
+  --raio-botao: 0.5rem;            /*  8 px: botões e Contato */
+  --raio-campo: 0.5rem;            /*  8 px: campos do formulário */
+  --raio-cartao: 0.75rem;          /* 12 px: cartões e foto */
+  --raio-destaque: 0.875rem;       /* 14 px: chamada do meio e painel do exemplo */
+  --raio-formulario: 1rem;         /* 16 px: formulário */
+
+  /* Fundos BPMN (aprovado pelo Rafael em 01/12/2026): máscaras em img/marca/fundo-bpmn*.svg, pintadas pelo CSS.
+     Fundo claro: ameixa (estrutura) e ouro queimado (caminho). Fundo escuro: névoa e Sol (Sol só sobre ameixa).
+     Opacidades conferidas em scripts/contraste.mjs, no pior caso (traço sob o texto). */
+  --bpmn-claro: 0.11;
+  --bpmn-claro-caminho: 0.2;
+  --bpmn-escuro: 0.13;
+  --bpmn-escuro-caminho: 0.12;
 }

@@ -27,10 +27,10 @@
 
   "mostrar_logos": true,
   "logos": [
-    { "nome": "Grupo N9", "alt": "Logotipo do Grupo N9", "arquivo": "img/clientes/grupo-n9.webp", "largura": 107, "altura": 96, "altura_exibicao": 48, "autorizado": true },
-    { "nome": "A Fórmula Caruaru", "arquivo": "img/clientes/a-formula-caruaru.webp", "largura": 231, "altura": 100, "altura_exibicao": 50, "autorizado": true },
-    { "nome": "AutoVip Associação", "arquivo": "img/clientes/autovip-associacao.webp", "largura": 306, "altura": 88, "altura_exibicao": 44, "autorizado": true },
-    { "nome": "Caruá Auto Center", "arquivo": "img/clientes/carua-auto-center.webp", "largura": 152, "altura": 116, "altura_exibicao": 58, "autorizado": true }
+    { "nome": "Grupo N9", "alt": "Logotipo do Grupo N9", "arquivo": "img/clientes/grupo-n9.webp", "largura": 120, "altura": 108, "altura_exibicao": 54, "autorizado": true },
+    { "nome": "A Fórmula Caruaru", "arquivo": "img/clientes/a-formula-caruaru.webp", "largura": 240, "altura": 104, "altura_exibicao": 52, "autorizado": true },
+    { "nome": "AutoVip Associação", "arquivo": "img/clientes/autovip-associacao.webp", "largura": 278, "altura": 80, "altura_exibicao": 40, "autorizado": true },
+    { "nome": "Caruá Auto Center", "arquivo": "img/clientes/carua-auto-center.webp", "largura": 141, "altura": 108, "altura_exibicao": 54, "autorizado": true }
   ],
   "_logos_leia": "Cada item: nome, arquivo (em img/clientes/), largura e altura do arquivo em px, altura_exibicao (px na faixa) e autorizado: true. alt é opcional (padrão: \"Logotipo da <nome>\"). Logo sem autorização não entra. Para incluir ou retirar uma empresa, basta editar esta lista e rodar node scripts/gerar.mjs. Arquivos novos: gere com conteudo/logos-clientes/preparar-logos.py (fora deste repositório).",
 

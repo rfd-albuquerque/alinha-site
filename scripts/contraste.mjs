@@ -77,6 +77,28 @@ if (cores['cor-sol'] && cores['cor-escuro-claro']) {
   cores.brilho = '#' + [1, 3, 5].map((i) => Math.round(0.1 * parseInt(cores['cor-sol'].slice(i, i + 2), 16) + 0.9 * parseInt(cores['cor-escuro-claro'].slice(i, i + 2), 16)).toString(16).padStart(2, '0')).join('');
 }
 
+// Fundos BPMN (missão 06): pior caso é o traço (cor plena na opacidade de marca.css) sob o texto.
+const num = Object.fromEntries([...css.matchAll(/--(bpmn-[\w-]+):\s*([\d.]+)\s*;/g)].map((m) => [m[1], Number(m[2])]));
+const mistura = (frente, fundo, a) => '#' + [1, 3, 5].map((i) => Math.round(a * parseInt(frente.slice(i, i + 2), 16) + (1 - a) * parseInt(fundo.slice(i, i + 2), 16)).toString(16).padStart(2, '0')).join('');
+if (num['bpmn-claro'] !== undefined) {
+  cores['bpmn-claro-estrutura'] = mistura(cores['cor-marca'], cores['cor-fundo'], num['bpmn-claro']);
+  cores['bpmn-claro-caminho'] = mistura(cores['cor-destaque'], cores['cor-fundo'], num['bpmn-claro-caminho']);
+  cores['bpmn-escuro-estrutura'] = mistura(cores['cor-sobre-escuro'], cores['cor-escuro-claro'], num['bpmn-escuro']);
+  cores['bpmn-escuro-caminho'] = mistura(cores['cor-sol'], cores['cor-escuro-claro'], num['bpmn-escuro-caminho']);
+  cores['bpmn-escuro-caminho-brilho'] = mistura(cores['cor-sol'], cores.brilho, num['bpmn-escuro-caminho']);
+  PARES.push(
+    ['cor-texto', 'bpmn-claro-estrutura', 'título sobre o traço do fundo BPMN claro', 4.5],
+    ['cor-texto-suave', 'bpmn-claro-estrutura', 'texto secundário sobre o traço do fundo BPMN claro', 4.5],
+    ['cor-texto', 'bpmn-claro-caminho', 'título sobre o caminho em ouro do fundo BPMN claro', 4.5],
+    ['cor-texto-suave', 'bpmn-claro-caminho', 'texto secundário sobre o caminho em ouro do fundo BPMN claro', 4.5],
+    ['cor-sobre-escuro', 'bpmn-escuro-estrutura', 'texto sobre o traço do fundo BPMN escuro', 4.5],
+    ['cor-sobre-escuro-suave', 'bpmn-escuro-estrutura', 'texto secundário sobre o traço do fundo BPMN escuro', 4.5],
+    ['cor-sobre-escuro', 'bpmn-escuro-caminho', 'texto sobre o caminho em Sol do fundo BPMN escuro', 4.5],
+    ['cor-sobre-escuro-suave', 'bpmn-escuro-caminho', 'texto secundário sobre o caminho em Sol do fundo BPMN escuro', 4.5],
+    ['cor-sobre-escuro-suave', 'bpmn-escuro-caminho-brilho', 'texto secundário: caminho em Sol sob o brilho (pior caso)', 4.5],
+  );
+}
+
 let falhas = 0;
 for (const [frente, fundo, uso, minimo] of PARES) {
   if (!cores[frente] || !cores[fundo]) {
