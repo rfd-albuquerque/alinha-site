@@ -14,6 +14,11 @@
         {{! PENDENTE: razão social, CNPJ e e-mail entram pelo config.json (docs/pendencias-pagina.md). }}
         <li><a class="rodape__privacidade" href="/privacidade">{{t.rodape.privacidade}}</a></li>
       </ul>
-      <p class="rodape__direitos">© {{ano}} <span translate="no">{{site.nome_completo}}</span></p>
+    </div>
+    {{! Faixa inferior de largura total: o fundo BPMN passa por trás, mais fraco. }}
+    <div class="rodape__faixa">
+      <div class="envoltorio">
+        <p class="rodape__direitos">© {{ano}} <span translate="no">{{site.nome_completo}}</span></p>
+      </div>
     </div>
   </footer>

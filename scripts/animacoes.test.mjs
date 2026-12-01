@@ -177,27 +177,27 @@ test('pilares: texto dentro de cada pilar, sem hifenização, 14 px no mínimo e
   assert.match(c, /\.templo \{[^}]*container-type: inline-size/);
 });
 
-test('fundos BPMN do topo e dos pilares: fluxo aberto sem moldura, furo em degradê na ilustração e no botão, versão móvel', () => {
+test('fundos BPMN só textura: fluxo denso e aberto, sem moldura, com furos atrás de texto, ilustração, botões e logos', () => {
   const c = css();
-  assert.match(c, /\.topo__desenho::before, \.topo__desenho::after \{/);
-  assert.match(c, /mask-composite: intersect, intersect/);
-  assert.match(c, /--furo-ilustracao: radial-gradient\(ellipse/);
-  assert.match(c, /--furo-botao: radial-gradient\(ellipse/);
-  assert.match(c, /--furo-templo: radial-gradient\(ellipse/);
-  assert.match(c, /fundo-fluxo-movel\.svg/);
-  assert.match(c, /fundo-fluxo-esq-movel\.svg/);
-  assert.doesNotMatch(c, /\.topo::before|\.topo::after/);
+  // Topo: três furos (ilustração, botão de pausa, coluna de texto); pilares, rodapé e páginas de texto também têm furos.
+  for (const sel of ['.topo__desenho', '.templo', '.rodape', '.texto-legal', '.secao--escura']) assert.match(c, new RegExp(`${sel.replace('.', '\.')} \{[^}]*--furo-1:`), `${sel}: furo em degradê`);
+  assert.match(c, /\.topo__desenho \{[^}]*--furo-2:[^}]*--furo-3:/, 'topo: furo do botão e da coluna de texto');
+  assert.match(c, /mask-composite: intersect, intersect, intersect/);
+  assert.doesNotMatch(c, /\.topo::before|\.topo::after|fundo-bpmn|padrao-bpmn/);
   assert.doesNotMatch(c, /#[0-9a-fA-F]{3,8}\b/, 'cor fora de marca.css');
-  for (const arq of ['fundo-fluxo', 'fundo-fluxo-movel', 'fundo-fluxo-esq', 'fundo-fluxo-esq-movel', 'fundo-fluxo-caminho', 'fundo-fluxo-caminho-movel', 'fundo-fluxo-esq-caminho', 'fundo-fluxo-esq-caminho-movel']) {
+  const arquivos = ['fundo-fluxo', 'fundo-fluxo-movel', 'fundo-fluxo-esq', 'fundo-fluxo-esq-movel'];
+  for (const arq of [...arquivos, ...arquivos.map((a) => a.replace(/(-movel)?$/, '-caminho$1'))]) {
     const svg = ler(`img/marca/${arq}.svg`);
-    assert.ok(existsSync(join(RAIZ, `img/marca/${arq}.svg`)));
-    // Sem moldura: nenhum retângulo grande de pool (largura de mais da metade do desenho).
     for (const [, w] of svg.matchAll(/<rect [^>]*width="(\d+)"/g)) assert.ok(Number(w) < 300, `${arq}: retângulo de ${w} parece moldura de pool`);
   }
+  // Escala: o desenho largo tem 3200 de largura na mesma caixa que antes tinha 2000 (elementos a 62,5%); traço fino.
   const largo = ler('img/marca/fundo-fluxo.svg');
-  assert.match(largo, /M0 150H2000/, 'raias atravessam a largura toda');
-  assert.ok((largo.match(/<rect /g) || []).length >= 10, 'várias atividades (fluxo extenso)');
-  assert.ok((largo.match(/<circle /g) || []).length >= 4 && (largo.match(/L[^"]*?/g) || []).length > 0);
+  assert.match(largo, /viewBox="0 0 3200 1600"/);
+  assert.match(largo, /stroke-width="2\.6"/);
+  assert.match(largo, /M0 260L3200 260/, 'raias cruzam de ponta a ponta');
+  assert.ok((largo.match(/<rect /g) || []).length >= 60, 'processo extenso: muitas atividades');
+  assert.ok((largo.match(/<circle /g) || []).length >= 30, 'muitos eventos e gateways inclusivos');
+  assert.match(ler('img/marca/fundo-fluxo-movel.svg'), /viewBox="0 0 1300 2275"/);
 });
 
 test('método sem losangos, nota do exemplo nova e em itálico, fechamento sem o número repetido', () => {

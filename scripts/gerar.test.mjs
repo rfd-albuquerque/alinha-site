@@ -63,8 +63,14 @@ test('sem script ou estilo inline e sem recurso externo', () => {
     for (const [, tipo, corpo] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
       if (corpo.trim()) assert.match(tipo, /application\/ld\+json/, `${nome}: script inline executável`);
     }
-    for (const [, url] of html.matchAll(/\s(?:src|href)="(https?:[^"]+)"/g)) {
-      assert.ok(url.startsWith('https://wa.me/') || url.startsWith(configBase().url_site), `${nome}: recurso externo ${url}`);
+    // Nenhum recurso (src) vem de fora. Links (href) externos: só wa.me e as matérias citadas na seção impacto,
+    // estas sempre em <a> com target="_blank" e rel="noopener noreferrer".
+    for (const [, url] of html.matchAll(/\ssrc="(https?:[^"]+)"/g)) assert.fail(`${nome}: recurso externo ${url}`);
+    const leituras = new Set(textosBase().impacto.cards.filter((c) => c.exibir).map((c) => c.url));
+    for (const [tag, url] of html.matchAll(/<[a-z]+ [^>]*\shref="(https?:[^"]+)"[^>]*>/g)) {
+      if (url.startsWith('https://wa.me/') || url.startsWith(configBase().url_site)) continue;
+      assert.ok(leituras.has(url.replace(/&amp;/g, '&')), `${nome}: link externo não previsto ${url}`);
+      assert.match(tag, /^<a [^>]*target="_blank"[^>]*rel="noopener noreferrer"/, `${nome}: link externo sem rel seguro`);
     }
   }
 });
@@ -333,4 +339,83 @@ test('aviso de privacidade: texto da etapa 1, minuta só em comentário e sem fo
 test('data por extenso usa "1º" no primeiro dia do mês', () => {
   assert.match(gerar((c) => { c.data_atualizacao = '2026-12-01'; })['privacidade.html'], /Última atualização: 1º de dezembro de 2026\./);
   assert.match(gerar((c) => { c.data_atualizacao = '2027-01-15'; })['privacidade.html'], /Última atualização: 15 de janeiro de 2027\./);
+});
+
+// ---------- Missão 09: seção "O custo de operar sem processos definidos" e rodapé com faixa ----------
+const secaoImpacto = (html) => {
+  const m = html.match(/<section id="impacto"[\s\S]*?<\/section>/);
+  assert.ok(m, 'seção impacto ausente');
+  return m[0];
+};
+const palavras = (t) => t.trim().split(/\s+/).length;
+
+test('impacto: seção entre problema e serviços, só os cards com exibir: true, na ordem', () => {
+  const html = gerar()['index.html'];
+  const i = (id) => html.indexOf(`<section id="${id}"`);
+  assert.ok(i('problema') < i('impacto') && i('impacto') < i('servicos'), 'ordem problema > impacto > serviços');
+  const t = textosBase().impacto;
+  assert.equal(t.cards.length, 7, 'os sete cards ficam nos dados, com os índices originais');
+  const exibidos = t.cards.filter((c) => c.exibir === true);
+  assert.deepEqual(exibidos.map((c) => c.rotulo), ['Custos invisíveis', 'Padronização das atividades', 'Conhecimento da empresa', 'Integração entre setores']);
+  assert.deepEqual(t.cards.map((c) => c.exibir), [false, true, true, true, true, false, false]);
+  const secao = secaoImpacto(html);
+  assert.equal((secao.match(/<li class="citacao">/g) || []).length, 4);
+  assert.match(secao, /<h2 id="impacto-titulo">O que acontece quando a empresa não tem processos definidos<\/h2>/);
+  assert.ok(secao.includes(escaparTexto(t.fecho)), 'fecho como texto final');
+  assert.doesNotMatch(secao, /wa\.me|botao--primario/, 'sem botão nesta seção');
+  // Gerador: card oculto não aparece mesmo se mudar a ordem.
+  const so1 = gerar(() => {}, (tx) => { tx.impacto.cards.forEach((c, k) => { c.exibir = k === 3; }); })['index.html'];
+  assert.equal((secaoImpacto(so1).match(/<li class="citacao">/g) || []).length, 1);
+});
+
+const escaparTexto = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+test('impacto: cada card com blockquote cite https, link externo seguro, atribuição e trecho idêntico', () => {
+  const secao = secaoImpacto(gerar()['index.html']);
+  const cards = [...secao.matchAll(/<li class="citacao">([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+  const dados = textosBase().impacto.cards.filter((c) => c.exibir);
+  assert.equal(cards.length, dados.length);
+  cards.forEach((html, k) => {
+    const c = dados[k];
+    assert.match(c.url, /^https:\/\//);
+    assert.ok(html.includes(`<blockquote class="citacao__trecho" cite="${escaparTexto(c.url)}">`), `cite do card ${c.rotulo}`);
+    assert.ok(html.includes(`<p>${escaparTexto(c.trecho)}</p>`), `trecho idêntico: ${c.rotulo}`);
+    const link = html.match(/<a [^>]*href="(https:[^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+    assert.ok(link, 'link externo');
+    assert.equal(link[1], escaparTexto(c.url));
+    assert.match(link[0], /target="_blank"/);
+    assert.match(link[0], /rel="noopener noreferrer"/);
+    assert.match(link[2], /abre em nova aba/, 'indicação acessível de nova aba');
+    const fonte = html.match(/<p class="citacao__fonte">([\s\S]*?)<\/p>/)[1].replace(/<[^>]+>/g, '');
+    assert.ok(fonte.includes(c.veiculo) && fonte.includes(c.data), `atribuição com veículo e data: ${fonte}`);
+    if (c.autor) assert.ok(fonte.startsWith(c.autor), 'autor primeiro');
+    assert.ok(html.includes(escaparTexto(c.explicacao)), 'texto da Alinha');
+    assert.match(html, /Como atuo nesse ponto/);
+  });
+  assert.ok(cards[0].includes('https://abes.org.br/o-custo-invisivel-da-falta-de-processos-quanto-sua-empresa-perde-sem-perceber/'), 'link canônico da ABES');
+});
+
+test('impacto: nenhum trecho passa de 20 palavras (e o gerador recusa trecho longo)', () => {
+  for (const c of textosBase().impacto.cards) assert.ok(palavras(c.trecho) <= 20, `trecho longo: ${c.trecho}`);
+  assert.throws(() => gerar(() => {}, (t) => { t.impacto.cards[1].trecho = Array(21).fill('palavra').join(' '); }), /20 palavras/);
+  assert.throws(() => gerar(() => {}, (t) => { t.impacto.cards[1].url = 'http://exemplo.com'; }), /https/);
+});
+
+test('impacto: nenhuma imagem, logotipo ou recurso de veículo na seção', () => {
+  const secao = secaoImpacto(gerar()['index.html']);
+  assert.doesNotMatch(secao, /<img|<svg[^>]*<image|background-image|logo/i);
+  for (const [, url] of secao.matchAll(/\s(?:src|srcset)="([^"]+)"/g)) assert.fail(`recurso na seção: ${url}`);
+  // Só links de leitura levam para fora; nenhum outro recurso externo.
+  const externos = [...secao.matchAll(/href="(https?:[^"]+)"/g)].map((m) => m[1]);
+  assert.equal(externos.length, 4);
+});
+
+test('rodapé: sem a linha divisória e com a faixa do copyright de largura total', () => {
+  const html = gerar()['index.html'];
+  const rodape = html.match(/<footer[\s\S]*<\/footer>/)[0];
+  assert.match(rodape, /<div class="rodape__faixa">\s*<div class="envoltorio">\s*<p class="rodape__direitos">© 2026 <span translate="no">Alinha Processos e Sistemas<\/span><\/p>/);
+  const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');
+  const direitos = css.match(/\.rodape__direitos \{[^}]*\}/)[0];
+  assert.doesNotMatch(direitos, /border/, 'sem linha divisória acima do copyright');
+  assert.match(css, /\.rodape__faixa \{[^}]*background/);
 });

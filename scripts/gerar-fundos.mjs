@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Gera os fundos BPMN de img/marca/ (missão 06). Uso: node scripts/gerar-fundos.mjs
-// Quatro máscaras em preto opaco (a cor vem do CSS, em css/marca.css e css/estilo.css):
-//   fundo-bpmn.svg e fundo-bpmn-movel.svg                 estrutura: raias, eventos, atividades, gateways e fluxos
-//   fundo-bpmn-caminho.svg e fundo-bpmn-caminho-movel.svg  só o caminho principal, que recebe a cor de destaque
+// Gera os fundos BPMN de img/marca/ (missões 06 a 09). Uso: node scripts/gerar-fundos.mjs
+// Oito máscaras em preto opaco (a cor vem do CSS, em css/marca.css e css/estilo.css):
+//   fundo-fluxo.svg e fundo-fluxo-movel.svg                  estrutura (topo e páginas de texto), fluxo da esquerda
+//   fundo-fluxo-esq.svg e fundo-fluxo-esq-movel.svg          estrutura espelhada (pilares e rodapé), nasce na borda direita
+//   *-caminho*.svg                                            só uma raia, que recebe a cor de destaque
 // Linguagem BPMN: círculo fino = início, círculo grosso = fim, retângulo de cantos arredondados = atividade,
 // losango = gateway, linha contínua = fluxo, tracejada = troca de mensagens. Traços retos (sem pontas arredondadas).
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -28,91 +29,151 @@ const svg = (largura, altura, estrutura, setas, tracejado = '') =>
 const caminhoSvg = (largura, altura, linhas, setas) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${largura} ${altura}"><path fill="none" stroke="#000" stroke-width="5" stroke-linecap="butt" d="${linhas}"/><path fill="#000" d="${setas}"/></svg>\n`;
 
-// ---------- Largo (telas a partir de 48 rem): 1200 x 720 ----------
-const largo = {
-  estrutura:
-    `<rect x="10" y="10" width="1180" height="700"/><path d="M10 250H1190M10 480H1190M64 10V710"/>` +
-    circulo(130, 130, 26) + atividade(210, 90, 170, 80) + losango(470, 130, 44) + atividade(560, 90, 170, 80) +
-    atividade(800, 90, 170, 80) + losango(1060, 130, 44, 'o') + circulo(1148, 130, 22, 8) +
-    atividade(420, 325, 170, 80) + atividade(680, 325, 170, 80) +
-    atividade(210, 555, 170, 80) + circulo(470, 595, 22) + circulo(470, 595, 16) + atividade(560, 555, 170, 80) +
-    `<path d="M470 174V317M590 365H672M850 365H885V178M380 595H440M492 595H552M730 595H1060V182"/>`,
-  setas: [seta(470, 325, 'd'), seta(680, 365, 'r'), seta(885, 170, 'u'), seta(448, 595, 'r'), seta(560, 595, 'r'), seta(1060, 174, 'u'), seta(295, 555, 'd')].join(''),
-  tracejado: 'M295 170V547',
-  caminho: 'M156 130H202M380 130H418M514 130H552M730 130H792M970 130H1008M1104 130H1118',
-  caminhoSetas: [seta(210, 130, 'r', 20), seta(426, 130, 'r', 20), seta(560, 130, 'r', 20), seta(800, 130, 'r', 20), seta(1016, 130, 'r', 20), seta(1126, 130, 'r', 20)].join(''),
-};
-// ---------- Estreito (celular): 480 x 700, fluxo na vertical ----------
-const estreito = {
-  estrutura:
-    `<rect x="10" y="10" width="460" height="680"/><path d="M250 10V690"/>` +
-    circulo(130, 100, 24) + atividade(50, 170, 160, 76) + losango(130, 330, 42) + atividade(50, 420, 160, 76) +
-    circulo(130, 610, 22, 8) + atividade(280, 288, 160, 76) + atividade(280, 420, 160, 76) +
-    `<path d="M172 330H272M360 288V208H218M360 496V610H160"/>`,
-  setas: [seta(280, 330, 'r'), seta(210, 208, 'l'), seta(152, 610, 'l'), seta(280, 458, 'r')].join(''),
-  tracejado: 'M210 458H272',
-  caminho: 'M130 124V154M130 246V272M130 372V404M130 496V566',
-  caminhoSetas: [seta(130, 170, 'd', 20), seta(130, 288, 'd', 20), seta(130, 420, 'd', 20), seta(130, 588, 'd', 20)].join(''),
-};
-
-// ---------- Fluxo aberto (topo e pilares): sem moldura, entra e sai pelas bordas ----------
-// Raias são só linhas que atravessam a largura toda; o fluxo principal entra pela borda, segue por várias etapas
-// e sai cortado. `espelho` inverte o desenho na horizontal (pilares: o fluxo nasce na borda direita e caminha para dentro).
-function fluxoAberto({ L, A, espelho, construtor }) {
-  const X = (x) => (espelho ? L - x : x);
-  const dir = (d) => (espelho ? { r: 'l', l: 'r', u: 'u', d: 'd' }[d] : d);
-  const ct = (cx, cy, r, w = 2.5) => circulo(X(cx), cy, r, w);
-  const at = (x, y, w, h) => atividade(espelho ? L - x - w : x, y, w, h);
-  const lo = (cx, cy, s, m) => losango(X(cx), cy, s, m);
-  const poli = (pts) => 'M' + pts.map(([x, y]) => `${X(x)} ${y}`).join('L');
-  const st = (x, y, d, c = 16) => seta(X(x), y, dir(d), c);
-  return construtor({ ct, at, lo, poli, st, L, A });
+// ---------- Fluxo denso (missão 09): textura sutil, escala de ~62% e muitas etapas ----------
+// Gerado de forma determinística (semente fixa), raia por raia: atividades, gateways (exclusivo, paralelo, inclusivo),
+// eventos intermediários e de início/fim, com tamanhos e espaçamentos variados para não formar estampa repetida.
+// As raias são só linhas que cruzam o desenho de ponta a ponta; o fluxo entra e sai pelas bordas.
+// Gateways descem para a raia seguinte quando há uma atividade logo abaixo; algumas atividades trocam mensagens
+// (tracejado). Uma raia inteira vai para o arquivo "caminho" (cor de destaque).
+function aleatorio(semente) {
+  let a = semente >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
-const topoLargo = (espelho) => fluxoAberto({ L: 2000, A: 1000, espelho, construtor: ({ ct, at, lo, poli, st, L, A }) => {
-  const y = 290;
-  const estrutura = `<path d="M0 150H${L}M0 430H${L}M0 710H${L}M0 990H${L}"/>` +
-    at(110, y - 45, 190, 90) + lo(400, y, 50, 'x') + at(500, y - 45, 190, 90) + at(780, y - 45, 190, 90) +
-    ct(1070, y, 24) + ct(1070, y, 18) + lo(1170, y, 50, 'o') + at(1280, y - 45, 190, 90) + at(1560, y - 45, 190, 90) +
-    at(470, 525, 190, 90) + at(760, 525, 190, 90) + at(1000, 805, 190, 90) + at(1280, 805, 190, 90) + ct(1620, 850, 22, 7) +
-    at(780, 30, 190, 80) +
-    `<path d="${poli([[400, 340], [400, 570], [470, 570]])}M${poli([[660, 570], [760, 570]]).slice(1)}M${poli([[855, 525], [855, 335]]).slice(1)}M${poli([[1170, 340], [1170, 805]]).slice(1)}M${poli([[1190, 850], [1280, 850]]).slice(1)}M${poli([[1470, 850], [1598, 850]]).slice(1)}M${poli([[1655, 335], [1655, 1000]]).slice(1)}M${poli([[250, 0], [250, 245]]).slice(1)}"/>`;
-  const setas = [st(470, 570, 'r'), st(760, 570, 'r'), st(855, 335, 'u'), st(1170, 805, 'd'), st(1280, 850, 'r'), st(1598, 850, 'r'), st(250, 245, 'd'), st(875, 110, 'u')].join('');
-  const tracejado = `${poli([[875, 245], [875, 110]])}M${poli([[1375, 335], [1375, 805]]).slice(1)}`;
-  const caminho = `${poli([[0, y], [102, y]])}M${poli([[300, y], [342, y]]).slice(1)}M${poli([[450, y], [492, y]]).slice(1)}M${poli([[690, y], [772, y]]).slice(1)}M${poli([[970, y], [1038, y]]).slice(1)}M${poli([[1094, y], [1114, y]]).slice(1)}M${poli([[1220, y], [1272, y]]).slice(1)}M${poli([[1470, y], [1552, y]]).slice(1)}M${poli([[1750, y], [2000, y]]).slice(1)}`;
-  const caminhoSetas = [st(110, y, 'r', 22), st(350, y, 'r', 22), st(500, y, 'r', 22), st(780, y, 'r', 22), st(1046, y, 'r', 22), st(1120, y, 'r', 22), st(1280, y, 'r', 22), st(1560, y, 'r', 22)].join('');
-  return { estrutura, setas, tracejado, caminho, caminhoSetas };
-} });
+function fluxoDenso({ L, A, eixo = 'x', espelho = false, semente = 1, raia = 260, caminhoRaia = 1 }) {
+  const rnd = aleatorio(semente);
+  const entre = (a, b) => a + rnd() * (b - a);
+  const comp = eixo === 'x' ? L : A; // extensão ao longo do fluxo
+  const larg = eixo === 'x' ? A : L; // extensão através das raias
+  // Converte coordenadas (u ao longo do fluxo, v através das raias) para (x, y), com espelho horizontal opcional.
+  const P = (u, v) => {
+    let x = eixo === 'x' ? u : v;
+    const y = eixo === 'x' ? v : u;
+    if (espelho) x = L - x;
+    return [N(x), N(y)];
+  };
+  const dirFluxo = (sentido) => {
+    // sentido 'frente' (ao longo do fluxo) ou 'desce' (para a raia seguinte)
+    let d = eixo === 'x' ? (sentido === 'frente' ? 'r' : 'd') : (sentido === 'frente' ? 'd' : 'r');
+    if (espelho && (d === 'r' || d === 'l')) d = d === 'r' ? 'l' : 'r';
+    return d;
+  };
+  const linha = (pts) => 'M' + pts.map(([u, v]) => P(u, v).join(' ')).join('L');
+  const ponta = (u, v, sentido) => { const [x, y] = P(u, v); return seta(x, y, dirFluxo(sentido), 14); };
 
-const topoEstreito = (espelho) => fluxoAberto({ L: 800, A: 1400, espelho, construtor: ({ ct, at, lo, poli, st, L, A }) => {
-  const x = 135;
-  const estrutura = `<path d="M270 0V${A}M540 0V${A}"/>` +
-    at(40, 130, 190, 90) + lo(x, 330, 50, 'x') + at(40, 460, 190, 90) + ct(x, 650, 24) + ct(x, 650, 18) + at(40, 760, 190, 90) + lo(x, 960, 50, 'o') + at(40, 1070, 190, 90) +
-    at(300, 285, 190, 90) + at(300, 605, 190, 90) + at(580, 285, 190, 90) + at(580, 1070, 190, 90) +
-    `<path d="${poli([[185, 330], [292, 330]])}M${poli([[395, 375], [395, 605]]).slice(1)}M${poli([[300, 650], [162, 650]]).slice(1)}M${poli([[675, 375], [675, 1070]]).slice(1)}M${poli([[580, 1115], [238, 1115]]).slice(1)}M${poli([[675, 285], [675, 0]]).slice(1)}M${poli([[x, 1160], [x, 1400]]).slice(1)}M${poli([[800, 700], [740, 700]]).slice(1)}"/>`;
-  const setas = [st(300, 330, 'r'), st(395, 605, 'd'), st(160, 650, 'l'), st(675, 1070, 'd'), st(230, 1115, 'l')].join('');
-  const tracejado = poli([[490, 330], [580, 330]]);
-  const caminho = `${poli([[x, 0], [x, 122]])}M${poli([[x, 220], [x, 272]]).slice(1)}M${poli([[x, 380], [x, 452]]).slice(1)}M${poli([[x, 550], [x, 618]]).slice(1)}M${poli([[x, 682], [x, 752]]).slice(1)}M${poli([[x, 850], [x, 902]]).slice(1)}M${poli([[x, 1010], [x, 1062]]).slice(1)}M${poli([[x, 1160], [x, 1400]]).slice(1)}`;
-  const caminhoSetas = [st(x, 130, 'd', 22), st(x, 280, 'd', 22), st(x, 460, 'd', 22), st(x, 626, 'd', 22), st(x, 760, 'd', 22), st(x, 910, 'd', 22), st(x, 1070, 'd', 22)].join('');
-  return { estrutura, setas, tracejado, caminho, caminhoSetas };
-} });
-const svgAberto = (L, A, d) => svg(L, A, d.estrutura, d.setas, d.tracejado);
-const caminhoAberto = (L, A, d) => caminhoSvg(L, A, d.caminho, d.caminhoSetas);
-const tl = topoLargo(false), te = topoEstreito(false), pl = topoLargo(true), pe = topoEstreito(true);
+  const centros = [];
+  for (let v = raia / 2; v < larg + raia / 2; v += raia) centros.push(v);
+  const raias = [];
+  const estrutura = [];
+  const setas = [];
+  const tracejado = [];
+  const caminho = [];
+  const caminhoSetas = [];
+  // Linhas das raias (sem moldura): cruzam o desenho inteiro.
+  for (let v = raia; v < larg; v += raia) estrutura.push(`<path d="${linha([[0, v], [comp, v]])}"/>`);
+
+  centros.forEach((vc, k) => {
+    const elementos = [];
+    let u = -entre(40, 220); // começa fora do desenho: o fluxo entra pela borda
+    let anterior = null;
+    let primeiro = true;
+    let recomeca = false;
+    while (u < comp + 120) {
+      const sorte = rnd();
+      let el;
+      if (recomeca || (primeiro && rnd() < 0.35)) el = { tipo: 'inicio', r: 15 };
+      else if (sorte < 0.58) el = { tipo: 'tarefa', a: Math.round(entre(130, 200)), b: 64 };
+      else if (sorte < 0.8) el = { tipo: 'gateway', s: 30, marca: ['x', 'o', '+'][Math.floor(rnd() * 3)] };
+      else if (sorte < 0.93) el = { tipo: 'intermediario', r: 16 };
+      else el = { tipo: 'fim', r: 15 };
+      primeiro = false; recomeca = false;
+      // extensão ao longo do fluxo: tarefa no eixo x usa a largura; no eixo y, a altura (a atividade fica sempre deitada)
+      const ext = el.tipo === 'tarefa' ? (eixo === 'x' ? el.a : el.b) : el.tipo === 'gateway' ? el.s * 2 : el.r * 2;
+      el.u0 = u; el.u1 = u + ext; el.uc = u + ext / 2; el.vc = vc;
+      elementos.push(el);
+      if (anterior && anterior.tipo !== 'fim') {
+        const seg = [[anterior.u1, vc], [el.u0, vc]];
+        if (k === caminhoRaia) caminho.push(linha(seg)); else estrutura.push(`<path d="${linha(seg)}"/>`);
+        (k === caminhoRaia ? caminhoSetas : setas).push(ponta(el.u0, vc, 'frente'));
+      }
+      anterior = el;
+      if (el.tipo === 'fim') { u = el.u1 + entre(70, 160); anterior = null; recomeca = true; continue; }
+      u = el.u1 + entre(46, 86);
+    }
+    // sai pela borda: o último elemento continua até fora do desenho
+    if (anterior) { const saida = linha([[anterior.u1, vc], [comp + 40, vc]]); if (k === caminhoRaia) caminho.push(saida); else estrutura.push(`<path d="${saida}"/>`); }
+    raias.push(elementos);
+  });
+
+  // Desenho dos elementos (atividade sempre deitada: largura 'a' no x quando o fluxo é horizontal).
+  for (const elementos of raias) {
+    for (const el of elementos) {
+      const [cx, cy] = P(el.uc, el.vc);
+      if (el.tipo === 'tarefa') {
+        const w = eixo === 'x' ? el.a : 170;
+        const h = eixo === 'x' ? el.b : 64;
+        estrutura.push(atividade(N(cx - w / 2), N(cy - h / 2), w, h));
+      } else if (el.tipo === 'gateway') {
+        estrutura.push(`<path d="M${cx} ${cy - el.s}L${cx + el.s} ${cy}L${cx} ${cy + el.s}L${cx - el.s} ${cy}z"/>`);
+        const m = 10;
+        if (el.marca === 'x') estrutura.push(`<path d="M${cx - m} ${cy - m}L${cx + m} ${cy + m}M${cx + m} ${cy - m}L${cx - m} ${cy + m}"/>`);
+        else if (el.marca === '+') estrutura.push(`<path d="M${cx} ${cy - m - 3}V${cy + m + 3}M${cx - m - 3} ${cy}H${cx + m + 3}"/>`);
+        else estrutura.push(circulo(cx, cy, 11));
+      } else if (el.tipo === 'intermediario') {
+        estrutura.push(circulo(cx, cy, el.r) + circulo(cx, cy, el.r - 5));
+      } else if (el.tipo === 'fim') {
+        estrutura.push(circulo(cx, cy, el.r, 6));
+      } else {
+        estrutura.push(circulo(cx, cy, el.r));
+      }
+    }
+  }
+  // Ligações entre raias: gateway desce para a atividade logo abaixo; algumas atividades trocam mensagens.
+  const metadeTransversal = (el) => (el.tipo === 'tarefa' ? (eixo === 'x' ? el.b / 2 : 85) : el.tipo === 'gateway' ? el.s : el.r);
+  const metadeLongitudinal = (el) => (el.tipo === 'tarefa' ? (eixo === 'x' ? el.a / 2 : 32) : el.tipo === 'gateway' ? el.s : el.r);
+  for (let k = 0; k < raias.length - 1; k++) {
+    for (const el of raias[k]) {
+      if (el.u1 < 0 || el.u0 > comp) continue;
+      const alvo = raias[k + 1].find((o) => o.tipo === 'tarefa' && Math.abs(o.uc - el.uc) < metadeLongitudinal(o) - 18);
+      if (!alvo) continue;
+      const v0 = el.vc + metadeTransversal(el);
+      const v1 = alvo.vc - metadeTransversal(alvo);
+      if (el.tipo === 'gateway' && rnd() < 0.75) {
+        estrutura.push(`<path d="${linha([[el.uc, v0], [el.uc, v1]])}"/>`);
+        setas.push(ponta(el.uc, v1, 'desce'));
+      } else if (el.tipo === 'tarefa' && rnd() < 0.22) {
+        tracejado.push(linha([[el.uc, v0], [el.uc, v1]]));
+        setas.push(ponta(el.uc, v1, 'desce'));
+      }
+    }
+  }
+  return { estrutura: estrutura.join(''), setas: setas.join(''), tracejado: tracejado.join(''), caminho: caminho.join(''), caminhoSetas: caminhoSetas.join('') };
+}
+const fino = (L, A, d) => svg(L, A, d.estrutura, d.setas, d.tracejado).replace('stroke-width="3"', 'stroke-width="2.6"').replace('stroke-dasharray="12 9"', 'stroke-dasharray="10 8"');
+const finoCaminho = (L, A, d) => caminhoSvg(L, A, d.caminho, d.caminhoSetas).replace('stroke-width="5"', 'stroke-width="3.6"');
+// Topo e páginas de texto: fluxo da esquerda para a direita. Pilares e rodapé: espelhado (nasce na borda direita).
+const denso = {
+  topo: fluxoDenso({ L: 3200, A: 1600, semente: 7, caminhoRaia: 1 }),
+  topoMovel: fluxoDenso({ L: 1300, A: 2275, eixo: 'y', semente: 11, caminhoRaia: 1 }),
+  esq: fluxoDenso({ L: 3200, A: 1600, espelho: true, semente: 23, caminhoRaia: 2 }),
+  esqMovel: fluxoDenso({ L: 1300, A: 2275, eixo: 'y', espelho: true, semente: 31, caminhoRaia: 3 }),
+};
 
 const arquivos = {
-  'fundo-bpmn.svg': svg(1200, 720, largo.estrutura, largo.setas, largo.tracejado),
-  'fundo-bpmn-caminho.svg': caminhoSvg(1200, 720, largo.caminho, largo.caminhoSetas),
-  'fundo-bpmn-movel.svg': svg(480, 700, estreito.estrutura, estreito.setas, estreito.tracejado),
-  'fundo-bpmn-caminho-movel.svg': caminhoSvg(480, 700, estreito.caminho, estreito.caminhoSetas),
-  'fundo-fluxo.svg': svgAberto(2000, 1000, tl),
-  'fundo-fluxo-caminho.svg': caminhoAberto(2000, 1000, tl),
-  'fundo-fluxo-movel.svg': svgAberto(800, 1400, te),
-  'fundo-fluxo-caminho-movel.svg': caminhoAberto(800, 1400, te),
-  'fundo-fluxo-esq.svg': svgAberto(2000, 1000, pl),
-  'fundo-fluxo-esq-caminho.svg': caminhoAberto(2000, 1000, pl),
-  'fundo-fluxo-esq-movel.svg': svgAberto(800, 1400, pe),
-  'fundo-fluxo-esq-caminho-movel.svg': caminhoAberto(800, 1400, pe),
+  'fundo-fluxo.svg': fino(3200, 1600, denso.topo),
+  'fundo-fluxo-caminho.svg': finoCaminho(3200, 1600, denso.topo),
+  'fundo-fluxo-movel.svg': fino(1300, 2275, denso.topoMovel),
+  'fundo-fluxo-caminho-movel.svg': finoCaminho(1300, 2275, denso.topoMovel),
+  'fundo-fluxo-esq.svg': fino(3200, 1600, denso.esq),
+  'fundo-fluxo-esq-caminho.svg': finoCaminho(3200, 1600, denso.esq),
+  'fundo-fluxo-esq-movel.svg': fino(1300, 2275, denso.esqMovel),
+  'fundo-fluxo-esq-caminho-movel.svg': finoCaminho(1300, 2275, denso.esqMovel),
 };
 for (const [nome, conteudo] of Object.entries(arquivos)) {
   writeFileSync(join(DESTINO, nome), conteudo, 'utf8');
