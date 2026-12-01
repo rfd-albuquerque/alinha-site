@@ -177,14 +177,27 @@ test('pilares: texto dentro de cada pilar, sem hifenização, 14 px no mínimo e
   assert.match(c, /\.templo \{[^}]*container-type: inline-size/);
 });
 
-test('fundos BPMN do topo e dos pilares com furo em degradê (mask-composite) e versão própria para o celular', () => {
+test('fundos BPMN do topo e dos pilares: fluxo aberto sem moldura, furo em degradê na ilustração e no botão, versão móvel', () => {
   const c = css();
-  assert.match(c, /\.topo__desenho::before, \.topo__desenho::after, \.templo::before, \.templo::after \{/);
+  assert.match(c, /\.topo__desenho::before, \.topo__desenho::after \{/);
   assert.match(c, /mask-composite: intersect, intersect/);
-  assert.match(c, /--furo: radial-gradient\(ellipse/);
-  assert.match(c, /--furo-linear: linear-gradient\(180deg/);
+  assert.match(c, /--furo-ilustracao: radial-gradient\(ellipse/);
+  assert.match(c, /--furo-botao: radial-gradient\(ellipse/);
+  assert.match(c, /--furo-templo: radial-gradient\(ellipse/);
+  assert.match(c, /fundo-fluxo-movel\.svg/);
+  assert.match(c, /fundo-fluxo-esq-movel\.svg/);
   assert.doesNotMatch(c, /\.topo::before|\.topo::after/);
   assert.doesNotMatch(c, /#[0-9a-fA-F]{3,8}\b/, 'cor fora de marca.css');
+  for (const arq of ['fundo-fluxo', 'fundo-fluxo-movel', 'fundo-fluxo-esq', 'fundo-fluxo-esq-movel', 'fundo-fluxo-caminho', 'fundo-fluxo-caminho-movel', 'fundo-fluxo-esq-caminho', 'fundo-fluxo-esq-caminho-movel']) {
+    const svg = ler(`img/marca/${arq}.svg`);
+    assert.ok(existsSync(join(RAIZ, `img/marca/${arq}.svg`)));
+    // Sem moldura: nenhum retângulo grande de pool (largura de mais da metade do desenho).
+    for (const [, w] of svg.matchAll(/<rect [^>]*width="(\d+)"/g)) assert.ok(Number(w) < 300, `${arq}: retângulo de ${w} parece moldura de pool`);
+  }
+  const largo = ler('img/marca/fundo-fluxo.svg');
+  assert.match(largo, /M0 150H2000/, 'raias atravessam a largura toda');
+  assert.ok((largo.match(/<rect /g) || []).length >= 10, 'várias atividades (fluxo extenso)');
+  assert.ok((largo.match(/<circle /g) || []).length >= 4 && (largo.match(/L[^"]*?/g) || []).length > 0);
 });
 
 test('método sem losangos, nota do exemplo nova e em itálico, fechamento sem o número repetido', () => {
