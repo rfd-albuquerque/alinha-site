@@ -27,8 +27,8 @@
 
   "mostrar_logos": true,
   "logos": [
-    { "nome": "Grupo N9", "alt": "Logotipo do Grupo N9", "arquivo": "img/clientes/grupo-n9.webp", "largura": 116, "altura": 104, "altura_exibicao": 52, "autorizado": true },
-    { "nome": "A Fórmula Caruaru", "arquivo": "img/clientes/a-formula-caruaru.webp", "largura": 212, "altura": 92, "altura_exibicao": 46, "autorizado": true },
+    { "nome": "Grupo N9", "alt": "Logotipo do Grupo N9", "arquivo": "img/clientes/grupo-n9.webp", "largura": 107, "altura": 96, "altura_exibicao": 48, "autorizado": true },
+    { "nome": "A Fórmula Caruaru", "arquivo": "img/clientes/a-formula-caruaru.webp", "largura": 231, "altura": 100, "altura_exibicao": 50, "autorizado": true },
     { "nome": "AutoVip Associação", "arquivo": "img/clientes/autovip-associacao.webp", "largura": 306, "altura": 88, "altura_exibicao": 44, "autorizado": true },
     { "nome": "Caruá Auto Center", "arquivo": "img/clientes/carua-auto-center.webp", "largura": 152, "altura": 116, "altura_exibicao": 58, "autorizado": true }
   ],
