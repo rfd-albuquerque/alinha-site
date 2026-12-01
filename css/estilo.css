@@ -363,6 +363,26 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .texto-legal h2 { margin: 2.25rem 0 0.75rem; font-size: 1.25rem; }
 .texto-legal__versao { color: var(--cor-texto-suave); }
 .texto-legal__voltar { margin-top: 2.5rem; }
+.texto-legal ul { margin: 0 0 1rem; padding-left: 1.25rem; }
+.texto-legal li { margin-bottom: 0.35rem; }
+.texto-legal__divisor { margin: 2.5rem 0 1.5rem; border: 0; border-top: 1px solid var(--cor-linha); }
+/* Tabela de fornecedores: empilhada no celular, em colunas a partir de 48rem. */
+.tabela-fornecedores { display: block; width: 100%; margin: 0 0 1rem; border-collapse: collapse; font-size: 0.9rem; line-height: 1.45; }
+.tabela-fornecedores thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tabela-fornecedores tbody, .tabela-fornecedores tr, .tabela-fornecedores th, .tabela-fornecedores td { display: block; }
+.tabela-fornecedores tr { margin-bottom: 0.75rem; border: 1px solid var(--cor-linha); background: var(--cor-superficie); }
+.tabela-fornecedores th, .tabela-fornecedores td { padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+.tabela-fornecedores tbody th { background: var(--cor-superficie-suave); }
+.tabela-fornecedores td::before { content: attr(data-rotulo); display: block; color: var(--cor-texto-suave); font-weight: 650; }
+@media (min-width: 48rem) {
+  .tabela-fornecedores { display: table; table-layout: fixed; border: 1px solid var(--cor-linha); background: var(--cor-superficie); }
+  .tabela-fornecedores thead { display: table-header-group; position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+  .tabela-fornecedores tbody { display: table-row-group; }
+  .tabela-fornecedores tr { display: table-row; }
+  .tabela-fornecedores th, .tabela-fornecedores td { display: table-cell; padding: 0.6rem; border-bottom: 1px solid var(--cor-linha); overflow-wrap: anywhere; hyphens: auto; }
+  .tabela-fornecedores thead th { background: var(--cor-superficie-suave); font-size: 0.85rem; overflow-wrap: normal; }
+  .tabela-fornecedores td::before { content: none; }
+}
 
 /* ---------- Movimento (só para quem não pediu menos movimento) ---------- */
 @media (prefers-reduced-motion: no-preference) {

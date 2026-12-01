@@ -70,4 +70,5 @@ Mude para `true` somente depois da revisão jurídica do aviso de privacidade. D
 
 - Sem cookies próprios, sem coleta de dados e sem back-end. Medição pelo Cloudflare Web Analytics, que não usa cookies.
 - Este repositório é público: nunca coloque aqui chaves, contratos ou dados de clientes.
-- O texto de `privacidade.html` é uma redação-base e passa por revisão de advogado antes do uso.
+- O aviso de `privacidade.html` é o da etapa 1 (site e atendimento humano), em `src/paginas/privacidade.html`. É uma minuta para revisão jurídica: não substitui assessoria de advogado.
+- Células da tabela de fornecedores marcadas como "[a confirmar]" só mudam com confirmação em fonte oficial.

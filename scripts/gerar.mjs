@@ -140,7 +140,7 @@ export function formatarTelefone(numero) {
 function dataPorExtenso(iso) {
   const meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const [a, m, d] = iso.split('-').map(Number);
-  return `${d} de ${meses[m - 1]} de ${a}`;
+  return `${d === 1 ? '1º' : d} de ${meses[m - 1]} de ${a}`;
 }
 
 export function validarConfig(config) {

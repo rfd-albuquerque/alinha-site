@@ -185,3 +185,18 @@ test('theme-color igual à cor de fundo de marca.css', () => {
   const fundo = readFileSync(join(RAIZ, 'css/marca.css'), 'utf8').match(/--cor-fundo:\s*(#[0-9a-f]{6})/i)[1];
   assert.ok(gerar()['index.html'].includes(`<meta name="theme-color" content="${fundo}">`));
 });
+
+test('aviso de privacidade: texto da etapa 1, minuta só em comentário e sem fornecedores da etapa 2', () => {
+  const html = gerar()['privacidade.html'];
+  const visivel = html.replace(/<!--[\s\S]*?-->/g, '');
+  assert.match(html, /<!-- Minuta para revisão jurídica, etapa 1[\s\S]*?-->/);
+  assert.doesNotMatch(visivel, /Minuta para revisão/);
+  assert.match(visivel, /No momento, não utilizamos assistente virtual nem inteligência artificial/);
+  assert.doesNotMatch(html, /Anthropic|Supabase|Claude/);
+  assert.equal((visivel.match(/<h2>/g) || []).length, 11);
+});
+
+test('data por extenso usa "1º" no primeiro dia do mês', () => {
+  assert.match(gerar((c) => { c.data_atualizacao = '2026-12-01'; })['privacidade.html'], /Última atualização: 1º de dezembro de 2026\./);
+  assert.match(gerar((c) => { c.data_atualizacao = '2027-01-15'; })['privacidade.html'], /Última atualização: 15 de janeiro de 2027\./);
+});
