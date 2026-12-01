@@ -9,6 +9,8 @@
           {{! Dois desenhos: vertical no celular, horizontal em telas largas. O que não está em uso fica com display: none (some também para leitores de tela). }}
           {{> desenho-exemplo}}
           <figcaption class="exemplo__nota">{{t.exemplo.nota}}</figcaption>
+          {{! Nasce oculto: js/exemplo.js mostra quando o diagrama se monta (uma vez, ao entrar na tela). }}
+          <button type="button" class="exemplo__repetir" aria-label="{{t.exemplo.repetir_rotulo}}" hidden>{{t.exemplo.repetir}}</button>
         </figure>
       </div>
     </section>
