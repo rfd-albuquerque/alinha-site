@@ -190,7 +190,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   .rodape { --bpmn-larg: 34rem; --bpmn-direita: -5rem; --bpmn-topo: -3rem; --bpmn-base: auto; }
 }
 @media (min-width: 60rem) {
-  .topo { --bpmn-topo: 0; --bpmn-base: auto; }  /* duas colunas: canto superior direito, atrás da ilustração */
+  .topo { --bpmn-larg: 38rem; --bpmn-topo: 0; --bpmn-base: auto; }  /* duas colunas: canto superior direito, atrás da ilustração */
 }
 @media (min-width: 80rem) {
   .topo { --bpmn-larg: 56rem; --bpmn-direita: -8rem; }

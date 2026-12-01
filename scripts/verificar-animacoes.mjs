@@ -207,6 +207,63 @@ try {
     confere(await a.av(`[...document.querySelectorAll('.x')].every((e) => getComputedStyle(e).opacity === '1') && document.querySelector('.exemplo__repetir').hidden`), 'sem JS: exemplo completo e sem botão');
     await a.fechar();
   }
+  // ---------- 6) Robustez nas seis larguras ----------
+  for (const [largura, altura, movel] of [[360, 780, true], [390, 844, true], [768, 1024, true], [1024, 768, false], [1440, 900, false], [1920, 1080, false]]) {
+    const a = await aba({ largura, altura, movel });
+    const rot = `${largura} px`;
+    confere(await a.av(`document.documentElement.scrollWidth <= innerWidth`), `${rot}: sem rolagem lateral`);
+    // Rolagem rápida, em saltos, para baixo e para trás.
+    await a.av(`(async () => { document.documentElement.style.scrollBehavior = 'auto'; const h = document.documentElement.scrollHeight; for (let i = 0; i < 24; i++) { scrollTo(0, Math.random() * h); await new Promise(r => setTimeout(r, 40)); } scrollTo(0, h); await new Promise(r => setTimeout(r, 50)); scrollTo(0, 0); await new Promise(r => setTimeout(r, 50)); scrollTo(0, h); })()`);
+    await esperar(1500);
+    const progresso = await a.av(`[...document.querySelectorAll('.fase__progresso')].map((e) => { const m = getComputedStyle(e).transform; return m === 'none' ? 1 : new DOMMatrix(m).d; })`);
+    await a.rolar(await a.topoDe('#metodo') - 120);
+    await esperar(1200);
+    const tudoZero = await a.av(`[...document.querySelectorAll('.fase__progresso')].map((e) => { const m = getComputedStyle(e).transform; return m === 'none' ? 1 : new DOMMatrix(m).d; })`);
+    confere(tudoZero[tudoZero.length - 1] < 0.1, `${rot}: rolagem rápida e de volta: a linha da última fase recua`, tudoZero.map((n) => n.toFixed(2)).join(' / '));
+    confere(progresso.length === 4, `${rot}: quatro trechos de progresso`, progresso.map((n) => n.toFixed(2)).join(' / '));
+    // Exemplo termina completo depois de rolagem rápida.
+    const y = await a.topoDe('.exemplo__painel');
+    await a.rolar(y - 60);
+    await esperar(7800);
+    const visivel = largura >= 1152 ? 'horizontal' : 'vertical';
+    confere(await a.av(`[...document.querySelectorAll('.fluxo--${visivel} .x')].every((e) => getComputedStyle(e).opacity === '1')`), `${rot}: exemplo completo (${visivel})`);
+    confere(await a.av(`getComputedStyle(document.querySelector('.fluxo--${visivel === 'horizontal' ? 'vertical' : 'horizontal'}')).display === 'none'`), `${rot}: só um desenho no leitor de tela`);
+    // Teclado: Tab por toda a página, cada foco com contorno visível e dentro da tela.
+    await a.rolar(0);
+    await a.av(`document.activeElement && document.activeElement.blur(); scrollTo(0, 0)`);
+    const focos = [];
+    for (let i = 0; i < 70; i++) {
+      await a.s('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+      await a.s('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+      focos.push(await a.av(`(() => { const e = document.activeElement; if (!e || e === document.body) return null; const c = getComputedStyle(e); const r = e.getBoundingClientRect(); return { n: e.className || e.tagName, o: c.outlineStyle, w: c.outlineWidth, alvo: Math.round(r.height), vis: r.width > 0 }; })()`));
+    }
+    const reais = focos.filter(Boolean);
+    const semContorno = reais.filter((f) => f.o === 'none' || parseFloat(f.w) < 2);
+    confere(reais.length > 25 && semContorno.length === 0, `${rot}: Tab percorre ${reais.length} controles, todos com contorno visível`, semContorno.map((f) => f.n).join(', '));
+    confere(reais.some((f) => String(f.n).includes('desenho__pausa')) && reais.some((f) => String(f.n).includes('logos__pausa')) && reais.some((f) => String(f.n).includes('exemplo__repetir')), `${rot}: os três controles novos recebem foco pelo teclado`);
+    // Perguntas: Enter abre e fecha.
+    await a.av(`document.querySelector('.pergunta summary').focus()`);
+    await a.s('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' });
+    await a.s('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+    confere(await a.av(`document.querySelector('.pergunta').open === true`), `${rot}: pergunta abre com Enter`);
+    // Menu: âncoras levam à seção.
+    const ancoras = await a.av(`[...document.querySelectorAll('.menu__lista a')].filter((l) => l.getBoundingClientRect().width > 0).map((l) => l.getAttribute('href'))`);
+    confere(ancoras.includes('#contato') && (largura < 768 || ancoras.length === 4), `${rot}: menu com ${ancoras.length} link(s) visíveis`, ancoras.join(' '));
+    confere(a.console_.length === 0, `${rot}: sem erros no console`, a.console_.join(' | '));
+    await a.fechar();
+  }
+  // Redimensionar a janela, com tudo carregado.
+  {
+    const a = await aba({ largura: 1440, altura: 900 });
+    for (const [l, h, m] of [[390, 844, true], [1024, 768, false], [1920, 1080, false], [360, 780, true], [1440, 900, false]]) {
+      await a.s('Emulation.setDeviceMetricsOverride', { width: l, height: h, deviceScaleFactor: 1, mobile: m });
+      await esperar(500);
+      confere(await a.av(`document.documentElement.scrollWidth <= innerWidth`), `redimensionar para ${l} px: sem rolagem lateral`);
+    }
+    confere(await a.av(`getComputedStyle(document.querySelector('.fluxo--horizontal')).display === 'block'`), 'redimensionar: de volta a 1440 px, mostra o desenho horizontal');
+    confere(a.console_.length === 0, 'redimensionar: sem erros no console', a.console_.join(' | '));
+    await a.fechar();
+  }
   ws.close();
 } finally {
   chrome.kill();
