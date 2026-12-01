@@ -1,0 +1,14 @@
+<section id="exemplo" class="secao exemplo" aria-labelledby="exemplo-titulo">
+      <div class="envoltorio">
+        <div class="exemplo__cabeca">
+          <p class="etiqueta">{{t.exemplo.etiqueta}}</p>
+          <h2 id="exemplo-titulo">{{t.exemplo.titulo}}</h2>
+          <p>{{t.exemplo.introducao}}</p>
+        </div>
+        <figure class="exemplo__painel">
+          {{! Dois desenhos: vertical no celular, horizontal em telas largas. O que não está em uso fica com display: none (some também para leitores de tela). }}
+          {{> desenho-exemplo}}
+          <figcaption class="exemplo__nota">{{t.exemplo.nota}}</figcaption>
+        </figure>
+      </div>
+    </section>

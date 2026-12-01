@@ -99,10 +99,6 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   background: url("../img/marca/padrao-bpmn.svg#claro") right top / 15rem 10rem no-repeat;
 }
 .topo__grade { display: grid; gap: 2.75rem; align-items: center; }
-.rotulo {
-  margin-bottom: 1rem; color: var(--cor-destaque);
-  font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-}
 .topo h1 { max-width: 20ch; }
 .topo__sub { margin-top: 1.25rem; color: var(--cor-texto-suave); font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); }
 .topo__apoio { margin-top: 1rem; color: var(--cor-texto-suave); font-size: 0.95rem; }
@@ -263,7 +259,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .fase::before { content: ""; display: block; width: 4rem; height: 5px; margin-bottom: 1rem; background: var(--f); }
 .fase__titulo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.65rem; font-size: 1.3rem; }
 .fase__marca { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--f); }
-.fase__faixa { color: var(--cor-texto-suave); font-family: var(--fonte-texto); font-size: 0.8rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; }
+.fase__faixa { color: var(--cor-texto-suave); font-family: var(--fonte-texto); font-size: 0.95rem; font-weight: 600; }
 .etapas { margin: 1rem 0 0; padding: 0; list-style: none; }
 .etapa { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--cor-linha); }
 .etapa:first-child { border-top: 0; padding-top: 0.5rem; }
@@ -330,18 +326,34 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .formulario__aviso { color: var(--cor-texto-suave); font-size: 0.88rem; }
 @media (min-width: 60rem) { .final__grade { grid-template-columns: 1fr 1fr; gap: 4.5rem; } }
 
-/* Faixa de logos (só aparece com logos autorizados) */
-.logos { padding-block: 2rem; border-top: 1px solid var(--cor-linha); }
-.logos__titulo { margin-bottom: 1rem; color: var(--cor-texto-suave); font-family: var(--fonte-texto); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-align: center; text-transform: uppercase; }
-.logos__pausa-campo { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.logos__pausa { display: block; width: fit-content; margin: 0 auto 1rem; padding: 0.5rem 0.75rem; min-height: 2.75rem; color: var(--cor-texto-suave); font-size: 0.85rem; text-decoration: underline; cursor: pointer; }
-.logos__pausa-campo:focus-visible + .logos__pausa { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
-.logos__janela { overflow: hidden; mask-image: linear-gradient(90deg, transparent, var(--cor-texto) 10%, var(--cor-texto) 90%, transparent); }
-.logos__trilho { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: rolar 40s linear infinite; }
-.logos__trilho li { padding-right: 3rem; }
-.logos__trilho img { width: auto; height: 3.5rem; filter: grayscale(1); opacity: 0.8; }
-.logos__pausa-campo:checked ~ .logos__janela .logos__trilho { animation-play-state: paused; }
-@keyframes rolar { to { transform: translateX(-50%); } }
+/* Faixa de logos: fundo branco (o logo da AutoVip tem fundo branco opaco), cores originais, sem filtro. */
+.logos { padding-block: 2.25rem 2rem; background: var(--cor-superficie); border-top: 1px solid var(--cor-linha); }
+.logos__cabeca { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1.5rem; }
+.logos__titulo { margin: 0; font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem); }
+.logos__pausa {
+  min-height: 2.75rem; min-width: 2.75rem; padding: 0.4rem 0.9rem;
+  border: 1.5px solid var(--cor-borda-campo); border-radius: 0; background: var(--cor-superficie);
+  color: var(--cor-texto); font: inherit; font-size: 0.9rem; font-weight: 650; cursor: pointer;
+}
+.logos__pausa:hover { border-color: var(--cor-marca); color: var(--cor-marca); }
+.logos__pausa[hidden] { display: none; }
+.logos__janela {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.logos__trilho { display: flex; align-items: center; width: max-content; }
+.logos__lista, .logos__copias { display: flex; flex: none; align-items: center; margin: 0; padding: 0; list-style: none; }
+/* 4rem = 64 px: igual a ESPACO_LOGOS em scripts/gerar.mjs (o gerador calcula as repetições com ele). */
+.logos__item { display: flex; flex: none; align-items: center; height: 4rem; padding-right: 4rem; }
+.logos__item img { flex: none; max-width: none; }
+.logos__nota { margin: 1.25rem 0 0; color: var(--cor-texto-suave); font-size: 0.875rem; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Cerca de 48 px/s: a metade da trilha tem 2.6 a 3.3 mil px (calculada pelo gerador para telas de até 2560 px). */
+  .logos__trilho { animation: rolar 55s linear infinite; }
+  .logos__janela:hover .logos__trilho, .logos:focus-within .logos__trilho, .logos--pausada .logos__trilho { animation-play-state: paused; }
+}
+@keyframes rolar { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* Rodapé */
 .rodape { padding-block: 3rem; color: var(--cor-sobre-escuro-suave); font-size: 0.95rem; }
@@ -400,7 +412,9 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }
-  .logos__trilho { flex-wrap: wrap; justify-content: center; width: auto; animation: none; }
-  .logos__trilho li[aria-hidden="true"], .logos__pausa, .logos__pausa-campo { display: none; }
-  .logos__janela { mask-image: none; }
+  .logos__trilho { width: auto; animation: none; }
+  .logos__lista { flex-wrap: wrap; justify-content: center; gap: 1.5rem 4rem; width: 100%; }
+  .logos__lista .logos__item { padding-right: 0; }
+  .logos__copias, .logos__pausa { display: none; }
+  .logos__janela { -webkit-mask-image: none; mask-image: none; }
 }

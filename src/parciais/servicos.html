@@ -2,7 +2,7 @@
       <div class="envoltorio">
         <h2 id="servicos-titulo">{{t.servicos.titulo}}</h2>
         <ul class="cartoes">
-          {{#cada t.servicos.itens}}<li class="cartao">
+          {{#cada t.servicos.itens}}<li class="cartao{{#se destaque}} cartao--destaque{{/se}}">
             <svg class="cartao__icone" aria-hidden="true" focusable="false"><use href="#i-{{icone}}"/></svg>
             <h3 class="cartao__titulo">{{titulo}}</h3>
             <p>{{texto}}</p>

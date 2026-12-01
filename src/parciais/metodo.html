@@ -4,14 +4,13 @@
           <h2 id="metodo-titulo">{{t.metodo.titulo}}</h2>
           <p>{{t.metodo.introducao}}</p>
         </div>
-        {{> desenho-metodo}}
-        <div class="fases">
+        <div class="linha-tempo">
           {{#cada t.metodo.fases}}<section class="fase fase--{{@numero}}" aria-labelledby="fase-{{@numero}}">
             <h3 id="fase-{{@numero}}" class="fase__titulo"><span class="fase__marca" aria-hidden="true"></span>{{nome}} <span class="fase__faixa">{{faixa}}</span></h3>
             <ol class="etapas">
               {{#cada etapas}}<li class="etapa" value="{{numero}}">
                 <span class="etapa__num" aria-hidden="true">{{numero}}</span>
-                <div>
+                <div class="etapa__corpo">
                   <h4 class="etapa__titulo">{{titulo}}</h4>
                   <p>{{texto}}</p>
                 </div>

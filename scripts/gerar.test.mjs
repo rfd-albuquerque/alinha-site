@@ -1,10 +1,10 @@
 // Testes do gerador. Rode: node --test scripts/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gerarSite, validarConfig, formatarTelefone, compilar, renderizar } from './gerar.mjs';
+import { gerarSite, validarConfig, formatarTelefone, compilar, renderizar, montarFaixa, ESPACO_LOGOS } from './gerar.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const configBase = () => JSON.parse(readFileSync(join(RAIZ, 'config.json'), 'utf8'));
@@ -66,17 +66,126 @@ test('sem script ou estilo inline e sem recurso externo', () => {
   }
 });
 
+const logoX = (extra = {}) => ({ nome: 'Empresa X', arquivo: 'img/clientes/x.webp', largura: 200, altura: 100, altura_exibicao: 50, autorizado: true, ...extra });
+
 test('faixa de logos oculta sem logo autorizado e visível com autorização', () => {
-  assert.doesNotMatch(gerar()['index.html'], /id="logos"/);
-  assert.doesNotMatch(gerar((c) => { c.mostrar_logos = true; })['index.html'], /id="logos"/);
-  const semAutorizacao = gerar((c) => { c.mostrar_logos = true; c.logos = [{ nome: 'Empresa X', arquivo: 'img/logos/x.svg' }]; });
+  assert.doesNotMatch(gerar((c) => { c.mostrar_logos = false; })['index.html'], /id="logos"/);
+  assert.doesNotMatch(gerar((c) => { c.logos = []; })['index.html'], /id="logos"/);
+  const semAutorizacao = gerar((c) => { c.logos = [logoX({ autorizado: false })]; });
   assert.doesNotMatch(semAutorizacao['index.html'], /id="logos"/);
-  const comAutorizacao = gerar((c) => {
-    c.mostrar_logos = true;
-    c.logos = [{ nome: 'Empresa X', arquivo: 'img/logos/x.svg', autorizado_por_escrito: true }];
-  })['index.html'];
+  const comAutorizacao = gerar((c) => { c.logos = [logoX()]; })['index.html'];
   assert.match(comAutorizacao, /id="logos"/);
-  assert.match(comAutorizacao, /alt="Empresa X"/);
+  assert.match(comAutorizacao, /alt="Logotipo da Empresa X"/, 'alt padrão: "Logotipo da <empresa>"');
+  assert.match(gerar((c) => { c.logos = [logoX({ alt: 'Logotipo do Grupo X' })]; })['index.html'], /alt="Logotipo do Grupo X"/);
+});
+
+test('faixa de logos: cada arquivo listado existe, dentro do orçamento de 40 KB', () => {
+  const { logos, mostrar_logos: mostrar } = configBase();
+  assert.equal(mostrar, true);
+  assert.ok(logos.length > 0);
+  let total = 0;
+  for (const l of logos) {
+    assert.match(l.arquivo, /^img\/clientes\/[a-z0-9-]+\.(webp|png|svg)$/, l.arquivo);
+    assert.ok(existsSync(join(RAIZ, l.arquivo)), `${l.arquivo} não existe`);
+    total += statSync(join(RAIZ, l.arquivo)).size;
+  }
+  assert.ok(total <= 40 * 1024, `logos somam ${total} bytes (máximo 40 KB)`);
+});
+
+test('faixa de logos: só a primeira sequência é lida; cópias com aria-hidden e alt vazio', () => {
+  const html = gerar()['index.html'];
+  const secao = html.match(/<section id="logos"[\s\S]*?<\/section>/)[0];
+  const { logos } = configBase();
+  const imgs = [...secao.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
+  for (const img of imgs) {
+    assert.match(img, /\salt="[^"]*"/, 'img sem alt');
+    assert.match(img, /\swidth="\d+" height="\d+"/, 'img sem width e height');
+    assert.match(img, /loading="lazy" decoding="async"/);
+    assert.match(img, /src="\/img\/clientes\//, 'logo de fora do site');
+  }
+  const lista = secao.match(/<ul class="logos__lista"[\s\S]*?<\/ul>/)[0];
+  const alts = [...lista.matchAll(/alt="([^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual(alts, logos.map((l) => l.alt || `Logotipo da ${l.nome}`));
+  const copias = secao.match(/<div class="logos__copias" aria-hidden="true">([\s\S]*?)<\/div>/)[1];
+  assert.ok((copias.match(/<img /g) || []).length >= logos.length * 5, 'cópias insuficientes');
+  assert.doesNotMatch(copias, /alt="[^"]/, 'cópia com alt preenchido');
+  for (const item of copias.match(/<span [^>]*>/g)) assert.match(item, /aria-hidden="true"/);
+  assert.match(secao, /<h2 id="logos-titulo"[^>]*>Empresas que confiam no meu trabalho<\/h2>/);
+  assert.match(secao, /Logotipos exibidos com autorização das empresas\./);
+  assert.match(secao, /<button type="button" class="logos__pausa"[^>]*aria-controls="logos-trilho"[^>]*hidden>Pausar<\/button>/);
+  assert.match(html, /<script src="\/js\/faixa\.js\?v=[0-9a-f]{8}" defer><\/script>/);
+});
+
+test('faixa de logos: repetições cobrem telas de 2560 px e a animação vai de 0 a -50%', () => {
+  const faixa = montarFaixa(configBase().logos);
+  assert.ok(faixa.repeticoes >= 3);
+  assert.ok(faixa.largura_metade >= 2560, `metade com ${faixa.largura_metade} px`);
+  assert.equal(faixa.copias.length, faixa.primeira.length * (faixa.repeticoes * 2 - 1));
+  const um = montarFaixa([logoX()]);
+  assert.equal(um.primeira[0].largura_exibicao, 100);
+  assert.ok(um.largura_metade >= 2560 && um.repeticoes === Math.ceil(2560 / (100 + ESPACO_LOGOS)));
+  const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');
+  assert.match(css, /@keyframes rolar\s*\{\s*from\s*\{\s*transform:\s*translateX\(0\);?\s*\}\s*to\s*\{\s*transform:\s*translateX\(-50%\);?\s*\}\s*\}/);
+  assert.ok(css.includes(`padding-right: ${ESPACO_LOGOS / 16}rem`), 'espaço entre logos do CSS diferente do gerador');
+  const reduzido = css.match(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n\}/)[1];
+  assert.match(reduzido, /\.logos__trilho[^{]*\{[^}]*animation: none/);
+  assert.match(reduzido, /\.logos__copias[^{]*\{[^}]*display: none/);
+  assert.doesNotMatch(css, /filter:/, 'logos não podem receber filtro');
+});
+
+test('configuração dos logos: medidas obrigatórias', () => {
+  assert.throws(() => validarConfig({ ...configBase(), logos: [logoX({ altura_exibicao: 0 })] }), /altura_exibicao/);
+  assert.throws(() => validarConfig({ ...configBase(), logos: [logoX({ arquivo: 'https://exemplo.com/x.png' })] }), /arquivo/);
+});
+
+test('botões: "Falar no WhatsApp" nos três pontos e "Abrir no WhatsApp" no formulário', () => {
+  const html = gerar()['index.html'];
+  const rotulos = [...html.matchAll(/<a [^>]*data-origem="(topo|meio|final)"[^>]*>(?:<svg[\s\S]*?<\/svg>)?([^<]+)<\/a>/g)].map((m) => [m[1], m[2].trim()]);
+  assert.deepEqual(rotulos, [['topo', 'Falar no WhatsApp'], ['meio', 'Falar no WhatsApp'], ['final', 'Falar no WhatsApp']]);
+  assert.match(html, /<button class="botao[^"]*" type="submit">[\s\S]*?Abrir no WhatsApp<\/button>/);
+});
+
+test('sem rótulo acima do h1 e sem caixa-alta forçada no CSS', () => {
+  const html = gerar()['index.html'];
+  assert.doesNotMatch(html, /class="rotulo"/);
+  assert.doesNotMatch(readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8'), /text-transform:\s*uppercase/);
+});
+
+test('como funciona: uma linha do tempo com as quatro fases e as etapas 1 a 7 em ordem', () => {
+  const html = gerar()['index.html'];
+  const metodo = html.match(/<section id="metodo"[\s\S]*?<\/section>\s*<\/div>\s*<\/div>\s*<\/section>/)[0];
+  assert.equal((metodo.match(/class="linha-tempo"/g) || []).length, 1);
+  assert.doesNotMatch(metodo, /class="regua"/);
+  const fases = [...metodo.matchAll(/<h3 id="fase-\d"[^>]*>[\s\S]*?<\/span>([^<]+)</g)].map((m) => m[1].trim());
+  assert.deepEqual(fases, ['Diagnóstico', 'Direção', 'Desenho', 'Implantação']);
+  const numeros = [...metodo.matchAll(/<li class="etapa" value="(\d)">/g)].map((m) => Number(m[1]));
+  assert.deepEqual(numeros, [1, 2, 3, 4, 5, 6, 7]);
+});
+
+test('exemplo de fluxo: rótulo "Exemplo" visível, dois desenhos com título e descrição, sem pessoa', () => {
+  const html = gerar()['index.html'];
+  const secao = html.match(/<section id="exemplo"[\s\S]*?<\/section>/)[0];
+  assert.ok(html.indexOf('id="metodo"') < html.indexOf('id="exemplo"') && html.indexOf('id="exemplo"') < html.indexOf('id="perguntas"'));
+  assert.match(secao, /<p class="etiqueta">Exemplo<\/p>/);
+  const svgs = [...secao.matchAll(/<svg class="fluxo fluxo--(vertical|horizontal)"[^>]*role="img" aria-labelledby="([^"]+)"[^>]*>([\s\S]*?)<\/svg>/g)];
+  assert.deepEqual(svgs.map((m) => m[1]), ['vertical', 'horizontal']);
+  for (const [, , rotulos, corpo] of svgs) {
+    const [titulo, desc] = rotulos.split(' ');
+    assert.match(corpo, new RegExp(`<title id="${titulo}">[^<]{10,}</title>`));
+    assert.match(corpo, new RegExp(`<desc id="${desc}">[^<]{80,}</desc>`));
+  }
+  const semRodape = html.replace(/<footer[\s\S]*<\/footer>/, '');
+  assert.doesNotMatch(semRodape, /Rafael/, 'o nome pessoal só aparece no rodapé');
+});
+
+test('regimentos e minutas: cartão curto e aviso completo no FAQ', () => {
+  const t = textosBase();
+  const cartao = t.servicos.itens.find((i) => i.icone === 'regimento');
+  assert.ok(cartao.texto.length <= 90, 'texto do cartão longo demais');
+  assert.match(cartao.texto, /advogado/);
+  assert.match(JSON.stringify(t.perguntas), /não substitui assessoria jurídica/);
+  const destaques = t.servicos.itens.filter((i) => i.destaque).map((i) => i.titulo);
+  assert.deepEqual(destaques, ['Mapeamento e fluxos BPMN', 'Sistemas e automações sob medida']);
 });
 
 test('seção Sobre só aparece com a flag e a bio preenchida', () => {
@@ -130,7 +239,8 @@ test('motor de modelos: escape, blocos e variável inexistente', () => {
 test('JavaScript do site tem sintaxe válida e nenhum caractere invisível em JS e CSS', async () => {
   const { execFileSync } = await import('node:child_process');
   execFileSync(process.execPath, ['--check', join(RAIZ, 'js/formulario.js')]);
-  for (const arq of ['js/formulario.js', 'css/marca.css', 'css/estilo.css']) {
+  execFileSync(process.execPath, ['--check', join(RAIZ, 'js/faixa.js')]);
+  for (const arq of ['js/formulario.js', 'js/faixa.js', 'css/marca.css', 'css/estilo.css']) {
     const texto = readFileSync(join(RAIZ, arq), 'utf8');
     assert.doesNotMatch(texto, /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2060-\u206F\uFEFF]/, `${arq}: caractere invisível`);
   }

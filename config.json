@@ -25,9 +25,14 @@
   "razao_social": "",
   "cnpj": "",
 
-  "mostrar_logos": false,
-  "logos": [],
-  "_logos_exemplo": "Cada item: { \"nome\": \"Nome da empresa\", \"arquivo\": \"img/logos/empresa.svg\", \"autorizado_por_escrito\": true }. Sem autorização por escrito, o logo não entra.",
+  "mostrar_logos": true,
+  "logos": [
+    { "nome": "Grupo N9", "alt": "Logotipo do Grupo N9", "arquivo": "img/clientes/grupo-n9.webp", "largura": 116, "altura": 104, "altura_exibicao": 52, "autorizado": true },
+    { "nome": "A Fórmula Caruaru", "arquivo": "img/clientes/a-formula-caruaru.webp", "largura": 212, "altura": 92, "altura_exibicao": 46, "autorizado": true },
+    { "nome": "AutoVip Associação", "arquivo": "img/clientes/autovip-associacao.webp", "largura": 306, "altura": 88, "altura_exibicao": 44, "autorizado": true },
+    { "nome": "Caruá Auto Center", "arquivo": "img/clientes/carua-auto-center.webp", "largura": 152, "altura": 116, "altura_exibicao": 58, "autorizado": true }
+  ],
+  "_logos_leia": "Cada item: nome, arquivo (em img/clientes/), largura e altura do arquivo em px, altura_exibicao (px na faixa) e autorizado: true. alt é opcional (padrão: \"Logotipo da <nome>\"). Logo sem autorização não entra. Para incluir ou retirar uma empresa, basta editar esta lista e rodar node scripts/gerar.mjs. Arquivos novos: gere com conteudo/logos-clientes/preparar-logos.py (fora deste repositório).",
 
   "mostrar_sobre": false,
   "foto_sobre": "",

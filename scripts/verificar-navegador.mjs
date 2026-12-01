@@ -209,13 +209,13 @@ try {
     // Tab por todos os controles: cada um precisa de contorno de foco visível.
     const semContorno = [], contornos = {};
     for (let i = 0; i < 60; i++) {
-      const f = await aba.avaliar(`(() => { const e = document.activeElement; if (!e || e === document.body) return null; const c = getComputedStyle(e); return { nome: e.tagName + ' ' + (e.textContent || e.id).trim().slice(0, 30), estilo: c.outlineStyle, largura: parseFloat(c.outlineWidth), cor: c.outlineColor, rodape: !!e.closest('.rodape'), coberto: e.closest('.cabecalho') ? false : e.getBoundingClientRect().top < document.querySelector('.cabecalho').getBoundingClientRect().bottom - 1 }; })()`);
+      const f = await aba.avaliar(`(() => { const e = document.activeElement; if (!e || e === document.body) return null; const c = getComputedStyle(e); return { nome: e.tagName + ' ' + (e.textContent || e.id).trim().slice(0, 30), origem: e.getAttribute('data-origem'), estilo: c.outlineStyle, largura: parseFloat(c.outlineWidth), cor: c.outlineColor, rodape: !!e.closest('.rodape'), coberto: e.closest('.cabecalho') ? false : e.getBoundingClientRect().top < document.querySelector('.cabecalho').getBoundingClientRect().bottom - 1 }; })()`);
       if (!f) break;
       if (f.estilo === 'none' || f.largura < 2) semContorno.push(f.nome);
       if (f.coberto && !f.nome.includes('Pular')) semContorno.push('coberto pelo cabeçalho: ' + f.nome);
       contornos[f.cor] = (contornos[f.cor] || 0) + 1;
       if (f.rodape) await aba.capturar('foco-rodape-1280.png', false);
-      if (f.nome.includes('Chamar no WhatsApp')) await aba.capturar('foco-botao-1280.png', false);
+      if (f.origem === 'final') await aba.capturar('foco-botao-1280.png', false);
       await aba.tecla('Tab', 'Tab', 9);
       await esperar(500);
     }

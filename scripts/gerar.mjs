@@ -159,17 +159,50 @@ export function validarConfig(config) {
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(config.data_atualizacao || '')) erros.push('config.data_atualizacao deve ser AAAA-MM-DD');
   if (!Array.isArray(config.logos)) erros.push('config.logos deve ser uma lista');
+  else config.logos.forEach((l, i) => {
+    const onde = `config.logos[${i}]`;
+    if (!l || typeof l !== 'object') return erros.push(`${onde} deve ser um objeto`);
+    if (typeof l.nome !== 'string' || !l.nome.trim()) erros.push(`${onde}.nome está vazio`);
+    if (!/^img\/clientes\/[a-z0-9-]+\.(webp|png|svg)$/.test(l.arquivo || '')) erros.push(`${onde}.arquivo deve ser img/clientes/nome.webp (ou .png/.svg)`);
+    for (const medida of ['largura', 'altura', 'altura_exibicao']) {
+      if (!Number.isInteger(l[medida]) || l[medida] <= 0) erros.push(`${onde}.${medida} deve ser um número inteiro maior que zero`);
+    }
+    if (l.alt !== undefined && (typeof l.alt !== 'string' || !l.alt.trim())) erros.push(`${onde}.alt, quando existe, não pode ficar vazio`);
+  });
   if (typeof config.indexar !== 'boolean') erros.push('config.indexar deve ser true ou false, sem aspas');
   if (erros.length) throw new Error('Configuração inválida:\n- ' + erros.join('\n- '));
 }
 
 const hashCurto = (texto) => createHash('sha256').update(texto).digest('hex').slice(0, 8);
 
+// Faixa de logos: espaço entre logos (px, igual ao padding-right de .logos__item no CSS)
+// e largura de tela que cada metade da trilha precisa cobrir para não abrir lacuna.
+export const ESPACO_LOGOS = 64;
+const TELA_MAXIMA = 2560;
+const REPETICOES_MINIMAS = 3;
+
+// Monta a trilha: a primeira sequência (lida por leitores de tela) e as cópias (escondidas).
+// A trilha tem duas metades iguais, cada uma com `repeticoes` conjuntos; o CSS anima de 0 a -50%.
+export function montarFaixa(logos) {
+  const primeira = logos.map((l) => ({
+    nome: l.nome,
+    arquivo: l.arquivo,
+    alt: l.alt || `Logotipo da ${l.nome}`,
+    altura_exibicao: l.altura_exibicao,
+    largura_exibicao: Math.round((l.largura * l.altura_exibicao) / l.altura),
+  }));
+  const larguraConjunto = primeira.reduce((soma, l) => soma + l.largura_exibicao + ESPACO_LOGOS, 0);
+  const repeticoes = larguraConjunto > 0 ? Math.max(REPETICOES_MINIMAS, Math.ceil(TELA_MAXIMA / larguraConjunto)) : 0;
+  const copias = Array.from({ length: Math.max(0, repeticoes * 2 - 1) }, () => primeira).flat();
+  return { primeira, copias, repeticoes, largura_metade: larguraConjunto * repeticoes };
+}
+
 export function montarDados(config, textos, versoes = {}) {
   validarConfig(config);
   const avisos = [];
-  const logosAutorizados = config.logos.filter((l) => l && l.autorizado_por_escrito === true && l.arquivo && l.nome);
-  if (config.logos.length !== logosAutorizados.length) avisos.push('Há logos sem autorização por escrito ou sem nome/arquivo: ficaram de fora.');
+  // A autorização de cada empresa é registrada em config.json (autorizado: true); sem ela, o logo não entra.
+  const logosAutorizados = config.logos.filter((l) => l.autorizado === true);
+  if (config.logos.length !== logosAutorizados.length) avisos.push('Há logos sem autorização (autorizado: true): ficaram de fora.');
   const mostrarLogos = Boolean(config.mostrar_logos) && logosAutorizados.length > 0;
   if (config.mostrar_logos && !mostrarLogos) avisos.push('mostrar_logos está ligado, mas não há logo autorizado: a faixa continua oculta.');
   const mostrarSobre = Boolean(config.mostrar_sobre) && textos.sobre.paragrafos.length > 0;
@@ -207,7 +240,7 @@ export function montarDados(config, textos, versoes = {}) {
       ano: config.data_atualizacao.slice(0, 4),
       data_extenso: dataPorExtenso(config.data_atualizacao),
       mostrar_logos: mostrarLogos,
-      logos: logosAutorizados,
+      faixa: montarFaixa(logosAutorizados),
       mostrar_sobre: mostrarSobre,
       tem_foto_sobre: Boolean(config.foto_sobre),
       jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
@@ -237,7 +270,7 @@ export function gerarSite({ raiz = RAIZ, config, textos } = {}) {
   textos ??= JSON.parse(ler('src/textos.json'));
 
   const versoes = {};
-  for (const arq of ['css/marca.css', 'css/estilo.css', 'js/formulario.js']) {
+  for (const arq of ['css/marca.css', 'css/estilo.css', 'js/formulario.js', 'js/faixa.js']) {
     const nome = arq.split('/')[1].replace(/\.\w+$/, '');
     versoes[nome] = existsSync(join(raiz, arq)) ? hashCurto(ler(arq)) : '0';
   }
