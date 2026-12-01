@@ -405,7 +405,6 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 /* 4rem = 64 px: igual a ESPACO_LOGOS em scripts/gerar.mjs (o gerador calcula as repetições com ele). */
 .logos__item { display: flex; flex: none; align-items: center; height: 4rem; padding-right: 4rem; }
 .logos__item img { flex: none; max-width: none; }
-.logos__nota { margin: 1.25rem 0 0; color: var(--cor-texto-suave); font-size: 0.875rem; }
 @media (prefers-reduced-motion: no-preference) {
   /* A pausa por foco vale dentro da janela; o teclado usa o botão, que diz sempre o estado real.
      Cerca de 48 px/s: a metade da trilha tem 2.6 a 3.3 mil px (calculada pelo gerador para telas de até 2560 px). */

@@ -1,6 +1,6 @@
 {
-  "_leia_me": "Textos da página (aprovados em conteudo/landing-page.md). Depois de alterar, rode: node scripts/gerar.mjs.",
-  "titulo_pagina": "Consultoria em gestão de processos",
+  "_leia_me": "Textos da página (fonte oficial: conteudo/textos-revisados-2026-12-01.md). Depois de alterar, rode: node scripts/gerar.mjs.",
+  "titulo_pagina": "Consultoria em gestão de processos e sistemas sob medida",
   "menu": [
     {
       "rotulo": "Serviços",
@@ -11,103 +11,102 @@
       "ancora": "#metodo"
     },
     {
-      "rotulo": "Perguntas",
+      "rotulo": "Dúvidas",
       "ancora": "#perguntas"
     }
   ],
   "menu_contato": "Contato",
   "topo": {
-    "titulo": "Sua empresa organizada, com cada pessoa sabendo o que fazer.",
-    "subtitulo": "Eu mapeio e desenho seus processos, crio a documentação, treino sua equipe e entrego o sistema que faz tudo funcionar no dia a dia.",
+    "titulo": "Processos claros. Equipe alinhada. Gestão com mais controle.",
+    "subtitulo": "Organizo os processos da sua empresa, documento as rotinas, preparo sua equipe e desenvolvo sistemas sob medida para transformar o planejamento em prática.",
     "botao": "Falar no WhatsApp",
-    "apoio": "Para pequenas e médias empresas. A conversa é com o dono ou a diretoria.",
-    "desenho_rotulo": "Do papel ao sistema: uma folha com anotações vira um fluxo de processo, que vira a tela de um sistema."
+    "apoio": "Consultoria conduzida em conjunto com a direção da empresa.",
+    "desenho_rotulo": "Do papel ao sistema: anotações de trabalho se transformam em um fluxo organizado e, em seguida, na interface de um sistema."
   },
   "logos": {
-    "titulo": "Empresas que confiam no meu trabalho",
-    "nota": "Logotipos exibidos com autorização das empresas.",
+    "titulo": "Algumas empresas que confiam no meu trabalho",
     "pausar": "Pausar",
-    "continuar": "Continuar"
+    "continuar": "Retomar"
   },
   "problema": {
-    "titulo": "Quando o processo mora na cabeça das pessoas, a empresa paga caro",
+    "titulo": "Quando os processos não são claros, a empresa perde tempo, controle e eficiência.",
     "sinais": [
-      "Cada tarefa depende de quem “sabe fazer”.",
-      "O mesmo erro se repete e o retrabalho vira rotina.",
-      "Funcionário novo demora meses para render.",
-      "A diretoria não enxerga o que acontece na operação.",
-      "Os dados ficam em papel e planilhas espalhadas."
+      "Atividades importantes dependem de pessoas específicas.",
+      "Falhas se repetem e o retrabalho consome tempo da equipe.",
+      "Novos colaboradores têm dificuldade para aprender suas funções.",
+      "A direção tem pouca visibilidade sobre o que acontece na operação.",
+      "Informações ficam dispersas entre papéis, planilhas e sistemas."
     ],
-    "fecho": "O objetivo é que cada funcionário saiba exatamente o que fazer, e que a empresa pare de depender de papel, planilha e memória das pessoas."
+    "fecho": "A organização começa quando as responsabilidades são claras, as informações estão acessíveis e a equipe sabe como executar cada atividade."
   },
   "servicos": {
     "titulo": "O que eu entrego",
     "itens": [
       {
         "icone": "fluxo",
-        "titulo": "Mapeamento e fluxos BPMN",
-        "texto": "Como a empresa funciona hoje e como deve funcionar, desenhado em fluxos que a diretoria aprova fase por fase.",
+        "titulo": "Mapeamento de processos e fluxos BPMN",
+        "texto": "Mapeio a operação atual, identifico gargalos e desenho fluxos que mostram responsabilidades, decisões e oportunidades de melhoria, com validação da direção.",
         "destaque": true
       },
       {
         "icone": "sistema",
         "titulo": "Sistemas e automações sob medida",
-        "texto": "Aplicativos com a cara da empresa, alinhados aos processos e entregues prontos para uso. Os POPs já explicam como usar o sistema.",
+        "texto": "Desenvolvo ferramentas alinhadas aos processos da empresa para centralizar informações, automatizar rotinas e facilitar o acompanhamento das atividades.",
         "destaque": true
       },
       {
         "icone": "documento",
-        "titulo": "POPs e manuais",
-        "texto": "Cada atividade documentada, passo a passo.",
+        "titulo": "POPs e manuais de trabalho",
+        "texto": "Documento procedimentos, responsabilidades e orientações para que a equipe execute suas atividades com clareza e consistência.",
         "destaque": false
       },
       {
         "icone": "pessoas",
-        "titulo": "Treinamento de equipe e líderes",
-        "texto": "Todos aprendem o novo jeito de trabalhar.",
+        "titulo": "Treinamento de equipes e líderes",
+        "texto": "Preparo quem executa e quem lidera a operação para aplicar os novos processos e utilizar as ferramentas no dia a dia.",
         "destaque": false
       },
       {
         "icone": "regimento",
         "titulo": "Regimentos e minutas",
-        "texto": "Redação-base de regimentos e minutas. A parte jurídica passa por revisão de advogado.",
+        "texto": "Estruturo regimentos internos e minutas para formalizar regras e responsabilidades. O conteúdo jurídico é submetido à revisão de advogado.",
         "destaque": false
       },
       {
         "icone": "bussola",
         "titulo": "Missão, visão e valores",
-        "texto": "Construídos com a diretoria, quando a empresa ainda não tem.",
+        "texto": "Construo, junto à direção, os fundamentos da identidade organizacional quando a empresa ainda não os possui.",
         "destaque": false
       }
     ],
-    "chamada": "Quer entender como o diagnóstico funciona na sua empresa?",
+    "chamada": "Descubra por onde começar a organizar os processos da sua empresa.",
     "botao": "Falar no WhatsApp"
   },
   "diferencial": {
-    "titulo": "O mesmo profissional desenha o processo e entrega o sistema",
+    "titulo": "Quem desenha o processo também desenvolve o sistema.",
     "paragrafos": [
-      "Processo no papel não muda a rotina de ninguém. Por isso, junto com o desenho dos fluxos, eu crio o sistema que os executa.",
-      "A empresa recebe processo, documentação e ferramenta alinhados, e os POPs já explicam como usar o sistema."
+      "Meu trabalho não termina na documentação. A mesma visão que orienta o desenho dos processos também orienta a criação das ferramentas que dão suporte à operação.",
+      "Assim, processos, pessoas e tecnologia são trabalhados em conjunto: os fluxos orientam a execução, os procedimentos documentam as rotinas e o sistema apoia o trabalho da equipe."
     ],
     "teto": "Empresa organizada",
     "pilares": [
       {
         "titulo": "Processos",
-        "texto": "Fluxos desenhados e documentados em POPs e manuais."
+        "texto": "Fluxos definidos, responsabilidades claras e procedimentos documentados."
       },
       {
         "titulo": "Pessoas",
-        "texto": "Equipe e líderes treinados no novo jeito de trabalhar."
+        "texto": "Equipes e líderes preparados para executar e acompanhar as rotinas."
       },
       {
-        "titulo": "Sistema",
-        "texto": "A ferramenta que executa o processo no dia a dia."
+        "titulo": "Sistemas",
+        "texto": "Tecnologia alinhada aos processos e às necessidades da operação."
       }
     ]
   },
   "metodo": {
     "titulo": "Como funciona",
-    "introducao": "O trabalho segue sete etapas, com a diretoria acompanhando e aprovando cada fase.",
+    "introducao": "Da compreensão da operação à implantação das melhorias, o trabalho é conduzido em sete etapas, com acompanhamento e validação da direção da empresa.",
     "fases": [
       {
         "nome": "Diagnóstico",
@@ -115,23 +114,23 @@
         "etapas": [
           {
             "numero": 1,
-            "titulo": "Reunião com a diretoria",
-            "texto": "Entender o momento atual da empresa, levantar dados e definir aonde se quer chegar."
+            "titulo": "Reunião com a direção",
+            "texto": "Entendo o momento da empresa, suas necessidades e os objetivos da gestão para definir o ponto de partida do trabalho."
           },
           {
             "numero": 2,
             "titulo": "Painel de acompanhamento",
-            "texto": "Crio um ambiente estilo Trello, onde toda a diretoria acompanha os entregáveis em tempo real."
+            "texto": "Estruturo um ambiente de acompanhamento para que a direção visualize o andamento do projeto, as entregas, as pendências e as etapas de validação."
           },
           {
             "numero": 3,
-            "titulo": "Levantamento do As Is",
-            "texto": "Entrevisto os responsáveis indicados pela diretoria em todos os setores, para encontrar gargalos e entender onde a empresa está."
+            "titulo": "Levantamento da operação atual (As Is)",
+            "texto": "Entrevisto os responsáveis indicados pela direção para compreender como as atividades são realizadas, identificar gargalos e mapear as necessidades dos setores."
           },
           {
             "numero": 4,
-            "titulo": "Apresentação do As Is",
-            "texto": "Desenho o momento atual e mostro à diretoria o que está acontecendo."
+            "titulo": "Apresentação do cenário atual",
+            "texto": "Apresento os fluxos da operação atual e os pontos de atenção identificados, construindo com a direção uma visão comum do diagnóstico."
           }
         ]
       },
@@ -141,8 +140,8 @@
         "etapas": [
           {
             "numero": 5,
-            "titulo": "Definição do destino",
-            "texto": "Discutimos as mudanças necessárias e o que o dono e a diretoria querem. Já nessa fase idealizo as automações e os aplicativos do dia a dia."
+            "titulo": "Definição das melhorias",
+            "texto": "Alinho com a direção as mudanças prioritárias e identifico onde sistemas e automações podem contribuir para a nova operação."
           }
         ]
       },
@@ -152,8 +151,8 @@
         "etapas": [
           {
             "numero": 6,
-            "titulo": "Desenho do To Be",
-            "texto": "Apresento o desenho preliminar de como a empresa vai funcionar e só sigo após a aprovação."
+            "titulo": "Desenho da operação futura (To Be)",
+            "texto": "Estruturo os processos propostos, as responsabilidades e a integração com as ferramentas previstas. O desenho é submetido à aprovação da direção antes da implantação."
           }
         ]
       },
@@ -163,20 +162,20 @@
         "etapas": [
           {
             "numero": 7,
-            "titulo": "Implantação",
-            "texto": "Crio POPs, regimentos e demais documentos (que explicam o sistema criado para a empresa), entrego o sistema e treino a equipe e os líderes."
+            "titulo": "Implantação das soluções",
+            "texto": "Elaboro a documentação, desenvolvo e entrego as ferramentas previstas no projeto e treino equipes e líderes para aplicar os processos aprovados à rotina da empresa."
           }
         ]
       }
     ]
   },
   "exemplo": {
-    "titulo": "Exemplo de fluxo",
-    "etiqueta": "Exemplo",
-    "introducao": "Um processo comum, a entrada de um novo funcionário, desenhado do jeito que entra no trabalho: quem faz cada passo, em que ordem e em que ponto o sistema assume.",
-    "nota": "Fluxo ilustrativo, montado para esta página. Não é o processo de uma empresa atendida.",
-    "desenho_titulo": "Exemplo de fluxo: entrada de novo funcionário",
-    "desenho_descricao": "Fluxo em duas raias, RH e gestor da área. Começa com a contratação aprovada. O RH recebe os documentos e confere se estão completos; se faltar algo, pede o que falta e volta a receber. Com tudo completo, o RH cadastra o funcionário no sistema, passo destacado no desenho. Em seguida, o gestor da área prepara o posto e os acessos e treina o funcionário na função. O fluxo termina com o funcionário pronto para começar."
+    "titulo": "Veja como um processo ganha forma",
+    "etiqueta": "Exemplo de fluxo BPMN",
+    "introducao": "A admissão de um novo colaborador ilustra como um fluxo torna visíveis as responsabilidades de cada setor, a sequência das atividades, os pontos de decisão e o momento de utilização do sistema.",
+    "nota": "Fluxo ilustrativo criado para demonstrar o método. Não representa um processo de cliente.",
+    "desenho_titulo": "Exemplo de fluxo de admissão de um novo colaborador",
+    "desenho_descricao": "O fluxo começa com a contratação aprovada. O RH recebe os documentos e verifica se estão completos. Se faltarem documentos, solicita os itens pendentes e retorna à etapa de recebimento. Quando a documentação está completa, o RH cadastra o colaborador no sistema. O gestor da área prepara o posto de trabalho e os acessos, depois treina o colaborador na função. O fluxo termina quando o colaborador está pronto para iniciar suas atividades."
   },
   "sobre": {
     "titulo": "Sobre mim",
@@ -187,54 +186,54 @@
     "titulo": "Perguntas frequentes",
     "itens": [
       {
-        "pergunta": "Que porte de empresa você atende?",
-        "resposta": "Pequenas e médias empresas. Em todos os casos, o trabalho é conduzido com o dono ou a diretoria, que decide e aprova cada fase."
+        "pergunta": "Preciso ter processos documentados para começar?",
+        "resposta": "Não. O diagnóstico é justamente o ponto de partida para compreender como a empresa trabalha hoje. As rotinas existentes e os materiais já disponíveis servem de base para o mapeamento e a definição das melhorias."
       },
       {
-        "pergunta": "Como é o trabalho, na prática?",
-        "resposta": "São sete etapas, em quatro fases: diagnóstico, direção, desenho e implantação. Começa com uma reunião com a diretoria, passa por entrevistas nos setores e pelo desenho de como a empresa funciona hoje e de como deve funcionar, e termina com documentos, sistema entregue e equipe treinada."
+        "pergunta": "Como o trabalho é realizado na prática?",
+        "resposta": "O método é organizado em quatro fases: diagnóstico, direção, desenho e implantação. Primeiro, conheço a operação e identifico suas necessidades. Depois, apresento as melhorias para validação e implanto as soluções previstas no projeto."
       },
       {
-        "pergunta": "Quem acompanha o andamento?",
-        "resposta": "A diretoria. Crio um painel estilo Trello, onde toda a diretoria acompanha os entregáveis em tempo real, e cada fase só avança após aprovação."
+        "pergunta": "Como a empresa acompanha o andamento do projeto?",
+        "resposta": "A direção acompanha as entregas, as pendências e o progresso por meio de um painel dedicado ao projeto. As fases são apresentadas para validação antes do avanço às etapas seguintes."
       },
       {
-        "pergunta": "Quem participa das entrevistas?",
-        "resposta": "Os responsáveis indicados pela diretoria, em todos os setores. As entrevistas servem para encontrar gargalos e entender onde a empresa está."
+        "pergunta": "Quem participa do levantamento dos processos?",
+        "resposta": "Os responsáveis e colaboradores indicados pela direção, de acordo com as atividades analisadas. A participação de quem conhece a rotina ajuda a construir um diagnóstico fiel à operação."
       },
       {
-        "pergunta": "O sistema é um programa pronto de mercado?",
-        "resposta": "Não. É feito sob medida, a partir dos processos desenhados para a empresa, e entregue pronto para uso. Os POPs já explicam como usar o sistema."
+        "pergunta": "Os sistemas são programas prontos de mercado?",
+        "resposta": "O desenvolvimento é orientado pelas necessidades e pelos processos de cada empresa. As ferramentas são construídas sob medida para o escopo definido, e os procedimentos documentados orientam a equipe quanto ao seu uso."
       },
       {
-        "pergunta": "Você faz regimentos e minutas?",
-        "resposta": "Elaboro os regimentos e a redação-base das minutas. Antes de qualquer uso, a parte jurídica passa por revisão de advogado: esse trabalho não substitui assessoria jurídica."
+        "pergunta": "Você também elabora regimentos e minutas?",
+        "resposta": "Sim. Elaboro regimentos internos e a redação-base de minutas relacionadas à organização da empresa. Os documentos que envolvem conteúdo jurídico devem passar pela revisão de advogado antes de sua adoção. O trabalho de consultoria não substitui assessoria jurídica."
       },
       {
-        "pergunta": "Minha empresa não tem missão, visão e valores. Isso é um problema?",
-        "resposta": "Não. Quando a empresa ainda não tem, eles são construídos com a diretoria durante o trabalho."
+        "pergunta": "E se a empresa ainda não tiver missão, visão e valores?",
+        "resposta": "Esses fundamentos podem ser construídos com a direção durante o projeto, para orientar a identidade, os objetivos e os princípios da organização."
       },
       {
-        "pergunta": "Com quem é a primeira conversa?",
-        "resposta": "Com a diretoria, para entender onde vocês estão e aonde querem chegar."
+        "pergunta": "Com quem é realizada a primeira reunião?",
+        "resposta": "A reunião inicial é realizada com o proprietário, a direção ou os responsáveis pelas decisões da empresa. É o momento de compreender a situação atual, as prioridades e os objetivos do trabalho."
       }
     ]
   },
   "final": {
-    "titulo": "Vamos entender o momento da sua empresa?",
-    "texto": "A primeira conversa é com a diretoria, para entender onde vocês estão e aonde querem chegar.",
+    "titulo": "Vamos conversar sobre a organização da sua empresa?",
+    "texto": "Conte-me quais são os desafios da sua operação. A partir dessa conversa, podemos identificar o ponto de partida para um trabalho alinhado às necessidades da sua empresa.",
     "botao": "Falar no WhatsApp",
-    "formulario_titulo": "Prefere deixar a mensagem pronta?",
+    "formulario_titulo": "Prepare sua mensagem",
     "campo_nome": "Seu nome",
-    "campo_empresa": "Empresa",
-    "campo_necessidade": "O que você precisa organizar?",
-    "dica_necessidade": "Por exemplo: o setor de compras, a entrada de novos funcionários, o controle de estoque.",
+    "campo_empresa": "Nome da empresa",
+    "campo_necessidade": "O que você gostaria de melhorar na sua empresa?",
+    "dica_necessidade": "Por exemplo: organizar compras, padronizar a admissão de colaboradores, melhorar o controle de estoque ou automatizar rotinas.",
     "botao_formulario": "Abrir no WhatsApp",
-    "aviso_formulario": "Nada fica guardado nesta página. O WhatsApp abre com a mensagem pronta, e você decide se envia.",
-    "erro_obrigatorio": "Preencha este campo."
+    "aviso_formulario": "Os dados do formulário não são enviados à Alinha por esta página. A mensagem é preparada no seu navegador, e você decide se deseja enviá-la pelo WhatsApp.",
+    "erro_obrigatorio": "Preencha este campo para continuar."
   },
   "rodape": {
-    "privacidade": "Privacidade",
+    "privacidade": "Aviso de privacidade",
     "whatsapp": "WhatsApp"
   },
   "privacidade": {
@@ -244,7 +243,7 @@
   },
   "pagina_404": {
     "titulo": "Página não encontrada",
-    "texto": "O endereço que você abriu não existe nesta página.",
-    "voltar": "Ir para a página inicial"
+    "texto": "A página que você procura não está disponível. Volte à página inicial para conhecer os serviços da Alinha.",
+    "voltar": "Voltar à página inicial"
   }
 }

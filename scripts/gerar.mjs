@@ -308,7 +308,7 @@ export function gerarSite({ raiz = RAIZ, config, textos } = {}) {
 
   for (const [nome, conteudo] of Object.entries(arquivos)) {
     if (/\{\{|\}\}/.test(conteudo)) throw new Error(`${nome}: sobrou marcação de modelo na saída`);
-    if (/a definir|lorem ipsum/i.test(conteudo) || /\bTODO\b|PENDENTE/.test(conteudo)) throw new Error(`${nome}: texto provisório visível na saída`);
+    if (/(?<![\p{L}])a definir|lorem ipsum/iu.test(conteudo) || /\bTODO\b|PENDENTE/.test(conteudo)) throw new Error(`${nome}: texto provisório visível na saída`);
   }
   if (!existsSync(join(raiz, 'og.png'))) avisos.push('og.png não existe: gere com node scripts/gerar-og.mjs');
   return { arquivos, avisos };

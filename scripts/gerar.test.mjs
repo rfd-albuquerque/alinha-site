@@ -39,7 +39,7 @@ test('três botões de WhatsApp, cada um com a mensagem aprovada e a origem cert
     assert.equal(url.pathname, `/${config.whatsapp}`);
     assert.equal(url.searchParams.get('text'), config.mensagens[origem]);
   }
-  assert.match(porOrigem.topo, /Ol%C3%A1!%20Vi%20sua%20p%C3%A1gina/);
+  assert.match(porOrigem.topo, /Ol%C3%A1!%20Conheci%20a%20Alinha%20pelo%20site/);
 });
 
 test('um único h1 e todas as âncoras internas existem', () => {
@@ -110,8 +110,8 @@ test('faixa de logos: só a primeira sequência é lida; cópias com aria-hidden
   assert.ok((copias.match(/<img /g) || []).length >= logos.length * 5, 'cópias insuficientes');
   assert.doesNotMatch(copias, /alt="[^"]/, 'cópia com alt preenchido');
   for (const item of copias.match(/<span [^>]*>/g)) assert.match(item, /aria-hidden="true"/);
-  assert.match(secao, /<h2 id="logos-titulo"[^>]*>Empresas que confiam no meu trabalho<\/h2>/);
-  assert.match(secao, /Logotipos exibidos com autorização das empresas\./);
+  assert.match(secao, /<h2 id="logos-titulo"[^>]*>Algumas empresas que confiam no meu trabalho<\/h2>/);
+  assert.doesNotMatch(secao, /logos__nota|Logotipos exibidos/, 'a nota de autorização saiu da faixa');
   assert.match(secao, /<button type="button" class="logos__pausa"[^>]*aria-controls="logos-trilho"[^>]*hidden>Pausar<\/button>/);
   assert.match(html, /<script src="\/js\/faixa\.js\?v=[0-9a-f]{8}" defer><\/script>/);
 });
@@ -166,7 +166,7 @@ test('exemplo de fluxo: rótulo "Exemplo" visível, dois desenhos com título e 
   const html = gerar()['index.html'];
   const secao = html.match(/<section id="exemplo"[\s\S]*?<\/section>/)[0];
   assert.ok(html.indexOf('id="metodo"') < html.indexOf('id="exemplo"') && html.indexOf('id="exemplo"') < html.indexOf('id="perguntas"'));
-  assert.match(secao, /<p class="etiqueta">Exemplo<\/p>/);
+  assert.match(secao, /<p class="etiqueta">Exemplo de fluxo BPMN<\/p>/);
   const svgs = [...secao.matchAll(/<svg class="fluxo fluxo--(vertical|horizontal)"[^>]*role="img" aria-labelledby="([^"]+)"[^>]*>([\s\S]*?)<\/svg>/g)];
   assert.deepEqual(svgs.map((m) => m[1]), ['vertical', 'horizontal']);
   for (const [, , rotulos, corpo] of svgs) {
@@ -181,11 +181,10 @@ test('exemplo de fluxo: rótulo "Exemplo" visível, dois desenhos com título e 
 test('regimentos e minutas: cartão curto e aviso completo no FAQ', () => {
   const t = textosBase();
   const cartao = t.servicos.itens.find((i) => i.icone === 'regimento');
-  assert.ok(cartao.texto.length <= 90, 'texto do cartão longo demais');
   assert.match(cartao.texto, /advogado/);
   assert.match(JSON.stringify(t.perguntas), /não substitui assessoria jurídica/);
   const destaques = t.servicos.itens.filter((i) => i.destaque).map((i) => i.titulo);
-  assert.deepEqual(destaques, ['Mapeamento e fluxos BPMN', 'Sistemas e automações sob medida']);
+  assert.deepEqual(destaques, ['Mapeamento de processos e fluxos BPMN','Sistemas e automações sob medida']);
 });
 
 test('seção Sobre só aparece com a flag e a bio preenchida', () => {
@@ -280,17 +279,36 @@ test('indexar precisa ser true ou false de verdade (texto "false" é erro)', () 
   assert.throws(() => validarConfig(semChave), /indexar/);
 });
 
-test('o nome aparece sempre completo no texto, e o público é pequenas e médias empresas', () => {
+test('o nome completo vem no título, no og:site_name, no rodapé e no JSON-LD; nenhuma página restringe o porte', () => {
   const saida = gerar();
+  const completo = configBase().nome_completo;
+  const idx = saida['index.html'];
+  assert.match(idx, /<title>Consultoria em gestão de processos e sistemas sob medida \| Alinha Processos e Sistemas<\/title>/);
+  const PORTE = /pequenas e médias|pequenas empresas|médias empresas|\bPMEs?\b|qualquer porte|grandes empresas|porte de empresa/i;
   for (const nome of ['index.html', 'privacidade.html', '404.html']) {
-    // Nas páginas geradas, "Alinha" vem sempre acompanhado do descritor.
-    assert.doesNotMatch(saida[nome], /Alinha(?! Processos e Sistemas)/, `${nome}: "Alinha" sem o descritor`);
-    assert.doesNotMatch(saida[nome], /qualquer porte|grandes empresas|e grandes/i, nome);
+    assert.ok(saida[nome].includes(`<meta property="og:site_name" content="${completo}">`), `${nome}: og:site_name`);
+    assert.ok(saida[nome].includes(`| ${completo}</title>`), `${nome}: título`);
+    assert.doesNotMatch(saida[nome], PORTE, `${nome}: restringe ou cita o porte`);
   }
-  assert.match(saida['index.html'], /<title>Consultoria em gestão de processos \| Alinha Processos e Sistemas<\/title>/);
+  assert.match(idx, /<footer[\s\S]*<span translate="no">Alinha Processos e Sistemas<\/span>[\s\S]*<\/footer>/);
+  const ld = JSON.parse(idx.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(ld.name, completo);
+  assert.doesNotMatch(JSON.stringify(ld), /pequenas|médias|\bPMEs?\b|audience|porte/i);
+  assert.doesNotMatch(JSON.stringify(textosBase()) + JSON.stringify(configBase()), PORTE);
   // O Rafael não aparece no rodapé; a identificação do responsável fica só no aviso de privacidade.
   assert.doesNotMatch(saida['index.html'], /<footer[\s\S]*Rafael[\s\S]*<\/footer>/);
   assert.doesNotMatch(saida['404.html'], /<footer[\s\S]*Rafael[\s\S]*<\/footer>/);
+});
+
+test('exemplo de fluxo: os rótulos do desenho são os da fonte oficial, nos dois desenhos', () => {
+  const html = gerar()['index.html'];
+  const svgs = [...html.matchAll(/<svg class="fluxo fluxo--(?:vertical|horizontal)"[\s\S]*?<\/svg>/g)];
+  assert.equal(svgs.length, 2);
+  const esperados = ['RH', 'Gestor da área', 'Contratação aprovada', 'Receber documentos', 'Documentos completos?', 'Sim', 'Não', 'Solicitar documentos pendentes', 'Cadastrar no sistema', 'Preparar posto e acessos', 'Treinar na função', 'Colaborador pronto para iniciar'];
+  for (const [svg] of svgs) {
+    const textos = [...svg.matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)].map((m) => m[1].replace(/<\/tspan><tspan[^>]*>/g, ' ').replace(/<[^>]+>/g, '').trim());
+    for (const e of esperados) assert.ok(textos.includes(e.normalize('NFC')) || textos.includes(e), `rótulo ausente: ${e}`);
+  }
 });
 
 test('theme-color igual à cor de fundo de marca.css', () => {

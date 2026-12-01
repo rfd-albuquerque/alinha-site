@@ -4,7 +4,7 @@
   "nome": "Alinha",
   "nome_completo": "Alinha Processos e Sistemas",
   "slogan": "Do papel ao sistema",
-  "descritivo": "Consultoria em gestão de processos para pequenas e médias empresas: mapeamento, POPs, treinamento de equipes e sistemas sob medida, conduzidos com a diretoria.",
+  "descritivo": "Consultoria em gestão de processos, documentação, treinamento de equipes e desenvolvimento de sistemas sob medida. Da organização da operação à implantação de soluções, com acompanhamento da direção da empresa.",
 
   "url_site": "https://alinha-processos.pages.dev",
   "indexar": false,
@@ -15,10 +15,10 @@
 
   "whatsapp": "5581991239087",
   "mensagens": {
-    "topo": "Olá! Vi sua página e quero conversar sobre como organizar os processos da minha empresa.",
-    "meio": "Olá! Quero entender como funciona o diagnóstico de processos para a minha empresa.",
-    "final": "Olá! Quero marcar uma conversa com a diretoria da minha empresa sobre organização de processos.",
-    "formulario": "Olá! Meu nome é {nome}, da empresa {empresa}. Preciso de ajuda com: {necessidade}"
+    "topo": "Olá! Conheci a Alinha pelo site e gostaria de conversar sobre a organização dos processos da minha empresa.",
+    "meio": "Olá! Gostaria de entender como funciona o diagnóstico de processos e como ele pode ajudar minha empresa.",
+    "final": "Olá! Gostaria de conversar sobre as necessidades da minha empresa e conhecer o trabalho da Alinha.",
+    "formulario": "Olá! Meu nome é {nome}, da empresa {empresa}. Gostaria de conversar sobre: {necessidade}"
   },
 
   "email": "",
