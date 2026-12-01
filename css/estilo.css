@@ -165,6 +165,11 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   }
 }
 
+/* Seções abaixo da dobra: o navegador só calcula o layout quando chegam perto da tela.
+   Corta a tarefa longa do primeiro layout no celular (TBT). O conteúdo continua acessível
+   e encontrável; 'auto' guarda a altura real depois da primeira vez. */
+.servicos, .diferencial, .metodo, .exemplo, .perguntas, .final { content-visibility: auto; contain-intrinsic-size: auto 60rem; }
+
 /* Problema */
 .problema { background: var(--cor-superficie); border-block: 1px solid var(--cor-linha); }
 .problema__grade { display: grid; gap: 1rem; }
@@ -397,8 +402,8 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .logos__pausa[hidden] { display: none; }
 .logos__janela {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, var(--cor-texto) 8%, var(--cor-texto) 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, var(--cor-texto) 8%, var(--cor-texto) 92%, transparent);
 }
 .logos__trilho { display: flex; align-items: center; width: max-content; }
 .logos__lista, .logos__copias { display: flex; flex: none; align-items: center; margin: 0; padding: 0; list-style: none; }
@@ -407,9 +412,10 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .logos__item img { flex: none; max-width: none; }
 .logos__nota { margin: 1.25rem 0 0; color: var(--cor-texto-suave); font-size: 0.875rem; }
 @media (prefers-reduced-motion: no-preference) {
-  /* Cerca de 48 px/s: a metade da trilha tem 2.6 a 3.3 mil px (calculada pelo gerador para telas de até 2560 px). */
+  /* A pausa por foco vale dentro da janela; o teclado usa o botão, que diz sempre o estado real.
+     Cerca de 48 px/s: a metade da trilha tem 2.6 a 3.3 mil px (calculada pelo gerador para telas de até 2560 px). */
   .logos__trilho { animation: rolar 55s linear infinite; }
-  .logos__janela:hover .logos__trilho, .logos:focus-within .logos__trilho, .logos--pausada .logos__trilho { animation-play-state: paused; }
+  .logos__janela:hover .logos__trilho, .logos__janela:focus-within .logos__trilho, .logos--pausada .logos__trilho { animation-play-state: paused; }
 }
 @keyframes rolar { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 

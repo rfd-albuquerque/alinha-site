@@ -2,15 +2,18 @@
 // Servidor local para conferir o site antes de publicar. Imita o Cloudflare Pages:
 // endereços sem .html, página 404 e os cabeçalhos do arquivo _headers (inclusive a CSP).
 // Uso: node scripts/servir.mjs [porta]   ->  http://127.0.0.1:8080
+// Como o Cloudflare, comprime texto (brotli ou gzip) quando o navegador aceita. --sem-compressao desliga.
 // Sem dependências. Só escuta no próprio computador (127.0.0.1).
 
 import { createServer } from 'node:http';
+import { brotliCompressSync, gzipSync } from 'node:zlib';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, normalize, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORTA = Number(process.argv[2]) || 8080;
+const COMPRIMIR = !process.argv.includes('--sem-compressao');
 
 const TIPOS = {
   '.html': 'text/html; charset=utf-8',
@@ -90,8 +93,15 @@ const servidor = createServer((req, res) => {
   if (cabecalhos['Content-Security-Policy']) {
     cabecalhos['Content-Security-Policy'] = cabecalhos['Content-Security-Policy'].replace(/;\s*upgrade-insecure-requests/, '');
   }
+  let corpo = readFileSync(arquivo);
+  const aceita = String(req.headers['accept-encoding'] || '');
+  if (COMPRIMIR && /^(text\/|application\/(json|xml)|image\/svg)/.test(cabecalhos['Content-Type'])) {
+    if (/\bbr\b/.test(aceita)) { corpo = brotliCompressSync(corpo); cabecalhos['Content-Encoding'] = 'br'; }
+    else if (/\bgzip\b/.test(aceita)) { corpo = gzipSync(corpo); cabecalhos['Content-Encoding'] = 'gzip'; }
+    cabecalhos.Vary = 'Accept-Encoding';
+  }
   res.writeHead(status, cabecalhos);
-  res.end(req.method === 'HEAD' ? undefined : readFileSync(arquivo));
+  res.end(req.method === 'HEAD' ? undefined : corpo);
   console.log(`${status} ${req.method} ${url.pathname}`);
 });
 
