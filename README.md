@@ -1,22 +1,25 @@
-# Landing page — Alinha (nome provisório)
+# Landing page — Alinha Processos e Sistemas
 
 Página de divulgação de uma consultoria em gestão de processos. O objetivo da página é levar o visitante ao WhatsApp.
 
-Site estático: HTML, CSS e JavaScript simples, sem frameworks, sem dependências, sem CDN e sem fontes externas. Publicado no Cloudflare Pages **sem comando de build**: o diretório de saída é a raiz deste repositório, e as páginas geradas já ficam commitadas.
+Site estático: HTML, CSS e JavaScript simples, sem frameworks, sem dependências, sem CDN e sem requisições externas (a fonte fica no próprio site). Publicado no Cloudflare Pages **sem comando de build**: o diretório de saída é a raiz deste repositório, e as páginas geradas já ficam commitadas.
 
 ## Estrutura
 
 | Caminho | Para que serve |
 | --- | --- |
-| `config.json` | Nome, slogan, descrição, endereço do site, WhatsApp, mensagens dos botões, dados do rodapé e chaves para mostrar logos e "Sobre mim" |
+| `config.json` | Nome, slogan, descrição, endereço do site, chave `indexar`, WhatsApp, mensagens dos botões, dados do rodapé e chaves para mostrar logos e "Sobre mim" |
 | `src/textos.json` | Todos os textos da página |
 | `src/paginas/`, `src/parciais/` | Modelos HTML (`{{variável}}`, `{{#se}}`, `{{#cada}}`, `{{> parcial}}`) |
-| `css/marca.css` | **Único lugar** com cores e fontes (identidade visual) |
+| `css/marca.css` | **Único lugar** do CSS com cores e fontes (identidade visual) |
 | `css/estilo.css` | Layout e componentes, sempre usando as variáveis de `marca.css` |
 | `js/formulario.js` | Monta a mensagem do formulário e abre o WhatsApp. Não guarda nem envia nada |
-| `_headers` | Cabeçalhos de segurança do Cloudflare Pages (CSP sem scripts inline) |
+| `fontes/` | Montserrat (400 a 700, WOFF) e a licença SIL OFL 1.1 |
+| `img/marca/` | Logo horizontal (fundo claro e escuro) e `padrao-bpmn.svg`, o diagrama decorativo |
+| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Ícones da aba e da tela inicial |
+| `_headers` | Cabeçalhos de segurança do Cloudflare Pages (CSP sem scripts inline) e cache da fonte |
 | `index.html`, `privacidade.html`, `404.html`, `sitemap.xml`, `robots.txt` | **Gerados**: não edite à mão |
-| `og.png` | Imagem de compartilhamento (1200×630), gerada por `scripts/gerar-og.mjs` |
+| `og.png` | Imagem de compartilhamento (1200×630). É a arte aprovada da marca; `scripts/gerar-og.mjs` gera uma versão quase igual a partir de `src/og.html` |
 | `scripts/` | Gerador, testes, servidor local e verificações |
 
 ## Como alterar
@@ -27,12 +30,21 @@ Requisito: Node.js 18 ou superior (nada para instalar com npm).
 node scripts/gerar.mjs              # regenera as páginas depois de mudar config.json, textos ou modelos
 node --test scripts/gerar.test.mjs  # testes (links do WhatsApp, seções ocultas, escape de HTML etc.)
 node scripts/contraste.mjs          # confere o contraste AA das cores de marca.css
-node scripts/gerar-og.mjs           # refaz og.png (usa o Chrome ou o Edge do computador)
+node scripts/gerar-og.mjs           # SOBRESCREVE og.png (usa o Chrome ou o Edge do computador); confira antes de commitar
 node scripts/servir.mjs 8080        # abre o site em http://127.0.0.1:8080, com os cabeçalhos do _headers
 node scripts/verificar-navegador.mjs http://127.0.0.1:8080 capturas  # capturas e testes no navegador (com o servidor ligado)
 ```
 
 Antes de cada commit: `node scripts/gerar.mjs` e `node --test scripts/gerar.test.mjs`. O teste falha se as páginas gravadas estiverem desatualizadas.
+
+### Liberar a indexação nos buscadores
+
+`config.json` tem a chave `indexar`:
+
+- `false` (atual, pré-divulgação): todas as páginas saem com `noindex`, sem `canonical`; o `sitemap.xml` fica sem endereços e o `robots.txt` sem a linha `Sitemap` (a leitura continua permitida, para o buscador enxergar o `noindex`).
+- `true`: páginas indexáveis, com `canonical`, sitemap e linha `Sitemap`. A página 404 continua sempre fora.
+
+Mude para `true` somente depois da revisão jurídica do aviso de privacidade. Depois: `node scripts/gerar.mjs`, testes e commit.
 
 ### Ligar seções ocultas
 
@@ -44,8 +56,15 @@ Antes de cada commit: `node scripts/gerar.mjs` e `node --test scripts/gerar.test
 
 1. `config.json`: `nome`, `nome_completo`, `slogan`, `descritivo` e `url_site`.
 2. `css/marca.css`: cores e fontes. Depois rode `node scripts/contraste.mjs`.
-3. Cores fora do CSS (não leem variáveis): `favicon.svg` e `theme-color` em `src/parciais/cabeca.html`.
-4. `node scripts/gerar-og.mjs` e `node scripts/gerar.mjs`.
+3. Cores que não leem as variáveis do CSS: `theme-color` em `src/parciais/cabeca.html` (um teste confere se é igual a `--cor-fundo`), os SVGs (favicon, logos, padrão) e `src/og.html`.
+4. A fonte fica em cache por um ano (`_headers`): se trocar o arquivo, **mude o nome dele** e atualize `css/marca.css` e o `preload` em `cabeca.html`.
+5. `node scripts/gerar.mjs` e testes.
+
+### Regras de marca que o código respeita
+
+- Logo horizontal nunca abaixo de 52 px de altura (180 px de largura).
+- Sol (`--cor-sol`) só sobre ameixa; em fundo claro, ouro queimado (`--cor-destaque`).
+- Pontas retas; cantos de 12 px só em cartões e painéis.
 
 ## Privacidade e segurança
 
