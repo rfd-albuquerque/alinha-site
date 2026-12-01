@@ -288,7 +288,9 @@ test('o nome aparece sempre completo no texto, e o público é pequenas e média
     assert.doesNotMatch(saida[nome], /qualquer porte|grandes empresas|e grandes/i, nome);
   }
   assert.match(saida['index.html'], /<title>Consultoria em gestão de processos \| Alinha Processos e Sistemas<\/title>/);
-  assert.match(saida['index.html'], /<footer[\s\S]*por Rafael Albuquerque[\s\S]*<\/footer>/);
+  // O Rafael não aparece no rodapé; a identificação do responsável fica só no aviso de privacidade.
+  assert.doesNotMatch(saida['index.html'], /<footer[\s\S]*Rafael[\s\S]*<\/footer>/);
+  assert.doesNotMatch(saida['404.html'], /<footer[\s\S]*Rafael[\s\S]*<\/footer>/);
 });
 
 test('theme-color igual à cor de fundo de marca.css', () => {
