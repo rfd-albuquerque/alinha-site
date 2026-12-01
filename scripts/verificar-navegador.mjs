@@ -244,7 +244,7 @@ try {
       resultado.links.internos[h] = r.status;
     }
     resultado.links.whatsapp = links.filter((h) => h.startsWith('https://wa.me/')).map((h) => new URL(h).searchParams.get('text'));
-    for (const pagina of ['/privacidade', '/404', '/nao-existe', '/privacidade.html', '/config.json', '/sitemap.xml', '/robots.txt', '/og.png', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/fontes/montserrat-latin-400-700.woff', '/img/marca/padrao-bpmn.svg']) {
+    for (const pagina of ['/privacidade', '/404', '/nao-existe', '/privacidade.html', '/config.json', '/sitemap.xml', '/robots.txt', '/og.png', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/fontes/montserrat-latin-400-700.woff', '/img/marca/fundo-fluxo.svg', '/img/whatsapp.svg']) {
       const r = await fetch(BASE + pagina, { redirect: 'manual' });
       resultado.links.internos[pagina] = r.status + (r.headers.get('location') ? ' -> ' + r.headers.get('location') : '');
     }

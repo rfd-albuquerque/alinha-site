@@ -76,11 +76,12 @@
   --raio-destaque: 0.875rem;       /* 14 px: chamada do meio e painel do exemplo */
   --raio-formulario: 1rem;         /* 16 px: formulário */
 
-  /* Fundos BPMN (aprovado pelo Rafael em 01/12/2026): máscaras em img/marca/fundo-bpmn*.svg, pintadas pelo CSS.
+  /* Fundos BPMN (aprovado pelo Rafael em 01/12/2026): máscaras em img/marca/fundo-fluxo*.svg, pintadas pelo CSS.
      Fundo claro: ameixa (estrutura) e ouro queimado (caminho). Fundo escuro: névoa e Sol (Sol só sobre ameixa).
-     Opacidades conferidas em scripts/contraste.mjs, no pior caso (traço sob o texto). */
-  --bpmn-claro: 0.11;
-  --bpmn-claro-caminho: 0.2;
-  --bpmn-escuro: 0.13;
-  --bpmn-escuro-caminho: 0.12;
+     Opacidades conferidas em scripts/contraste.mjs, no pior caso (traço sob o texto). Missão 09: só textura,
+     com a linha do fundo sempre mais fraca que qualquer borda de componente (também conferido). */
+  --bpmn-claro: 0.07;
+  --bpmn-claro-caminho: 0.14;
+  --bpmn-escuro: 0.09;
+  --bpmn-escuro-caminho: 0.09;
 }

@@ -131,7 +131,26 @@ PARES.push(
   ['cor-texto-suave', 'cor-fundo', 'introdução e nota da seção impacto', 4.5],
 );
 
-let falhas = 0;
+// Missão 09: o fundo BPMN é só textura. A linha do fundo precisa ser visivelmente mais fraca que qualquer borda
+// de componente: comparamos o contraste de cada traço com o fundo da seção ao da borda mais fraca da página ali.
+const MAIS_FRACO = [
+  ['bpmn-claro-estrutura', 'cor-fundo', 'cor-linha', 'traço do fundo claro x borda de cartões e divisórias'],
+  ['bpmn-claro-caminho', 'cor-fundo', 'cor-linha', 'caminho em ouro do fundo claro x borda de cartões'],
+  ['bpmn-escuro-traco', 'cor-escuro', 'linha-escura', 'traço do fundo escuro x contorno dos pilares (névoa a 15%)'],
+  ['bpmn-escuro-caminho-traco', 'cor-escuro', 'linha-escura', 'caminho em Sol do fundo escuro x contorno dos pilares'],
+];
+cores['bpmn-escuro-traco'] = mistura(cores['cor-sobre-escuro'], cores['cor-escuro'], num['bpmn-escuro']);
+cores['bpmn-escuro-caminho-traco'] = mistura(cores['cor-sol'], cores['cor-escuro'], num['bpmn-escuro-caminho']);
+cores['linha-escura'] = mistura(cores['cor-sobre-marca'], cores['cor-escuro'], 0.15);
+let falhasFraco = 0;
+for (const [traco, fundo, borda, uso] of MAIS_FRACO) {
+  const rt = razao(cores[traco], cores[fundo]);
+  const rb = razao(cores[borda], cores[fundo]);
+  const ok = rt < rb;
+  if (!ok) falhasFraco++;
+  console.log(`${ok ? 'OK   ' : 'FALHA'}  ${rt.toFixed(2)}:1 < ${rb.toFixed(2)}:1  mais fraco que a borda: ${uso}`);
+}
+let falhas = falhasFraco;
 for (const [frente, fundo, uso, minimo] of PARES) {
   if (!cores[frente] || !cores[fundo]) {
     console.log(`FALTA  variável --${!cores[frente] ? frente : fundo} em marca.css`);

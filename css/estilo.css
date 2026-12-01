@@ -144,76 +144,19 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   background-color: var(--cor-escuro);
 }
 
-/* ---------- Fundos BPMN (aprovado pelo Rafael em 01/12/2026) ----------
-   Duas máscaras SVG por área: ::before desenha a estrutura (raias, eventos, atividades, gateways, fluxos) e
-   ::after só o caminho principal, em cor de destaque. A cor vem de marca.css; o texto fica por cima (z-index -1)
-   e o contraste do pior caso é conferido em scripts/contraste.mjs. Celular e telas largas têm desenho próprio.
-   Texto e logo ficam fora da área mais carregada do desenho: o fluxo nasce à direita e sangra pela borda. */
-:root {
-  --bpmn-estrutura: url("/img/marca/fundo-bpmn-movel.svg");
-  --bpmn-caminho: url("/img/marca/fundo-bpmn-caminho-movel.svg");
-  --bpmn-proporcao: 480 / 700;
-}
-@media (min-width: 48rem) {
-  :root {
-    --bpmn-estrutura: url("/img/marca/fundo-bpmn.svg");
-    --bpmn-caminho: url("/img/marca/fundo-bpmn-caminho.svg");
-    --bpmn-proporcao: 1200 / 720;
-  }
-}
-.topo, .texto-legal, .secao--escura, .rodape { overflow: clip; }
-@supports not (overflow: clip) { .topo, .texto-legal, .secao--escura, .rodape { overflow: hidden; } }
-.topo, .texto-legal { --bpmn-cor: var(--cor-marca); --bpmn-cor-caminho: var(--cor-destaque); --bpmn-op: var(--bpmn-claro); --bpmn-op-caminho: var(--bpmn-claro-caminho); }
-.secao--escura, .rodape { --bpmn-cor: var(--cor-sobre-escuro); --bpmn-cor-caminho: var(--cor-sol); --bpmn-op: var(--bpmn-escuro); --bpmn-op-caminho: var(--bpmn-escuro-caminho); }
-.texto-legal::before, .texto-legal::after,
-.secao--escura::before, .secao--escura::after, .rodape::before, .rodape::after {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  top: var(--bpmn-topo, 0); right: var(--bpmn-direita, 0); bottom: var(--bpmn-base, auto);
-  width: var(--bpmn-larg); aspect-ratio: var(--bpmn-proporcao);
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
-}
-.texto-legal::before, .secao--escura::before, .rodape::before {
-  -webkit-mask-image: var(--bpmn-estrutura); mask-image: var(--bpmn-estrutura); background: var(--bpmn-cor); opacity: var(--bpmn-op);
-}
-.texto-legal::after, .secao--escura::after, .rodape::after {
-  -webkit-mask-image: var(--bpmn-caminho); mask-image: var(--bpmn-caminho); background: var(--bpmn-cor-caminho); opacity: var(--bpmn-op-caminho);
-}
-/* Celular (desenho vertical): cerca de 60 a 90% da largura da tela, sangrando pela direita. */
-.texto-legal { --bpmn-larg: 14rem; --bpmn-direita: -2rem; --bpmn-topo: 0.5rem; }
-.secao--escura { --bpmn-larg: 28rem; --bpmn-direita: -3rem; --bpmn-topo: 0; }
-/* Celular: o fluxo do diferencial nasce cortado na borda direita e no alto, desce e some antes dos pilares. */
-.secao--escura::before, .secao--escura::after { aspect-ratio: var(--fluxo-proporcao); }
-.secao--escura::before {
-  -webkit-mask-image: var(--fluxo-esq-estrutura), linear-gradient(180deg, var(--cor-texto) 0, var(--cor-texto) 26%, transparent 56%);
-  mask-image: var(--fluxo-esq-estrutura), linear-gradient(180deg, var(--cor-texto) 0, var(--cor-texto) 26%, transparent 56%);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
-.secao--escura::after {
-  -webkit-mask-image: var(--fluxo-esq-caminho), linear-gradient(180deg, var(--cor-texto) 0, var(--cor-texto) 26%, transparent 56%);
-  mask-image: var(--fluxo-esq-caminho), linear-gradient(180deg, var(--cor-texto) 0, var(--cor-texto) 26%, transparent 56%);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
-.rodape { --bpmn-larg: 11rem; --bpmn-direita: -1.5rem; --bpmn-topo: auto; --bpmn-base: 0; }  /* celular: só a parte de baixo, a área do logo fica livre */
-/* Telas médias e largas (desenho horizontal): de 40 a 100% da largura útil, conforme a seção. */
-@media (min-width: 48rem) {
-  .texto-legal { --bpmn-larg: 32rem; --bpmn-direita: -4rem; }
-  .secao--escura::before, .secao--escura::after { display: none; }  /* a partir daqui o fundo fica atrás dos pilares (ver .templo) */
-  .rodape { --bpmn-larg: 34rem; --bpmn-direita: -5rem; --bpmn-topo: -3rem; --bpmn-base: auto; }
-}
-@media (min-width: 80rem) {
-  .texto-legal { --bpmn-larg: 40rem; }
-}
-
-/* Fundo do topo e dos pilares (missão 07, refeito): um fluxo grande e aberto, sem moldura de pool, que entra pelas
-   bordas da seção e segue em várias etapas. A caixa de máscara é bem maior que a área visível (o que passa é cortado
-   pelo overflow da seção) e fica centrada no desenho: um furo em degradê deixa a ilustração (e o botão de pausa)
-   limpos sobre a cor da página, e o fundo ganha opacidade ao se afastar. */
+/* ---------- Fundos BPMN (missão 09: só textura) ----------
+   Um processo extenso e contínuo (fundo-fluxo*.svg, gerado por scripts/gerar-fundos.mjs): muitas etapas pequenas, traço
+   fino, raias que cruzam de ponta a ponta, entrando e saindo pelas bordas, sem moldura. Cada área usa duas máscaras
+   (::before estrutura, ::after caminho em cor de destaque) combinadas com furos em degradê: atrás de títulos, textos,
+   ilustrações, botões, pilares e logos o fundo some; ele só aparece nas margens e nos vãos. Opacidades em marca.css;
+   o contraste do pior caso e "linha do fundo mais fraca que qualquer borda" são conferidos em scripts/contraste.mjs. */
 :root {
   --fluxo-estrutura: url("/img/marca/fundo-fluxo-movel.svg");
   --fluxo-caminho: url("/img/marca/fundo-fluxo-caminho-movel.svg");
   --fluxo-esq-estrutura: url("/img/marca/fundo-fluxo-esq-movel.svg");
   --fluxo-esq-caminho: url("/img/marca/fundo-fluxo-esq-caminho-movel.svg");
   --fluxo-proporcao: 800 / 1400;
+  --cheio: linear-gradient(var(--cor-texto), var(--cor-texto));  /* camada neutra de máscara (não esconde nada) */
 }
 @media (min-width: 48rem) {
   :root {
@@ -224,70 +167,118 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
     --fluxo-proporcao: 2 / 1;
   }
 }
-.topo__desenho, .templo {
-  position: relative;
-  -webkit-mask-composite: source-in;
-}
-.topo__desenho {
-  /* Largura da ilustração (igual ao CSS do layout): serve de régua para o furo e para o tamanho da caixa. */
-  --uw: min(36rem, calc(100vw - 2.5rem));
-  --fundo-larg: max(calc(var(--uw) * 2.4), 200vw);
-  --furo-ilustracao: radial-gradient(ellipse calc(var(--uw) * 1.0) calc(var(--uw) * 0.74) at 50% calc(50% - 1.375rem), transparent 0, transparent 62%, var(--cor-texto) 100%);
-  --furo-botao: radial-gradient(ellipse 11rem 6rem at calc(50% + var(--uw) * 0.5 - 3.75rem) calc(50% + var(--uw) * 0.375 + 0.375rem), transparent 0, transparent 48%, var(--cor-texto) 100%);
-}
-.topo__desenho::before, .topo__desenho::after {
+.topo, .texto-legal, .secao--escura, .rodape { overflow: clip; }
+@supports not (overflow: clip) { .topo, .texto-legal, .secao--escura, .rodape { overflow: hidden; } }
+.topo, .texto-legal { --bpmn-cor: var(--cor-marca); --bpmn-cor-caminho: var(--cor-destaque); --bpmn-op: var(--bpmn-claro); --bpmn-op-caminho: var(--bpmn-claro-caminho); }
+.secao--escura, .rodape { --bpmn-cor: var(--cor-sobre-escuro); --bpmn-cor-caminho: var(--cor-sol); --bpmn-op: var(--bpmn-escuro); --bpmn-op-caminho: var(--bpmn-escuro-caminho); }
+
+/* Regra comum: quatro camadas de máscara (desenho, furo 1, furo 2, furo 3), todas em interseção.
+   will-change e contain: strict guardam a camada pronta (sem custo de pintura a cada quadro da animação do topo). */
+.topo__desenho::before, .topo__desenho::after, .templo::before, .templo::after,
+.secao--escura::before, .secao--escura::after, .rodape::before, .rodape::after, .texto-legal::before, .texto-legal::after {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
-  left: 50%; top: 50%; transform: translate(-50%, -50%);
   will-change: transform; contain: strict;
-  width: var(--fundo-larg); aspect-ratio: var(--fluxo-proporcao);
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
-  -webkit-mask-composite: source-in, source-in; mask-composite: intersect, intersect;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: var(--m-tam, 100% 100%); mask-size: var(--m-tam, 100% 100%);
+  -webkit-mask-position: var(--m-pos, 0 0); mask-position: var(--m-pos, 0 0);
+  -webkit-mask-composite: source-in, source-in, source-in; mask-composite: intersect, intersect, intersect;
 }
-.topo__desenho::before {
-  -webkit-mask-image: var(--fluxo-estrutura), var(--furo-ilustracao), var(--furo-botao); mask-image: var(--fluxo-estrutura), var(--furo-ilustracao), var(--furo-botao);
+.topo__desenho::before, .templo::before, .secao--escura::before, .rodape::before, .texto-legal::before {
+  -webkit-mask-image: var(--m-desenho), var(--furo-1, var(--cheio)), var(--furo-2, var(--cheio)), var(--furo-3, var(--cheio));
+  mask-image: var(--m-desenho), var(--furo-1, var(--cheio)), var(--furo-2, var(--cheio)), var(--furo-3, var(--cheio));
   background: var(--bpmn-cor); opacity: var(--bpmn-op);
 }
-.topo__desenho::after {
-  -webkit-mask-image: var(--fluxo-caminho), var(--furo-ilustracao), var(--furo-botao); mask-image: var(--fluxo-caminho), var(--furo-ilustracao), var(--furo-botao);
+.topo__desenho::after, .templo::after, .secao--escura::after, .rodape::after, .texto-legal::after {
+  -webkit-mask-image: var(--m-caminho), var(--furo-1, var(--cheio)), var(--furo-2, var(--cheio)), var(--furo-3, var(--cheio));
+  mask-image: var(--m-caminho), var(--furo-1, var(--cheio)), var(--furo-2, var(--cheio)), var(--furo-3, var(--cheio));
   background: var(--bpmn-cor-caminho); opacity: var(--bpmn-op-caminho);
 }
+
+/* Topo: caixa centrada na ilustração, bem maior que a seção (o excesso é cortado). Três furos: ilustração, botão
+   "Pausar animação" e coluna de texto (título, parágrafo e "Falar no WhatsApp"). --uw é a largura da ilustração. */
+.topo__desenho {
+  position: relative;
+  --m-desenho: var(--fluxo-estrutura); --m-caminho: var(--fluxo-caminho);
+  --uw: min(36rem, calc(100vw - 2.5rem));
+  --fundo-larg: max(calc(var(--uw) * 2.4), 200vw);
+  /* Celular e uma coluna: furos largos (o fundo fica quase só nas bordas da tela). */
+  --furo-1: radial-gradient(ellipse calc(var(--uw) * 0.8) calc(var(--uw) * 0.74) at 50% calc(50% - 1.375rem), transparent 0, transparent 64%, var(--cor-texto) 100%);
+  --furo-2: radial-gradient(ellipse 11rem 6rem at calc(50% + var(--uw) * 0.5 - 3.75rem) calc(50% + var(--uw) * 0.375 + 0.375rem), transparent 0, transparent 50%, var(--cor-texto) 100%);
+  --furo-3: radial-gradient(ellipse calc(var(--uw) * 0.8) 22rem at 50% calc(50% - var(--uw) * 0.375 - 16rem), transparent 0, transparent 64%, var(--cor-texto) 100%);
+}
+.topo__desenho::before, .topo__desenho::after {
+  left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: var(--fundo-larg); aspect-ratio: var(--fluxo-proporcao);
+}
 @media (min-width: 60rem) {
-  .topo__desenho { --uw: min(36rem, calc((min(100vw - 2.5rem, 72rem) - 4rem) / 2.05)); --fundo-larg: max(calc(var(--uw) * 4), 150vw); }
+  /* Duas colunas: o texto fica à esquerda da ilustração, centrado na mesma altura. */
+  .topo__desenho {
+    --uw: min(36rem, calc((min(100vw - 2.5rem, 72rem) - 4rem) / 2.05));
+    --fundo-larg: max(calc(var(--uw) * 4), 150vw);
+    --furo-1: radial-gradient(ellipse calc(var(--uw) * 0.95) calc(var(--uw) * 0.72) at 50% calc(50% - 1.375rem), transparent 0, transparent 66%, var(--cor-texto) 100%);
+    --furo-3: radial-gradient(ellipse calc(var(--uw) * 1.1) 28rem at calc(50% - var(--uw) * 1.025 - 4rem) 50%, transparent 0, transparent 68%, var(--cor-texto) 100%);
+  }
 }
 
-/* Pilares (a partir do tablet): o fluxo nasce cortado na borda direita, caminha para dentro e some no degradê
-   antes de encostar no desenho. Em duas colunas, o texto da esquerda também fica livre. */
-.templo::before, .templo::after { display: none; }  /* celular: o fundo do diferencial é o da seção (ver acima) */
+/* Pilares no celular: o fluxo (espelhado) entra pela borda direita e pelo alto; aparece só numa faixa da borda
+   direita e some antes dos pilares. */
+.secao--escura { --m-desenho: var(--fluxo-esq-estrutura); --m-caminho: var(--fluxo-esq-caminho);
+  --furo-1: linear-gradient(180deg, var(--cor-texto) 0, var(--cor-texto) 26%, transparent 56%);
+  --furo-2: linear-gradient(90deg, transparent 0, transparent 62%, var(--cor-texto) 92%); }
+.secao--escura::before, .secao--escura::after { top: 0; right: -3rem; width: 28rem; aspect-ratio: var(--fluxo-proporcao); }
+/* Pilares do tablet em diante: caixa centrada na torre; furo em volta dela e, em duas colunas, no texto à esquerda. */
+.templo { position: relative; }
+.templo::before, .templo::after { display: none; }
 @media (min-width: 48rem) {
+  .secao--escura::before, .secao--escura::after { display: none; }
   .templo {
+    --m-desenho: var(--fluxo-esq-estrutura); --m-caminho: var(--fluxo-esq-caminho);
     --tw: min(36rem, calc(100vw - 2.5rem));
-    --fundo-larg: max(calc(var(--tw) * 2.4), 80vw);
-    --furo-templo: radial-gradient(ellipse calc(var(--tw) * 0.9) calc(var(--tw) * 0.56) at 50% 50%, transparent 0, transparent 66%, var(--cor-texto) 100%);
-    --borda-esq: linear-gradient(var(--cor-texto), var(--cor-texto));
+    --fundo-larg: max(calc(var(--tw) * 2.6), 90vw);
+    --furo-1: radial-gradient(ellipse calc(var(--tw) * 0.9) calc(var(--tw) * 0.58) at 50% 50%, transparent 0, transparent 68%, var(--cor-texto) 100%);
+    /* Uma coluna (48 a 60 rem): o texto fica acima da torre. */
+    --furo-2: radial-gradient(ellipse calc(var(--tw) * 0.95) 20rem at 50% calc(50% - var(--tw) * 0.3 - 15rem), transparent 0, transparent 66%, var(--cor-texto) 100%);
   }
   .templo::before, .templo::after {
-    display: block; content: ""; position: absolute; z-index: -1; pointer-events: none;
-    will-change: transform; contain: strict;
-    left: 50%; top: 50%; transform: translate(-50%, -50%);
+    display: block; left: 50%; top: 50%; transform: translate(-50%, -50%);
     width: var(--fundo-larg); aspect-ratio: var(--fluxo-proporcao);
-    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
-    -webkit-mask-composite: source-in, source-in; mask-composite: intersect, intersect;
-  }
-  .templo::before {
-    -webkit-mask-image: var(--fluxo-esq-estrutura), var(--furo-templo), var(--borda-esq); mask-image: var(--fluxo-esq-estrutura), var(--furo-templo), var(--borda-esq);
-    background: var(--bpmn-cor); opacity: var(--bpmn-op);
-  }
-  .templo::after {
-    -webkit-mask-image: var(--fluxo-esq-caminho), var(--furo-templo), var(--borda-esq); mask-image: var(--fluxo-esq-caminho), var(--furo-templo), var(--borda-esq);
-    background: var(--bpmn-cor-caminho); opacity: var(--bpmn-op-caminho);
   }
 }
 @media (min-width: 60rem) {
   .templo {
     --tw: min(36rem, calc((min(100vw - 2.5rem, 72rem) - 5rem) / 2));
-    --borda-esq: linear-gradient(90deg, transparent 0, transparent calc(var(--tw) * 0.5), var(--cor-texto) calc(var(--tw) * 0.9));
+    --furo-2: linear-gradient(90deg, transparent 0, transparent calc(50% - var(--tw) * 0.6 - 3rem), var(--cor-texto) calc(50% - var(--tw) * 0.5));
   }
 }
+
+/* Rodapé: o fundo cobre o rodapé inteiro (área de cima e faixa do copyright, onde fica ainda mais fraco por baixo do
+   tom escuro da faixa). Furos verticais escondem o logo e o slogan, os contatos e o copyright. */
+.rodape {
+  --m-desenho: var(--fluxo-esq-estrutura); --m-caminho: var(--fluxo-esq-caminho);
+  --m-tam: 46rem auto, 100% 100%, 100% 100%, 100% 100%;
+  --m-pos: 100% 0, 0 0, 0 0, 0 0;
+  --furo-1: linear-gradient(90deg, transparent 0, transparent 72%, var(--cor-texto) 100%);
+}
+.rodape::before, .rodape::after { inset: 0; }
+@media (min-width: 48rem) {
+  .rodape {
+    --cl: max(1.25rem, 50% - 36rem);
+    --cw: min(100% - 2.5rem, 72rem);
+    --m-tam: 112rem auto, 100% 100%, 100% 100%, 100% 100%;
+    --furo-1: linear-gradient(90deg, var(--cor-texto) 0, var(--cor-texto) calc(var(--cl) - 4rem), transparent calc(var(--cl) - 0.5rem), transparent calc(var(--cl) + 19rem), var(--cor-texto) calc(var(--cl) + 25rem));
+    --furo-2: linear-gradient(90deg, var(--cor-texto) 0, var(--cor-texto) calc(var(--cl) + var(--cw) * 0.667 - 5rem), transparent calc(var(--cl) + var(--cw) * 0.667 - 0.5rem), transparent calc(var(--cl) + var(--cw) * 0.667 + 15rem), var(--cor-texto) calc(var(--cl) + var(--cw) * 0.667 + 20rem));
+  }
+}
+
+/* Páginas de texto (aviso de privacidade, 404): só nas margens laterais, no alto da página. */
+.texto-legal {
+  --m-desenho: var(--fluxo-estrutura); --m-caminho: var(--fluxo-caminho);
+  --m-tam: 112rem auto, 100% 100%, 100% 100%, 100% 100%;
+  --m-pos: 50% 0, 0 0, 0 0, 0 0;
+  --furo-1: linear-gradient(90deg, var(--cor-texto) 0, var(--cor-texto) calc(50% - 27rem), transparent calc(50% - 23rem), transparent calc(50% + 23rem), var(--cor-texto) calc(50% + 27rem));
+  --furo-2: linear-gradient(180deg, var(--cor-texto) 0, var(--cor-texto) 40%, transparent 100%);
+}
+.texto-legal::before, .texto-legal::after { top: 0; left: 0; right: 0; height: 44rem; }
 
 /* Problema */
 .problema { background: var(--cor-superficie); border-block: 1px solid var(--cor-linha); }
