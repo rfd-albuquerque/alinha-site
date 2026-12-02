@@ -567,20 +567,31 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .pergunta { border-bottom: 1px solid var(--cor-linha); }
 .pergunta:first-child { border-top: 1px solid var(--cor-linha); }
 .pergunta summary {
-  position: relative; display: flex; align-items: center; min-height: 3.5rem; padding: 1rem 3rem 1rem 0;
-  font-weight: 650; font-size: 1.08rem; cursor: pointer; list-style: none;
+  position: relative; display: flex; align-items: center; min-height: 3.5rem; margin-inline: -0.75rem; padding: 1rem 3.25rem 1rem 0.75rem;
+  border-radius: var(--raio-campo); font-weight: 650; font-size: 1.08rem; cursor: pointer; list-style: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 .pergunta summary::-webkit-details-marker { display: none; }
 .pergunta summary::after {
-  content: ""; position: absolute; right: 0.5rem; top: 50%;
+  content: ""; position: absolute; right: 1.25rem; top: 50%;
   width: 0.7rem; height: 0.7rem; margin-top: -0.5rem;
   border-right: 2px solid var(--cor-marca); border-bottom: 2px solid var(--cor-marca);
-  transform: rotate(45deg); transition: transform 0.2s ease;
+  transform: rotate(45deg); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), margin-top 0.25s ease;
 }
 .pergunta[open] summary::after { transform: rotate(-135deg); margin-top: -0.1rem; }
-.pergunta summary:hover { color: var(--cor-marca); }
+.pergunta summary:hover { background: var(--cor-marca-suave); color: var(--cor-marca); }
+.pergunta[open] summary { color: var(--cor-marca); }
 .pergunta p { padding-bottom: 1.25rem; color: var(--cor-texto-suave); }
-@media (min-width: 60rem) { .perguntas__grade { grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; } }
+/* Abertura com altura animada onde o navegador permite (Chrome 131+); nos outros, abre direto. */
+@supports (interpolate-size: allow-keywords) {
+  .pergunta { interpolate-size: allow-keywords; }
+  .pergunta::details-content { block-size: 0; overflow: clip; transition: block-size 0.3s cubic-bezier(0.16, 1, 0.3, 1), content-visibility 0.3s allow-discrete; }
+  .pergunta[open]::details-content { block-size: auto; }
+}
+@media (min-width: 60rem) {
+  .perguntas__grade { grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; }
+  .perguntas h2 { position: sticky; top: 7.5rem; }
+}
 
 /* Chamada final e formulário (v2): fechamento em ameixa, o pico da página. O botão direto é o protagonista (Sol com
    texto ameixa: permitido, pois fica sobre fundo escuro); o formulário é o caminho alternativo, em cartão claro. */
