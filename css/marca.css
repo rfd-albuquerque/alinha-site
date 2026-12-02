@@ -64,6 +64,9 @@
   --cor-brilho: color-mix(in srgb, var(--cor-sol) 10%, transparent);
   --cor-brilho-fim: color-mix(in srgb, var(--cor-sol) 0%, transparent);
   --cor-sombra: color-mix(in srgb, var(--cor-escuro-fundo) 45%, transparent);
+  /* Sombras tingidas de ameixa (v2): uma curta de contato e uma funda e suave; nunca preto puro. */
+  --sombra-fina: color-mix(in srgb, var(--cor-escuro-fundo) 14%, transparent);
+  --sombra-funda: color-mix(in srgb, var(--cor-escuro-fundo) 38%, transparent);
   --cor-linha-escura: color-mix(in srgb, var(--cor-sobre-marca) 15%, transparent);
   --cor-estria: color-mix(in srgb, var(--cor-sobre-marca) 7%, transparent);
 

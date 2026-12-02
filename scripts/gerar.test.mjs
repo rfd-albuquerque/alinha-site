@@ -28,11 +28,11 @@ test('os arquivos gravados estão atualizados em relação a config e modelos', 
   }
 });
 
-test('três botões de WhatsApp e o link do rodapé, cada um com a mensagem aprovada e a origem certa', () => {
+test('três botões de WhatsApp, a barra fixa do celular e o link do rodapé, cada um com a mensagem aprovada e a origem certa', () => {
   const html = gerar()['index.html'];
   const config = configBase();
   const links = [...html.matchAll(/<a [^>]*href="(https:\/\/wa\.me\/[^"]+)"[^>]*data-origem="([a-z]+)"/g)];
-  assert.equal(links.length, 4);
+  assert.equal(links.length, 5);
   const porOrigem = Object.fromEntries(links.map(([, href, origem]) => [origem, decodificarEntidades(href)]));
   for (const origem of ['topo', 'meio', 'final']) {
     const url = new URL(porOrigem[origem]);
@@ -43,6 +43,8 @@ test('três botões de WhatsApp e o link do rodapé, cada um com a mensagem apro
   // O link do rodapé usa a mensagem do topo.
   assert.equal(new URL(porOrigem.rodape).searchParams.get('text'), config.mensagens.topo);
   assert.equal(new URL(porOrigem.rodape).pathname, `/${config.whatsapp}`);
+  // A barra fixa do celular também usa a mensagem do topo (sem texto novo), com origem própria.
+  assert.equal(new URL(porOrigem.fixo).searchParams.get('text'), config.mensagens.topo);
 });
 
 test('um único h1 e todas as âncoras internas existem', () => {
