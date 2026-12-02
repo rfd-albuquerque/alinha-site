@@ -34,7 +34,7 @@ test('três botões de WhatsApp, a barra fixa do celular e o link do rodapé, ca
   const links = [...html.matchAll(/<a [^>]*href="(https:\/\/wa\.me\/[^"]+)"[^>]*data-origem="([a-z]+)"/g)];
   assert.equal(links.length, 5);
   const porOrigem = Object.fromEntries(links.map(([, href, origem]) => [origem, decodificarEntidades(href)]));
-  for (const origem of ['topo', 'meio', 'final']) {
+  for (const origem of ['topo', 'meio', 'final', 'fixo']) {
     const url = new URL(porOrigem[origem]);
     assert.equal(url.pathname, `/${config.whatsapp}`);
     assert.equal(url.searchParams.get('text'), config.mensagens[origem]);
@@ -43,8 +43,9 @@ test('três botões de WhatsApp, a barra fixa do celular e o link do rodapé, ca
   // O link do rodapé usa a mensagem do topo.
   assert.equal(new URL(porOrigem.rodape).searchParams.get('text'), config.mensagens.topo);
   assert.equal(new URL(porOrigem.rodape).pathname, `/${config.whatsapp}`);
-  // A barra fixa do celular também usa a mensagem do topo (sem texto novo), com origem própria.
-  assert.equal(new URL(porOrigem.fixo).searchParams.get('text'), config.mensagens.topo);
+  // A barra fixa do celular tem mensagem própria, diferente das demais, para medir a origem pelo texto.
+  assert.notEqual(config.mensagens.fixo, config.mensagens.topo);
+  assert.notEqual(config.mensagens.fixo, config.mensagens.final);
 });
 
 test('um único h1 e todas as âncoras internas existem', () => {

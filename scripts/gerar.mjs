@@ -151,7 +151,7 @@ export function validarConfig(config) {
   ['nome', 'nome_completo', 'slogan', 'descritivo', 'url_site', 'whatsapp', 'data_atualizacao'].forEach(exigir);
   if (config.whatsapp && !/^55\d{10,11}$/.test(config.whatsapp)) erros.push('config.whatsapp deve ter só números: 55 + DDD + número');
   if (config.url_site && !/^https:\/\/[^/\s]+$/.test(config.url_site)) erros.push('config.url_site deve começar com https:// e não terminar com /');
-  for (const origem of ['topo', 'meio', 'final', 'formulario']) {
+  for (const origem of ['topo', 'meio', 'final', 'fixo', 'formulario']) {
     if (!config.mensagens?.[origem]?.trim()) erros.push(`config.mensagens.${origem} está vazia`);
   }
   for (const chave of ['{nome}', '{empresa}', '{necessidade}']) {
@@ -257,6 +257,7 @@ export function montarDados(config, textos, versoes = {}) {
         topo: linkWhatsApp(config.whatsapp, config.mensagens.topo),
         meio: linkWhatsApp(config.whatsapp, config.mensagens.meio),
         final: linkWhatsApp(config.whatsapp, config.mensagens.final),
+        fixo: linkWhatsApp(config.whatsapp, config.mensagens.fixo),
       },
       telefone_exibicao: formatarTelefone(config.whatsapp),
       url_base: url,

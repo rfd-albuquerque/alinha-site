@@ -17,6 +17,7 @@
   "mensagens": {
     "topo": "Olá! Conheci a Alinha pelo site e gostaria de conversar sobre a organização dos processos da minha empresa.",
     "meio": "Olá! Gostaria de entender como funciona o diagnóstico de processos e como ele pode ajudar minha empresa.",
+    "fixo": "Olá! Vi o site da Alinha e gostaria de saber como a consultoria de processos pode ajudar minha empresa.",
     "final": "Olá! Gostaria de conversar sobre as necessidades da minha empresa e conhecer o trabalho da Alinha.",
     "formulario": "Olá! Meu nome é {nome}, da empresa {empresa}. Gostaria de conversar sobre: {necessidade}"
   },
