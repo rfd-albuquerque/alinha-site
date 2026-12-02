@@ -577,7 +577,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   content: ""; position: absolute; right: 1.25rem; top: 50%;
   width: 0.7rem; height: 0.7rem; margin-top: -0.5rem;
   border-right: 2px solid var(--cor-marca); border-bottom: 2px solid var(--cor-marca);
-  transform: rotate(45deg); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), margin-top 0.25s ease;
+  transform: rotate(45deg); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .pergunta[open] summary::after { transform: rotate(-135deg); margin-top: -0.1rem; }
 .pergunta summary:hover { background: var(--cor-marca-suave); color: var(--cor-marca); }
@@ -625,7 +625,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   border: 1.5px solid var(--cor-borda-campo); border-radius: var(--raio-campo);
   background: var(--cor-superficie); color: var(--cor-texto);
   font: inherit; font-size: 1rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 .campo textarea { resize: vertical; min-height: 7rem; }
 .campo input:hover, .campo textarea:hover { border-color: var(--cor-marca); }
