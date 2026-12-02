@@ -485,7 +485,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   content: ""; position: absolute; bottom: 0; left: calc(var(--coluna) + var(--trilho) - 0.85rem);
   width: 1.7rem; height: 1.7rem; border: 5px solid var(--f); border-radius: 50%; background: var(--cor-fundo);
 }
-.fase__titulo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.65rem; margin-bottom: 0.75rem; font-size: 1.35rem; }
+.fase__titulo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.65rem; margin-bottom: 0.75rem; color: var(--f); font-size: 1.35rem; }
 .fase__faixa { color: var(--cor-texto-suave); font-family: var(--fonte-texto); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; }
 .etapas { margin: 0; padding: 0; list-style: none; }
 .etapa { position: relative; padding: 0.75rem 0 1rem; }
@@ -506,6 +506,15 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   .etapa:first-child { padding-top: 0.45rem; }
   .etapa:first-child .etapa__num { top: 0.3rem; }
   .fase:first-child::before { top: 1rem; }
+}
+
+/* v2: em tela larga o título e a introdução ficam fixos à esquerda, ao lado da linha do tempo (antes a metade direita ficava vazia). */
+@media (min-width: 72rem) {
+  .metodo > .envoltorio { display: grid; grid-template-columns: 19rem minmax(0, 1fr); column-gap: 4rem; align-items: start; }
+  .metodo__cabeca { position: sticky; top: 7.5rem; }
+  .linha-tempo { --coluna: 11rem; margin-top: 0.4rem; max-width: none; }
+  .fase { column-gap: 3rem; }
+  .fase__titulo { padding-right: 1.5rem; font-size: 1.25rem; overflow-wrap: normal; word-break: normal; hyphens: none; }
 }
 
 /* Exemplo de fluxo */
@@ -795,7 +804,7 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 
 /* 2) Linha do "Como funciona": o trilho fica claro e o progresso (cor da fase) o preenche conforme a rolagem. */
 .fase__progresso { display: none; }
-.linha-tempo--viva .fase::before { background: color-mix(in srgb, var(--f) 20%, var(--cor-fundo)); }
+.linha-tempo--viva .fase::before { background: color-mix(in srgb, var(--f) 30%, var(--cor-fundo)); }
 .linha-tempo--viva .fase__progresso {
   display: block; position: absolute; top: 0; bottom: 0; left: calc(var(--coluna) + var(--trilho) - 2px); width: 4px;
   background: var(--f); transform: scaleY(0); transform-origin: top;
@@ -826,16 +835,16 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 /* 3) Exemplo de fluxo: monta uma vez (cerca de 6,7 s) quando entra na tela; "Ver de novo" repete. */
 .f-ponta { fill: var(--cor-sobre-escuro-suave); }
 .x-destaque { transform-box: fill-box; transform-origin: center; }
-.x1 { --t: 0s; } .x2 { --t: 0.6s; } .x3 { --t: 1.2s; } .x4 { --t: 1.55s; } .x5 { --t: 2s; } .x6 { --t: 2.7s; }
-.x7 { --t: 3.3s; } .x8 { --t: 3.8s; } .x9 { --t: 4.4s; } .x10 { --t: 5.1s; } .x11 { --t: 5.65s; } .x12 { --t: 6.2s; }
+.x1 { --t: 0s; } .x2 { --t: 0.35s; } .x3 { --t: 0.7s; } .x4 { --t: 0.9s; } .x5 { --t: 1.2s; } .x6 { --t: 1.6s; }
+.x7 { --t: 2s; } .x8 { --t: 2.3s; } .x9 { --t: 2.65s; } .x10 { --t: 3.05s; } .x11 { --t: 3.35s; } .x12 { --t: 3.7s; }
 @media (prefers-reduced-motion: no-preference) {
-  .exemplo--armado .x { opacity: 0; }
+  .exemplo--armado .x { opacity: 0.16; }
   .exemplo--armado .f-ligacao.x { stroke-dasharray: 1; stroke-dashoffset: 1; }
   .exemplo--rodando .x { animation: x-surgir 0.45s ease-out var(--t, 0s) both; }
   .exemplo--rodando .f-ligacao.x { animation-name: x-tracar; animation-duration: 0.5s; animation-timing-function: ease-in-out; }
   .exemplo--rodando .f-ponta.x { animation-name: x-surgir; animation-duration: 0.2s; animation-delay: calc(var(--t, 0s) + 0.4s); }
   .exemplo--rodando .x-destaque { animation-name: x-destacar; animation-duration: 0.7s; }
 }
-@keyframes x-surgir { from { opacity: 0; } to { opacity: 1; } }
+@keyframes x-surgir { from { opacity: 0.16; } to { opacity: 1; } }
 @keyframes x-tracar { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
 @keyframes x-destacar { 0% { opacity: 0; transform: scale(0.94); } 60% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: scale(1); } }
