@@ -378,6 +378,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 /* Celular: os cartões correm na horizontal com encaixe (uma citação por vez, a próxima à vista), em vez de quatro telas seguidas. */
 @media (max-width: 51.99rem) {
   .impacto__cartoes {
+    position: relative; /* o texto .so-leitor (absoluto) dos cartões fica preso ao trilho e não alarga a página */
     display: flex; gap: 1rem; margin-inline: -1.25rem; padding: 0.25rem 1.25rem 1rem;
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem;
     scrollbar-width: thin; scrollbar-color: var(--cor-borda-campo) transparent;
