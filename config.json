@@ -7,7 +7,7 @@
   "descritivo": "Consultoria em gestão de processos, documentação, treinamento de equipes e desenvolvimento de sistemas sob medida. Da organização da operação à implantação de soluções, com acompanhamento da direção da empresa.",
 
   "url_site": "https://alinha-processos.pages.dev",
-  "indexar": false,
+  "indexar": true,
   "_indexar_leia": "false = pré-divulgação: todas as páginas pedem aos buscadores para não indexar. Mude para true só depois da revisão do advogado no aviso de privacidade (docs/publicacao-cloudflare.md).",
   "cidade": "Caruaru",
   "uf": "PE",
