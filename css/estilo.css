@@ -56,6 +56,8 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .botao--primario:hover { background: var(--cor-marca-forte); color: var(--cor-sobre-marca); transform: translateY(-1px); box-shadow: 0 6px 16px -8px var(--cor-sombra); }
 .botao--primario:active { transform: translateY(0) scale(0.98); box-shadow: none; }
 .botao--grande { min-height: 3.5rem; padding-inline: 1.8rem; font-size: 1.1rem; }
+/* Celular (360 px): rótulo em uma linha só, com ícone e texto juntos no centro. */
+@media (max-width: 30rem) { .botao { gap: 0.5rem; padding-inline: 0.9rem; font-size: 0.97rem; } .botao--grande { font-size: 1rem; } }
 .botao--largo { width: 100%; }
 .botao__icone { width: 1.3rem; height: 1.3rem; flex: none; }
 .botao--primario { --detalhe: var(--cor-sol); }
@@ -301,7 +303,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .problema .citacao { order: 3; margin: 0.5rem 0 0; }
 .problema__fecho {
   order: 4; margin: 0.75rem 0 0; max-width: 32ch;
-  color: var(--cor-marca); font-family: var(--fonte-titulo); font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem); font-weight: 700; line-height: 1.3;
+  color: var(--cor-marca); font-family: var(--fonte-titulo); font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem); font-weight: 700; line-height: 1.35;
 }
 .problema .chamada { order: 5; }
 @media (min-width: 60rem) {
@@ -348,8 +350,11 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 @media (min-width: 64rem) {
   .cartoes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
   .cartao--destaque { grid-column: span 2; }
-  .cartao:not(.cartao--destaque) { display: block; }
+  .cartao:not(.cartao--destaque) { display: flex; flex-direction: column; }
   .cartao:not(.cartao--destaque) .cartao__icone { margin-bottom: 0.9rem; }
+  /* A linha "Resolve" fica na base de cada cartão, alinhada entre eles. */
+  .cartao:not(.cartao--destaque) p:not(.cartao__resolve) { margin-bottom: 0.9rem; }
+  .cartao:not(.cartao--destaque) .cartao__resolve { margin-top: auto; }
 }
 
 /* Método: uma linha do tempo vertical. Cada fase pinta seu trecho da linha; um losango
@@ -380,6 +385,12 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 }
 .etapa__titulo { margin: 0.45rem 0 0.3rem; font-family: var(--fonte-texto); font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
 .etapa p { color: var(--cor-texto-suave); }
+/* Celular: o círculo da fase alinha com o nome da fase (e não com o primeiro texto). */
+@media (max-width: 59.99rem) {
+  .fase__titulo { align-items: center; min-height: 2.5rem; margin-bottom: 0.4rem; }
+  .etapa:first-child .etapa__num { top: -2.9rem; }
+  .etapa { padding-top: 0.2rem; }
+}
 @media (min-width: 60rem) {
   /* Telas largas: nome da fase numa coluna à esquerda, etapas à direita da linha. */
   .linha-tempo { --coluna: 13rem; }
