@@ -365,26 +365,38 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .impacto__fecho { margin-top: 2.25rem; color: var(--cor-marca); font-family: var(--fonte-titulo); font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); font-weight: 700; }
 @media (min-width: 52rem) { .impacto__cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
 
-/* Serviços: dois diferenciais em destaque, quatro cartões compactos. */
+/* Serviços (v2): os dois diferenciais são cartões ameixa com um trecho do fluxo e da tela do sistema;
+   os quatro compactos ficam claros, com elevação ao passar o mouse. */
 .cartoes { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
 .cartao {
   display: grid; grid-template-columns: 2.75rem 1fr; column-gap: 1rem; align-items: start;
   padding: 1.25rem; border: 1px solid var(--cor-linha); border-radius: var(--raio-cartao);
   background: var(--cor-superficie);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.2s ease;
 }
+.cartao:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--cor-marca) 35%, var(--cor-linha)); box-shadow: 0 1px 2px var(--sombra-fina), 0 18px 30px -20px var(--sombra-funda); }
 .cartao__icone {
   grid-row: span 2; width: 2.75rem; height: 2.75rem; padding: 0.55rem; border-radius: var(--raio-botao-pequeno);
   background: var(--cor-marca); color: var(--cor-sobre-marca); --detalhe: var(--cor-sol);
 }
 .cartao__titulo { margin: 0.15rem 0 0.35rem; font-size: 1.1rem; line-height: 1.25; }
 .cartao p { color: var(--cor-texto-suave); font-size: 1rem; }
-.cartao--destaque { display: block; padding: 1.75rem; border: 1.5px solid var(--cor-marca); }
-.cartao--destaque::before { content: ""; display: block; width: 4rem; height: 5px; margin-bottom: 1.5rem; background: var(--cor-destaque); }
-.cartao--destaque .cartao__icone { width: 3.5rem; height: 3.5rem; padding: 0.7rem; margin-bottom: 1.1rem; }
-.cartao--destaque .cartao__titulo { margin-bottom: 0.6rem; font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.55rem); line-height: 1.2; }
-/* Desktop: os dois cartões em destaque reservam duas linhas de título, para os parágrafos começarem na mesma altura. */
-@media (min-width: 64rem) { .cartao--destaque .cartao__titulo { min-height: 2.4em; } }
-.cartao--destaque p { color: var(--cor-texto); font-size: 1.08rem; }
+.cartao--destaque {
+  display: flex; flex-direction: column; padding: 1.75rem; border: 0; color: var(--cor-sobre-escuro);
+  background:
+    radial-gradient(70% 60% at 100% 0%, var(--cor-brilho), var(--cor-brilho-fim) 70%),
+    linear-gradient(160deg, var(--cor-escuro-claro) 0%, var(--cor-escuro) 55%, var(--cor-escuro-fundo) 130%);
+  background-color: var(--cor-escuro);
+  box-shadow: 0 1px 2px var(--sombra-fina), 0 22px 40px -26px var(--sombra-funda);
+}
+.cartao--destaque:hover { border-color: transparent; box-shadow: 0 1px 2px var(--sombra-fina), 0 28px 44px -24px var(--sombra-funda); }
+.cartao--destaque::before { content: ""; display: block; width: 4rem; height: 5px; margin-bottom: 1.5rem; background: var(--cor-sol); }
+.cartao--destaque .cartao__icone { width: 3.5rem; height: 3.5rem; padding: 0.7rem; margin-bottom: 1.1rem; background: var(--cor-escuro-2); box-shadow: inset 0 0 0 1px var(--cor-linha-escura); }
+.cartao--destaque .cartao__titulo { margin-bottom: 0.6rem; color: var(--cor-sobre-escuro); font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.55rem); line-height: 1.2; }
+.cartao--destaque p { color: var(--cor-sobre-escuro-suave); font-size: 1.08rem; }
+.cartao__arte { margin-top: auto; padding-top: 1.75rem; width: 100%; max-width: 22rem; height: auto; color: var(--cor-sobre-escuro-suave); overflow: visible; }
+.a-sol { fill: var(--cor-sol); stroke: var(--cor-sol); }
+.a-sol-fill { fill: var(--cor-sol); }
 .chamada-meio {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;
   margin-top: 2.5rem; padding: 1.75rem; border-radius: var(--raio-destaque); background: var(--cor-marca-suave);
@@ -393,7 +405,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 @media (max-width: 30rem) { .chamada-meio .botao { width: 100%; } }
 @media (min-width: 40rem) { .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) {
-  .cartoes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cartoes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
   .cartao--destaque { grid-column: span 2; }
   .cartao:not(.cartao--destaque) { display: block; }
   .cartao:not(.cartao--destaque) .cartao__icone { margin-bottom: 0.9rem; }
