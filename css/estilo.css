@@ -757,6 +757,7 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }
   .barra-fixa { transition: none; }
+  .pergunta::details-content { transition: none; }
   .logos__trilho { width: auto; animation: none; }
   .logos__lista { flex-wrap: wrap; justify-content: center; gap: 1.5rem 4rem; width: 100%; }
   .logos__lista .logos__item { padding-right: 0; }
