@@ -116,14 +116,14 @@ test('exemplo animado: linhas com pathLength, doze passos nos dois desenhos, sem
   assert.match(js, /exemplo--armado/);
 });
 
-test('controles de pausa e repetição: discretos (13 px, peso normal, cinza), alvo de 24 px ou mais e contorno de foco', () => {
+test('controles de pausa e repetição: discretos (13 px, peso normal, cinza), alvo de 44 px (v2) e contorno de foco', () => {
   const c = css();
   for (const sel of ['.desenho__pausa', '.exemplo__repetir', '.logos__pausa']) {
     const regra = c.match(new RegExp(`${sel.replace('.', '\.')}[^{]*\{([^}]*)\}`));
     assert.ok(regra, sel);
     assert.match(regra[1], /font-size:\s*0\.8125rem/, `${sel}: 13 px`);
     assert.match(regra[1], /font-weight:\s*400/, `${sel}: peso normal`);
-    assert.match(regra[1], /min-height:\s*2rem/, `${sel}: alvo de 32 px (mínimo de 24 px do WCAG 2.5.8)`);
+    assert.match(regra[1], /min-height:\s*2\.75rem/, `${sel}: alvo de 44 px (v2; o mínimo do WCAG 2.5.8 é 24 px)`);
     assert.doesNotMatch(regra[1], /var\(--cor-marca\)/, `${sel}: sem cor de ação`);
   }
   assert.match(c, /:focus-visible \{ outline: 3px solid var\(--cor-foco\)/);
