@@ -132,22 +132,18 @@
     "fases": [
       {
         "nome": "Diagnóstico",
-        "faixa": "Etapas 1 a 4",
         "texto": "Reunião com a direção, painel para acompanhar as entregas, entrevistas com quem a direção indicar e apresentação da operação atual desenhada em fluxos."
       },
       {
         "nome": "Direção",
-        "faixa": "Etapa 5",
         "texto": "Definimos com a direção as mudanças prioritárias e onde sistemas e automações entram."
       },
       {
         "nome": "Desenho",
-        "faixa": "Etapa 6",
         "texto": "Desenho a operação futura, com responsabilidades e ferramentas previstas. Só segue para a implantação com a aprovação da direção."
       },
       {
         "nome": "Implantação",
-        "faixa": "Etapa 7",
         "texto": "Entrego POPs, regimentos e minutas, o sistema pronto e o treinamento de equipes e líderes."
       }
     ]

@@ -372,7 +372,6 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   width: 1.7rem; height: 1.7rem; border: 5px solid var(--f); border-radius: 50%; background: var(--cor-fundo);
 }
 .fase__titulo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.65rem; margin-bottom: 0.75rem; color: var(--f); font-size: 1.35rem; }
-.fase__faixa { color: var(--cor-texto-suave); font-family: var(--fonte-texto); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; }
 .etapas { margin: 0; padding: 0; list-style: none; }
 .etapa { position: relative; padding: 0.75rem 0 1rem; }
 .etapa__num {
@@ -388,7 +387,6 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   .linha-tempo { --coluna: 13rem; }
   .fase { display: grid; grid-template-columns: var(--coluna) 1fr; column-gap: 3.75rem; padding-left: 0; }
   .fase__titulo { display: block; padding: 0.55rem 1.75rem 0 0; text-align: right; }
-  .fase__faixa { display: block; margin-top: 0.3rem; }
   .etapa:first-child { padding-top: 0.45rem; }
   .etapa:first-child .etapa__num { top: 0.3rem; }
   .fase:first-child::before { top: 1rem; }
@@ -779,6 +777,7 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 
 /* Sobre. */
 .sobre { background: var(--cor-superficie); border-top: 1px solid var(--cor-linha); }
+.sobre + .perguntas { background: var(--cor-fundo); }
 .sobre__foto { aspect-ratio: 1; object-fit: cover; }
 .sobre__texto p { max-width: 60ch; }
 
@@ -799,3 +798,8 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 .formulario-caixa[open] .formulario-caixa__resumo::after { transform: rotate(-135deg); margin-top: 0.2rem; }
 .formulario-caixa .formulario { margin-top: 0.75rem; gap: 0.9rem; padding: 1.25rem; }
 .formulario-caixa .campo textarea { min-height: 5rem; }
+/* Cartões compactos: a linha "Resolve" ocupa a largura toda, abaixo do ícone e do texto. */
+.cartao:not(.cartao--destaque) .cartao__resolve { grid-column: 1 / -1; }
+.botao { text-wrap: balance; }
+.pergunta p:has(+ .pergunta__passos) { padding-bottom: 0.6rem; }
+.formulario-caixa__resumo:hover { color: var(--cor-sol); }

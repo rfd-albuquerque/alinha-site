@@ -176,12 +176,12 @@ test('como funciona: uma linha do tempo com as quatro fases, uma etapa-bloco por
   const metodo = html.match(/<section id="metodo"[\s\S]*?<\/section>\s*<\/div>\s*<\/div>\s*<\/section>/)[0];
   assert.equal((metodo.match(/class="linha-tempo"/g) || []).length, 1);
   assert.doesNotMatch(metodo, /class="regua"/);
-  const fases = [...metodo.matchAll(/<h3 id="fase-\d"[^>]*>([^<]+)<span/g)].map((m) => m[1].trim());
+  const fases = [...metodo.matchAll(/<h3 id="fase-\d"[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1].trim());
   assert.doesNotMatch(metodo, /fase__marca/, 'os losangos antes dos nomes das fases saíram');
   assert.deepEqual(fases, ['Diagnóstico', 'Direção', 'Desenho', 'Implantação']);
   const numeros = [...metodo.matchAll(/<li class="etapa" value="(\d)">/g)].map((m) => Number(m[1]));
   assert.deepEqual(numeros, [1, 2, 3, 4]);
-  assert.deepEqual([...metodo.matchAll(/<span class="fase__faixa">([^<]+)<\/span>/g)].map((m) => m[1]), ['Etapas 1 a 4', 'Etapa 5', 'Etapa 6', 'Etapa 7']);
+  assert.doesNotMatch(metodo, /fase__faixa/, 'sem rótulo "Etapa N": o número do círculo é o da fase');
 });
 
 test('exemplo de fluxo: rótulo "Exemplo" visível, dois desenhos com título e descrição, sem pessoa', () => {
