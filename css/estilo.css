@@ -653,6 +653,16 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 }
 @keyframes rolar { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
+/* v2: com quatro logos a faixa é estática e centrada (sem movimento e sem botão de pausa). O gerador mantém a trilha
+   para o caso de a lista crescer; estas regras a mostram como uma fileira que quebra linha. */
+.logos__cabeca { justify-content: center; text-align: center; }
+.logos .logos__pausa, .logos__copias { display: none; }
+.logos__trilho { width: auto; animation: none; }
+.logos__lista { flex-wrap: wrap; justify-content: center; gap: 1.25rem 4rem; width: 100%; }
+.logos__lista .logos__item { padding-right: 0; }
+.logos__janela { -webkit-mask-image: none; mask-image: none; }
+@media (min-width: 48rem) { .logos { padding-block: 2.75rem 2.5rem; } }
+
 /* Rodapé */
 .rodape { padding-top: 3rem; color: var(--cor-sobre-escuro-suave); font-size: 0.95rem; }
 .rodape__grade { display: grid; gap: 1.5rem; }
