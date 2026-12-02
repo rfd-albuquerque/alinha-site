@@ -203,7 +203,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 
 /* Regra comum: quatro camadas de máscara (desenho, furo 1, furo 2, furo 3), todas em interseção.
    will-change e contain: strict guardam a camada pronta (sem custo de pintura a cada quadro da animação do topo). */
-.topo__desenho::before, .topo__desenho::after, .templo::before, .templo::after,
+.topo__desenho::before, .topo__desenho::after,
 .secao--escura::before, .secao--escura::after, .rodape::before, .rodape::after, .texto-legal::before, .texto-legal::after {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   will-change: transform; contain: strict;
@@ -212,12 +212,12 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   -webkit-mask-position: var(--m-pos, 0 0); mask-position: var(--m-pos, 0 0);
   -webkit-mask-composite: source-in, source-in, source-in; mask-composite: intersect, intersect, intersect;
 }
-.topo__desenho::before, .templo::before, .secao--escura::before, .rodape::before, .texto-legal::before {
+.topo__desenho::before, .secao--escura::before, .rodape::before, .texto-legal::before {
   -webkit-mask-image: var(--m-desenho), var(--furo-1, var(--cheio)), var(--furo-2, var(--cheio)), var(--furo-3, var(--cheio));
   mask-image: var(--m-desenho), var(--furo-1, var(--cheio)), var(--furo-2, var(--cheio)), var(--furo-3, var(--cheio));
   background: var(--bpmn-cor); opacity: var(--bpmn-op);
 }
-.topo__desenho::after, .templo::after, .secao--escura::after, .rodape::after, .texto-legal::after {
+.topo__desenho::after, .secao--escura::after, .rodape::after, .texto-legal::after {
   -webkit-mask-image: var(--m-caminho), var(--furo-1, var(--cheio)), var(--furo-2, var(--cheio)), var(--furo-3, var(--cheio));
   mask-image: var(--m-caminho), var(--furo-1, var(--cheio)), var(--furo-2, var(--cheio)), var(--furo-3, var(--cheio));
   background: var(--bpmn-cor-caminho); opacity: var(--bpmn-op-caminho);
@@ -255,31 +255,6 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   --furo-1: linear-gradient(180deg, var(--cor-texto) 0, var(--cor-texto) 26%, transparent 56%);
   --furo-2: linear-gradient(90deg, transparent 0, transparent 62%, var(--cor-texto) 92%); }
 .secao--escura::before, .secao--escura::after { top: 0; right: -3rem; width: 28rem; aspect-ratio: var(--fluxo-proporcao); }
-/* Pilares do tablet em diante: caixa centrada na torre; furo em volta dela e, em duas colunas, no texto à esquerda. */
-.templo { position: relative; }
-.templo::before, .templo::after { display: none; }
-@media (min-width: 48rem) {
-  .secao--escura::before, .secao--escura::after { display: none; }
-  .templo {
-    --m-desenho: var(--fluxo-esq-estrutura); --m-caminho: var(--fluxo-esq-caminho);
-    --tw: min(36rem, calc(100vw - 2.5rem));
-    --fundo-larg: max(calc(var(--tw) * 2.6), 90vw);
-    --furo-1: radial-gradient(ellipse calc(var(--tw) * 0.9) calc(var(--tw) * 0.58) at 50% 50%, transparent 0, transparent 68%, var(--cor-texto) 100%);
-    /* Uma coluna (48 a 60 rem): o texto fica acima da torre. */
-    --furo-2: radial-gradient(ellipse calc(var(--tw) * 0.95) 20rem at 50% calc(50% - var(--tw) * 0.3 - 15rem), transparent 0, transparent 66%, var(--cor-texto) 100%);
-  }
-  .templo::before, .templo::after {
-    display: block; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    width: var(--fundo-larg); aspect-ratio: var(--fluxo-proporcao);
-  }
-}
-@media (min-width: 60rem) {
-  .templo {
-    --tw: min(36rem, calc((min(100vw - 2.5rem, 72rem) - 5rem) / 2));
-    --furo-2: linear-gradient(90deg, transparent 0, transparent calc(50% - var(--tw) * 0.6 - 3rem), var(--cor-texto) calc(50% - var(--tw) * 0.5));
-  }
-}
-
 /* Rodapé: o fundo cobre o rodapé inteiro (área de cima e faixa do copyright, onde fica ainda mais fraco por baixo do
    tom escuro da faixa). Furos verticais escondem o logo e o slogan, os contatos e o copyright. */
 .rodape {
@@ -339,53 +314,6 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   .problema h2 { position: sticky; top: 7.5rem; }
 }
 
-/* Impacto: "O que acontece quando a empresa não tem processos definidos". Citações curtas com a fonte, em janelas
-   genéricas e neutras (três pontos e o nome do veículo em texto simples): nada de logotipo, cor ou fonte dos veículos.
-   Fundo névoa, sem BPMN; sem animação (o conteúdo é o mesmo com ou sem JavaScript). */
-.impacto { border-bottom: 1px solid var(--cor-linha); }
-.impacto__cabeca { max-width: 46rem; }
-.impacto__intro { color: var(--cor-texto-suave); font-size: 1.15rem; }
-.impacto__nota { margin-top: 0.75rem; color: var(--cor-texto-suave); font-size: 0.875rem; }
-.impacto__cartoes { display: grid; gap: 1.25rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
-.citacao { display: flex; min-width: 0; }
-/* v2: a tarja do veículo substitui a janela de navegador; o bloco "Como atuo nesse ponto" vira o destino do cartão,
-   em painel suave encostado no fundo (os quatro painéis ficam alinhados embaixo). */
-.citacao__janela {
-  display: flex; flex-direction: column; width: 100%; overflow: hidden;
-  border: 1px solid var(--cor-linha); border-radius: var(--raio-cartao); background: var(--cor-superficie);
-  transition: border-color 0.2s ease, box-shadow 0.25s ease;
-}
-.citacao__janela:hover { border-color: color-mix(in srgb, var(--cor-marca) 30%, var(--cor-linha)); box-shadow: 0 1px 2px var(--sombra-fina), 0 18px 30px -22px var(--sombra-funda); }
-.citacao__barra {
-  display: flex; align-items: center; min-height: 2.5rem; padding: 0 1.5rem;
-  border-bottom: 1px solid var(--cor-linha); background: var(--cor-superficie-suave);
-}
-.citacao__pontos { display: none; }
-.citacao__veiculo { min-width: 0; overflow: hidden; color: var(--cor-marca); font-family: var(--fonte-titulo); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.01em; text-overflow: ellipsis; white-space: nowrap; }
-.citacao__corpo { display: flex; flex: 1; flex-direction: column; padding: 1.5rem 1.5rem 0; }
-.citacao__rotulo { margin: 0 0 0.9rem; color: var(--cor-destaque); font-family: var(--fonte-texto); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.01em; }
-.citacao__trecho { margin: 0; padding-left: 1rem; border-left: 3px solid var(--cor-destaque); }
-.citacao__trecho p { max-width: none; margin: 0; color: var(--cor-texto); font-family: var(--fonte-titulo); font-size: clamp(1.08rem, 1rem + 0.35vw, 1.22rem); font-weight: 600; line-height: 1.4; }
-.citacao__trecho p::before { content: "\201C"; }
-.citacao__trecho p::after { content: "\201D"; }
-.citacao__fonte { margin: 0.9rem 0 0; color: var(--cor-texto-suave); font-size: 0.9rem; }
-.citacao__link { margin: 0.2rem 0 1.25rem; }
-.citacao__link a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--cor-marca); font-size: 0.95rem; font-weight: 650; }
-.citacao__atuacao-rotulo { max-width: none; margin: auto -1.5rem 0; padding: 1.25rem 1.5rem 0.35rem; background: var(--cor-marca-suave); color: var(--cor-marca); font-size: 0.875rem; font-weight: 700; }
-.citacao__explicacao { margin: 0 -1.5rem; padding: 0 1.5rem 1.6rem; background: var(--cor-marca-suave); color: var(--cor-texto); }
-.impacto__fecho { margin-top: 2.25rem; color: var(--cor-marca); font-family: var(--fonte-titulo); font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); font-weight: 700; }
-@media (min-width: 52rem) { .impacto__cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
-/* Celular: os cartões correm na horizontal com encaixe (uma citação por vez, a próxima à vista), em vez de quatro telas seguidas. */
-@media (max-width: 51.99rem) {
-  .impacto__cartoes {
-    position: relative; /* o texto .so-leitor (absoluto) dos cartões fica preso ao trilho e não alarga a página */
-    display: flex; gap: 1rem; margin-inline: -1.25rem; padding: 0.25rem 1.25rem 1rem;
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem;
-    scrollbar-width: thin; scrollbar-color: var(--cor-borda-campo) transparent;
-  }
-  .citacao { flex: 0 0 min(86%, 24rem); scroll-snap-align: start; }
-}
-
 /* Serviços (v2): os dois diferenciais são cartões ameixa com um trecho do fluxo e da tela do sistema;
    os quatro compactos ficam claros, com elevação ao passar o mouse. */
 .cartoes { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
@@ -418,55 +346,12 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .cartao__arte { margin-top: auto; padding-top: 1.75rem; width: 100%; max-width: 22rem; height: auto; color: var(--cor-sobre-escuro-suave); overflow: visible; }
 .a-sol { fill: var(--cor-sol); stroke: var(--cor-sol); }
 .a-sol-fill { fill: var(--cor-sol); }
-.chamada-meio {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;
-  margin-top: 2.5rem; padding: 1.75rem; border-radius: var(--raio-destaque); background: var(--cor-marca-suave);
-}
-.chamada-meio__texto { margin: 0; font-family: var(--fonte-titulo); font-size: clamp(1.15rem, 1rem + 0.7vw, 1.35rem); font-weight: 700; line-height: 1.25; }
-@media (max-width: 30rem) { .chamada-meio .botao { width: 100%; } }
 @media (min-width: 40rem) { .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) {
   .cartoes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
   .cartao--destaque { grid-column: span 2; }
   .cartao:not(.cartao--destaque) { display: block; }
   .cartao:not(.cartao--destaque) .cartao__icone { margin-bottom: 0.9rem; }
-}
-
-/* Diferencial: três pilares */
-.diferencial__grade { display: grid; gap: 3rem; align-items: center; }
-.diferencial h2 { color: var(--cor-sobre-escuro); }
-.diferencial h2.barra::after { background: var(--cor-sol); }
-.diferencial__texto p { color: var(--cor-sobre-escuro-suave); font-size: 1.15rem; }
-/* Pilares: a descrição fica dentro de cada pilar. Em colunas só quando cabem com 14 px, sem hifenização
-   ("responsabilidades" não parte); abaixo disso os pilares se empilham, com o teto em cima e a base embaixo. */
-.diferencial h2 { font-size: clamp(1.9rem, 1.25rem + 2.9vw, 3.15rem); line-height: 1.12; }
-/* v2: três entradas (processos, pessoas, sistemas) convergem num gateway e chegam ao resultado em Sol, como no logo.
-   Mesmo desenho do celular à tela larga: uma coluna de tarefas ligada por um trilho à esquerda. */
-.templo { max-width: 36rem; width: 100%; margin-inline: auto; container-type: inline-size; }
-.templo__miolo { --trilho-x: 0.95rem; --trilho-cor: color-mix(in srgb, var(--cor-sobre-escuro-suave) 60%, transparent); position: relative; display: grid; row-gap: 0.9rem; padding-left: 2.9rem; }
-.templo__miolo::before { content: ""; position: absolute; left: calc(var(--trilho-x) - 1px); top: 2rem; bottom: 1.7rem; width: 2px; background: var(--trilho-cor); }
-.templo__pilar {
-  position: relative; min-width: 0; padding: 1.05rem 1.25rem 1.2rem; border-radius: var(--raio-cartao);
-  background: var(--cor-escuro-2); box-shadow: inset 0 0 0 1px var(--cor-linha-escura), 0 14px 26px -20px var(--cor-escuro-fundo);
-  text-align: left; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; word-break: normal;
-}
-.templo__pilar::before { content: ""; position: absolute; left: calc(var(--trilho-x) - 2.9rem); top: 1.95rem; width: calc(2.9rem - var(--trilho-x)); height: 2px; background: var(--trilho-cor); }
-.templo__pilar::after { content: ""; position: absolute; left: -0.5rem; top: calc(1.95rem - 5px); border: 6px solid transparent; border-left: 8px solid var(--cor-sobre-escuro-suave); border-right-width: 0; }
-.templo__titulo { margin: 0 0 0.35rem; color: var(--cor-sobre-escuro); font-size: 1.1rem; line-height: 1.25; }
-.templo__texto { margin: 0; max-width: none; color: var(--cor-sobre-escuro-suave); font-size: 0.9375rem; line-height: 1.5; text-wrap: pretty; }
-.templo__teto {
-  position: relative; display: flex; align-items: center; min-height: 3.4rem; margin: 0.35rem 0 0; max-width: none; padding: 0.75rem 1.25rem;
-  border-radius: var(--raio-cartao); background: var(--cor-sol); color: var(--cor-marca);
-  font-family: var(--fonte-titulo); font-size: 1.1rem; font-weight: 700; line-height: 1.2;
-  box-shadow: 0 18px 30px -20px var(--cor-escuro-fundo);
-}
-.templo__teto::before { content: ""; position: absolute; left: calc(var(--trilho-x) - 2.9rem); top: 50%; width: calc(2.9rem - var(--trilho-x)); height: 2px; margin-top: -1px; background: var(--cor-sol); }
-.templo__teto::after {
-  content: ""; position: absolute; left: calc(var(--trilho-x) - 2.9rem - 0.65rem + 1px); top: 50%; width: 1.3rem; height: 1.3rem; margin-top: -0.65rem;
-  border: 3px solid var(--cor-sol); background: var(--cor-escuro); transform: rotate(45deg);
-}
-@media (min-width: 60rem) {
-  .diferencial__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5rem; }
 }
 
 /* Método: uma linha do tempo vertical. Cada fase pinta seu trecho da linha; um losango
@@ -606,6 +491,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .final :focus-visible { outline-color: var(--cor-sol); }
 .final .formulario :focus-visible { outline-color: var(--cor-foco); }
 .final__grade { display: grid; gap: 3rem; align-items: start; }
+.final__texto { max-width: 40rem; }
 .final h2 { max-width: 16ch; color: var(--cor-sobre-escuro); font-size: clamp(1.9rem, 1.25rem + 2.9vw, 3.15rem); line-height: 1.12; }
 .final h2.barra::after { background: var(--cor-sol); }
 .final__texto > p:first-of-type { max-width: 36ch; font-size: 1.2rem; color: var(--cor-sobre-escuro-suave); }
@@ -636,11 +522,6 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .campo__dica { margin: 0.4rem 0 0; color: var(--cor-texto-suave); font-size: 0.9rem; }
 .campo__erro { margin: 0.4rem 0 0; color: var(--cor-erro); font-size: 0.92rem; font-weight: 650; }
 .formulario__aviso { color: var(--cor-texto-suave); font-size: 0.88rem; }
-@media (min-width: 60rem) {
-  .final__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4.5rem; }
-  /* O texto acompanha a rolagem abaixo do cabeçalho fixo enquanto o formulário (mais alto) passa. */
-  .final__texto { position: sticky; top: 7.5rem; }
-}
 
 /* Faixa de logos: fundo branco (o logo da AutoVip tem fundo branco opaco), cores originais, sem filtro. */
 .logos { padding-block: 2.25rem 2rem; background: var(--cor-superficie); border-top: 1px solid var(--cor-linha); }
@@ -861,3 +742,60 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 @keyframes x-surgir { from { opacity: 0.16; } to { opacity: 1; } }
 @keyframes x-tracar { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
 @keyframes x-destacar { 0% { opacity: 0; transform: scale(0.94); } 60% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: scale(1); } }
+
+/* ---------- Reestruturação CRO (02/12/2026) ---------- */
+/* Linha de apoio sob os botões (o que acontece depois do clique) e bloco de chamada no meio da página. */
+.apoio { margin: 0.75rem 0 0; max-width: none; color: var(--cor-texto-suave); font-size: 0.95rem; }
+.apoio--escuro { color: var(--cor-sobre-escuro-suave); }
+.topo .apoio { margin-top: 0.85rem; }
+.chamada { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; margin-top: 2.25rem; }
+.chamada .apoio { margin: 0.35rem 0 0; }
+@media (max-width: 30rem) { .chamada .botao { width: 100%; } }
+.exemplo .chamada { align-items: center; text-align: center; }
+
+/* Faixa de logos: a assinatura fica sob o título. */
+.logos__identificacao { min-width: 0; }
+.logos__assinatura { margin: 0.2rem 0 0; color: var(--cor-texto-suave); font-size: 0.95rem; }
+
+/* Problema: citação curta com a fonte em texto (sem link). */
+.citacao { margin: 2rem 0 0; }
+.citacao__trecho { margin: 0; padding-left: 1rem; border-left: 3px solid var(--cor-destaque); }
+.citacao__trecho p { max-width: none; margin: 0; color: var(--cor-texto); font-family: var(--fonte-titulo); font-size: clamp(1.08rem, 1rem + 0.4vw, 1.25rem); font-weight: 600; line-height: 1.4; }
+.citacao__trecho p::before { content: "\201C"; }
+.citacao__trecho p::after { content: "\201D"; }
+.citacao__fonte { margin: 0.7rem 0 0 1.25rem; max-width: 46ch; color: var(--cor-texto-suave); font-size: 0.9rem; }
+
+/* Serviços: cabeça com a frase do diferencial e a dor que cada serviço resolve. */
+.servicos__cabeca { max-width: 46rem; margin-bottom: 2rem; }
+.servicos__cabeca h2 { margin-bottom: 0.9rem; }
+.servicos__intro { margin: 0; color: var(--cor-texto-suave); font-size: 1.15rem; }
+.cartao .cartao__resolve { margin: 0.9rem 0 0; padding-top: 0.8rem; border-top: 1px solid var(--cor-linha); color: var(--cor-texto); font-size: 0.92rem; line-height: 1.45; }
+.cartao .cartao__resolve strong { color: var(--cor-marca); }
+.cartao--destaque .cartao__resolve { border-top-color: var(--cor-linha-escura); color: var(--cor-sobre-escuro-suave); }
+.cartao--destaque .cartao__resolve strong { color: var(--cor-sol); }
+
+/* Método em quatro fases: um bloco de texto por fase. */
+.etapa__corpo p { margin: 0.1rem 0 0; }
+
+/* Sobre. */
+.sobre { background: var(--cor-superficie); border-top: 1px solid var(--cor-linha); }
+.sobre__foto { aspect-ratio: 1; object-fit: cover; }
+.sobre__texto p { max-width: 60ch; }
+
+/* Primeira conversa: passos dentro da primeira pergunta. */
+.pergunta__passos { margin: 0 0 1.25rem; padding-left: 1.4rem; color: var(--cor-texto-suave); }
+.pergunta__passos li { margin-bottom: 0.4rem; padding-left: 0.25rem; }
+.pergunta__passos li::marker { color: var(--cor-marca); font-weight: 700; }
+
+/* Formulário: alternativa secundária, recolhida abaixo do botão principal. */
+.formulario-caixa { margin-top: 1.75rem; }
+.formulario-caixa__resumo {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.25rem 0;
+  color: var(--cor-sobre-escuro); font-weight: 650; cursor: pointer; list-style: none;
+  text-decoration: underline; text-decoration-color: var(--cor-sol); text-underline-offset: 0.3em;
+}
+.formulario-caixa__resumo::-webkit-details-marker { display: none; }
+.formulario-caixa__resumo::after { content: ""; width: 0.55rem; height: 0.55rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-top: -0.2rem; transition: transform 0.2s ease; }
+.formulario-caixa[open] .formulario-caixa__resumo::after { transform: rotate(-135deg); margin-top: 0.2rem; }
+.formulario-caixa .formulario { margin-top: 0.75rem; gap: 0.9rem; padding: 1.25rem; }
+.formulario-caixa .campo textarea { min-height: 5rem; }

@@ -9,14 +9,12 @@
             <span class="fase__progresso" aria-hidden="true"></span>
             <h3 id="fase-{{@numero}}" class="fase__titulo">{{nome}} <span class="fase__faixa">{{faixa}}</span></h3>
             <ol class="etapas">
-              {{#cada etapas}}<li class="etapa" value="{{numero}}">
-                <span class="etapa__num" aria-hidden="true">{{numero}}</span>
+              <li class="etapa" value="{{@numero}}">
+                <span class="etapa__num" aria-hidden="true">{{@numero}}</span>
                 <div class="etapa__corpo">
-                  <h4 class="etapa__titulo">{{titulo}}</h4>
                   <p>{{texto}}</p>
                 </div>
               </li>
-              {{/cada}}
             </ol>
           </section>
           {{/cada}}

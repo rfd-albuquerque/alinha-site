@@ -151,7 +151,7 @@ export function validarConfig(config) {
   ['nome', 'nome_completo', 'slogan', 'descritivo', 'url_site', 'whatsapp', 'data_atualizacao'].forEach(exigir);
   if (config.whatsapp && !/^55\d{10,11}$/.test(config.whatsapp)) erros.push('config.whatsapp deve ter só números: 55 + DDD + número');
   if (config.url_site && !/^https:\/\/[^/\s]+$/.test(config.url_site)) erros.push('config.url_site deve começar com https:// e não terminar com /');
-  for (const origem of ['topo', 'meio', 'final', 'fixo', 'formulario']) {
+  for (const origem of ['topo', 'problema', 'exemplo', 'final', 'fixo', 'formulario']) {
     if (!config.mensagens?.[origem]?.trim()) erros.push(`config.mensagens.${origem} está vazia`);
   }
   for (const chave of ['{nome}', '{empresa}', '{necessidade}']) {
@@ -197,29 +197,6 @@ export function montarFaixa(logos) {
   return { primeira, copias, repeticoes, largura_metade: larguraConjunto * repeticoes };
 }
 
-// Seção "O custo de operar sem processos definidos": só os cards com exibir: true, na ordem dos dados.
-// Trava editorial: citação curta (até 20 palavras), link https e data DD/MM/AAAA em todo card exibido.
-export const MAX_PALAVRAS_TRECHO = 20;
-export function montarImpacto(impacto) {
-  if (!impacto || !Array.isArray(impacto.cards)) return [];
-  const erros = [];
-  impacto.cards.forEach((c, i) => {
-    const onde = `textos.impacto.cards[${i}]`;
-    if (typeof c.trecho !== 'string' || !c.trecho.trim()) erros.push(`${onde}.trecho está vazio`);
-    else if (c.trecho.trim().split(/\s+/).length > MAX_PALAVRAS_TRECHO) erros.push(`${onde}.trecho passa de ${MAX_PALAVRAS_TRECHO} palavras`);
-    if (typeof c.exibir !== 'boolean') erros.push(`${onde}.exibir deve ser true ou false`);
-    if (c.exibir !== true) return;
-    if (!/^https:\/\/[^\s"<>]+$/.test(c.url || '')) erros.push(`${onde}.url deve ser um endereço https`);
-    if (!/^\d{2}\/\d{2}\/\d{4}$/.test(c.data || '')) erros.push(`${onde}.data deve ser DD/MM/AAAA`);
-    for (const campo of ['rotulo', 'veiculo', 'ler', 'explicacao']) if (typeof c[campo] !== 'string' || !c[campo].trim()) erros.push(`${onde}.${campo} está vazio`);
-  });
-  if (erros.length) throw new Error('Seção impacto inválida:\n- ' + erros.join('\n- '));
-  return impacto.cards.filter((c) => c.exibir === true).map((c) => {
-    const [d, m, a] = c.data.split('/');
-    return { ...c, autor_virgula: c.autor ? `${c.autor}, ` : '', data_iso: `${a}-${m}-${d}` };
-  });
-}
-
 export function montarDados(config, textos, versoes = {}) {
   validarConfig(config);
   const avisos = [];
@@ -255,7 +232,8 @@ export function montarDados(config, textos, versoes = {}) {
       t: textos,
       wa: {
         topo: linkWhatsApp(config.whatsapp, config.mensagens.topo),
-        meio: linkWhatsApp(config.whatsapp, config.mensagens.meio),
+        problema: linkWhatsApp(config.whatsapp, config.mensagens.problema),
+        exemplo: linkWhatsApp(config.whatsapp, config.mensagens.exemplo),
         final: linkWhatsApp(config.whatsapp, config.mensagens.final),
         fixo: linkWhatsApp(config.whatsapp, config.mensagens.fixo),
       },
@@ -266,7 +244,6 @@ export function montarDados(config, textos, versoes = {}) {
       mostrar_logos: mostrarLogos,
       faixa: montarFaixa(logosAutorizados),
       mostrar_sobre: mostrarSobre,
-      impacto_cards: montarImpacto(textos.impacto),
       tem_foto_sobre: Boolean(config.foto_sobre),
       jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
       v: versoes,

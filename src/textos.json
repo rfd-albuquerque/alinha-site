@@ -1,5 +1,5 @@
 {
-  "_leia_me": "Textos da página (fonte oficial: conteudo/textos-revisados-2026-12-01.md). Depois de alterar, rode: node scripts/gerar.mjs.",
+  "_leia_me": "Textos da página (fonte oficial: conteudo/textos-revisados-2026-12-01.md, reestruturados em 02/12/2026 conforme docs/auditoria-cro.md). Depois de alterar, rode: node scripts/gerar.mjs.",
   "titulo_pagina": "Consultoria em gestão de processos e sistemas sob medida",
   "menu": [
     {
@@ -11,21 +11,34 @@
       "ancora": "#metodo"
     },
     {
+      "rotulo": "Sobre",
+      "ancora": "#sobre"
+    },
+    {
       "rotulo": "Dúvidas",
       "ancora": "#perguntas"
     }
   ],
   "menu_contato": "Contato",
   "topo": {
-    "titulo": "Processos claros. Equipe alinhada. Gestão com mais controle.",
-    "subtitulo": "Organizo os processos da sua empresa, documento as rotinas, preparo sua equipe e desenvolvo sistemas sob medida para transformar o planejamento em prática.",
-    "botao": "Falar no WhatsApp",
+    "titulo": "Quem desenha o processo da sua empresa também entrega o sistema que o executa.",
+    "_hero_alternativo_ab": {
+      "titulo": "Sua empresa funciona mesmo quando a pessoa-chave não está.",
+      "subtitulo": "Organizo os processos, documento as rotinas, treino sua equipe e entrego o sistema que mantém tudo funcionando.",
+      "botao": "Quero organizar a minha operação",
+      "nota": "Variação B para teste A/B futuro (docs/auditoria-cro.md, seção 7.1). Não aparece na página. Usa o argumento 'sem depender do dono/pessoa-chave', que o CLAUDE.md pede para revisar."
+    },
+    "subtitulo": "Mapeio os processos, escrevo os procedimentos, treino a equipe e desenvolvo o sistema sob medida. A empresa deixa de depender de papel, planilha e da memória das pessoas.",
+    "botao": "Conversar sobre a minha empresa",
+    "apoio": "Atendimento direto com o Rafael, pelo WhatsApp.",
     "desenho_rotulo": "Do papel ao sistema: anotações de trabalho se transformam em um fluxo organizado e, em seguida, na interface de um sistema.",
     "animacao_pausar": "Pausar animação",
-    "animacao_retomar": "Retomar animação"
+    "animacao_retomar": "Retomar animação",
+    "botao_fixo": "Falar com o Rafael"
   },
   "logos": {
     "titulo": "Algumas empresas que confiam no meu trabalho",
+    "assinatura": "por Rafael Albuquerque",
     "pausar": "Pausar",
     "continuar": "Retomar"
   },
@@ -38,295 +51,165 @@
       "A direção tem pouca visibilidade sobre o que acontece na operação.",
       "Informações ficam dispersas entre papéis, planilhas e sistemas."
     ],
-    "fecho": "A organização começa quando as responsabilidades são claras, as informações estão acessíveis e a equipe sabe como executar cada atividade."
-  },
-  "impacto": {
-    "_leia": "Fonte: conteudo/secao-impacto-sem-processos.md. Trechos copiados exatamente como publicados (no máximo 20 palavras; o gerador recusa mais). Só os cards com exibir: true aparecem. \"ler\" é o texto do link (com o artigo certo). Citações e uso dos nomes dos veículos entram na revisão do advogado.",
-    "titulo": "O custo de operar sem processos definidos",
-    "introducao": "Veja o que pesquisas e especialistas publicados na imprensa apontam, e onde o meu trabalho entra em cada caso.",
-    "nota": "As citações são de publicações externas. Acesse a fonte indicada em cada card para ler o conteúdo original.",
-    "fecho": "Se você reconhece algum desses desafios na sua empresa, o primeiro passo é entender como a operação funciona hoje e definir, junto à direção, o que precisa mudar.",
-    "botao": "Conversar comigo",
-    "rotulo_atuacao": "Como atuo nesse ponto",
-    "nova_aba": "(abre em nova aba)",
-    "cards": [
-      {
-        "rotulo": "Sobrevivência das empresas",
-        "trecho": "cerca de seis a cada dez empresas não conseguem sobreviver após cinco anos",
-        "autor": "",
-        "veiculo": "Diário de Pernambuco",
-        "ler": "Ler no Diário de Pernambuco",
-        "titulo_materia": "Seis em cada dez empresas no Brasil não sobrevivem após cinco anos; má gestão do negócio é uma das causas",
-        "data": "31/03/2025",
-        "url": "https://www.diariodepernambuco.com.br/amp/noticia/economia/2025/03/seis-em-cada-dez-empresas-no-brasil-nao-sobrevivem-apos-cinco-anos.html",
-        "explicacao": "Organizar a operação começa por compreender como a empresa funciona hoje. A partir do diagnóstico, apresento os pontos críticos à direção para que possamos definir as prioridades de melhoria.",
-        "exibir": false
-      },
-      {
-        "rotulo": "Custos invisíveis",
-        "trecho": "um custo silencioso que raramente aparece nos relatórios financeiros",
-        "autor": "Paulo Rogério Magri",
-        "veiculo": "ABES",
-        "ler": "Ler na ABES",
-        "titulo_materia": "O custo invisível da falta de processos: quanto sua empresa perde sem perceber?",
-        "data": "15/09/2026",
-        "url": "https://abes.org.br/o-custo-invisivel-da-falta-de-processos-quanto-sua-empresa-perde-sem-perceber/",
-        "explicacao": "Mapeio a rotina de trabalho para identificar gargalos, atividades duplicadas e desperdícios de tempo. Com esse diagnóstico, a diretoria pode definir quais mudanças devem ser priorizadas.",
-        "exibir": true
-      },
-      {
-        "rotulo": "Padronização das atividades",
-        "trecho": "Sem processos definidos, cada colaborador executa tarefas do seu próprio jeito.",
-        "autor": "",
-        "veiculo": "Serasa Experian",
-        "ler": "Ler na Serasa Experian",
-        "titulo_materia": "Mapeamento de Processos: o pilar invisível que sustenta o crescimento dos empreendedores",
-        "data": "11/03/2026",
-        "url": "https://www.serasaexperian.com.br/conteudos/planilha-de-mapeamento-de-processos/",
-        "explicacao": "Defino, com a empresa, como cada atividade deve ser executada, quem é responsável e quais critérios devem ser seguidos. Registro esse padrão em procedimentos operacionais (POPs) e preparo a equipe para aplicá-lo.",
-        "exibir": true
-      },
-      {
-        "rotulo": "Conhecimento da empresa",
-        "trecho": "informações essenciais para o funcionamento do negócio permanecem na memória das pessoas",
-        "autor": "Cleiton Celini e Gledson Alves",
-        "veiculo": "Contábeis",
-        "ler": "Ler no Contábeis",
-        "titulo_materia": "Concentração do conhecimento e continuidade das empresas",
-        "data": "30/07/2026",
-        "url": "https://www.contabeis.com.br/artigos/78425/concentracao-do-conhecimento-riscos-e-como-evitar/",
-        "explicacao": "Transformo o conhecimento das pessoas em conhecimento da empresa, registrando rotinas, orientações e critérios de decisão. Assim, a organização passa a contar com uma base para treinamento, substituições e continuidade das atividades.",
-        "exibir": true
-      },
-      {
-        "rotulo": "Integração entre setores",
-        "trecho": "Cada setor pode acreditar que concluiu corretamente sua parte",
-        "autor": "Cleiton Celini e Gledson Alves",
-        "veiculo": "Contábeis",
-        "ler": "Ler no Contábeis",
-        "titulo_materia": "O custo invisível da desorganização nas pequenas empresas",
-        "data": "28/07/2026",
-        "url": "https://www.contabeis.com.br/artigos/78355/desorganizacao-empresarial-o-custo-invisivel-e-como-evitar/",
-        "explicacao": "Mapeio os processos de ponta a ponta, definindo o que cada setor recebe, executa e entrega ao próximo. Quando necessário, desenvolvo sistemas e automações para integrar essas etapas e registrar as informações ao longo do fluxo.",
-        "exibir": true
-      },
-      {
-        "rotulo": "Processos estruturados",
-        "trecho": "Processos bem estruturados reduzem custos, aumentam a produtividade e melhoram a satisfação dos clientes.",
-        "autor": "nIA Bot e Diandra Guedes",
-        "veiculo": "Exame",
-        "ler": "Ler na Exame",
-        "titulo_materia": "7 maneiras de melhorar a eficiência em processos empresariais",
-        "data": "24/02/2025",
-        "url": "https://exame.com/carreira/guia-de-carreira/7-maneiras-de-melhorar-a-eficiencia-em-processos-empresariais/",
-        "explicacao": "Primeiro, desenho o processo que a empresa precisa; depois da aprovação da direção, desenvolvo as ferramentas necessárias, documento as rotinas e preparo a equipe. A tecnologia deve servir ao processo, e não o contrário.",
-        "exibir": false
-      },
-      {
-        "rotulo": "Fluxo de trabalho",
-        "trecho": "Um fluxo de trabalho bem estruturado reduz falhas, evita retrabalho e aumenta a produtividade",
-        "autor": "nIA Bot e Luanda Moraes",
-        "veiculo": "Exame",
-        "ler": "Ler na Exame",
-        "titulo_materia": "Como melhorar a gestão do fluxo de trabalho em sua equipe",
-        "data": "28/03/2025",
-        "url": "https://exame.com/carreira/guia-de-carreira/como-melhorar-a-gestao-do-fluxo-de-trabalho-em-sua-equipe/",
-        "explicacao": "Analiso onde o trabalho precisa voltar, por que a falha ocorre e quais controles podem evitá-la. A partir disso, proponho um fluxo mais claro, com responsabilidades e critérios de execução definidos.",
-        "exibir": false
-      }
-    ]
+    "citacao": {
+      "trecho": "um custo silencioso que raramente aparece nos relatórios financeiros",
+      "autor": "Paulo Rogério Magri",
+      "veiculo": "ABES",
+      "data": "15/09/2026",
+      "data_iso": "2026-09-15",
+      "materia": "O custo invisível da falta de processos: quanto sua empresa perde sem perceber?",
+      "rotulo_fonte": "Fonte:",
+      "_nota": "Fonte só em texto, sem link (decisão de 02/12/2026). Citação e uso do nome do veículo seguem na revisão do advogado (CLAUDE.md). Trecho copiado exatamente como publicado; máximo de 20 palavras."
+    },
+    "fecho": "A organização começa quando as responsabilidades são claras, as informações estão acessíveis e a equipe sabe como executar cada atividade.",
+    "botao": "Reconheço isso na minha empresa",
+    "apoio": "Conte em poucas linhas o que acontece na sua operação."
   },
   "servicos": {
     "titulo": "O que eu entrego",
+    "introducao": "Quem desenha o processo também desenvolve o sistema: os fluxos orientam o trabalho, os POPs já explicam como usar o sistema e a equipe é treinada para aplicar tudo.",
+    "rotulo_resolve": "Resolve:",
     "itens": [
       {
         "icone": "fluxo",
         "titulo": "Mapeamento de processos e fluxos BPMN",
-        "texto": "Mapeio a operação atual, identifico gargalos e desenho fluxos que mostram responsabilidades, decisões e oportunidades de melhoria, com validação da direção.",
+        "texto": "Mapeio a operação atual, identifico gargalos e desenho os fluxos, com validação da direção.",
+        "resolve": "Falhas que se repetem, retrabalho e pouca visibilidade da direção sobre a operação.",
         "destaque": true
       },
       {
         "icone": "sistema",
         "titulo": "Sistemas e automações sob medida",
-        "texto": "Desenvolvo ferramentas alinhadas aos processos da empresa para centralizar informações, automatizar rotinas e facilitar o acompanhamento das atividades.",
+        "texto": "Desenvolvo ferramentas alinhadas aos processos para centralizar informações e automatizar rotinas.",
+        "resolve": "Informações dispersas entre papéis, planilhas e sistemas.",
         "destaque": true
       },
       {
         "icone": "documento",
         "titulo": "POPs e manuais de trabalho",
-        "texto": "Documento procedimentos, responsabilidades e orientações para que a equipe execute suas atividades com clareza e consistência.",
+        "texto": "Documento procedimentos e responsabilidades para a equipe executar com clareza.",
+        "resolve": "Atividades importantes que dependem de pessoas específicas.",
         "destaque": false
       },
       {
         "icone": "pessoas",
         "titulo": "Treinamento de equipes e líderes",
-        "texto": "Preparo quem executa e quem lidera a operação para aplicar os novos processos e utilizar as ferramentas no dia a dia.",
+        "texto": "Preparo quem executa e quem lidera para aplicar os processos e usar as ferramentas.",
+        "resolve": "Novos colaboradores com dificuldade para aprender suas funções.",
         "destaque": false
       },
       {
         "icone": "regimento",
         "titulo": "Regimentos e minutas",
-        "texto": "Estruturo regimentos internos e minutas para formalizar regras e responsabilidades. O conteúdo jurídico é submetido à revisão de advogado.",
+        "texto": "Estruturo regimentos internos e minutas-base. O conteúdo jurídico passa por revisão de advogado e não substitui assessoria jurídica.",
+        "resolve": "Regras e responsabilidades que ninguém formalizou.",
         "destaque": false
       },
       {
         "icone": "bussola",
         "titulo": "Missão, visão e valores",
-        "texto": "Construo, junto à direção, os fundamentos da identidade organizacional quando a empresa ainda não os possui.",
+        "texto": "Construo com a direção os fundamentos da identidade da empresa, quando ela ainda não os tem.",
+        "resolve": "Equipe sem um rumo comum a seguir.",
         "destaque": false
-      }
-    ],
-    "chamada": "Descubra por onde começar a organizar os processos da sua empresa.",
-    "botao": "Falar no WhatsApp"
-  },
-  "diferencial": {
-    "titulo": "Quem desenha o processo também desenvolve o sistema.",
-    "paragrafos": [
-      "Meu trabalho não termina na documentação. A mesma visão que orienta o desenho dos processos também orienta a criação das ferramentas que dão suporte à operação.",
-      "Assim, processos, pessoas e tecnologia são trabalhados em conjunto: os fluxos orientam a execução, os procedimentos documentam as rotinas e o sistema apoia o trabalho da equipe."
-    ],
-    "teto": "Empresa organizada",
-    "pilares": [
-      {
-        "titulo": "Processos",
-        "texto": "Fluxos definidos, responsabilidades claras e procedimentos documentados."
-      },
-      {
-        "titulo": "Pessoas",
-        "texto": "Equipes e líderes preparados para executar e acompanhar as rotinas."
-      },
-      {
-        "titulo": "Sistemas",
-        "texto": "Tecnologia alinhada aos processos e às necessidades da operação."
-      }
-    ]
-  },
-  "metodo": {
-    "titulo": "Como funciona",
-    "introducao": "Da compreensão da operação à implantação das melhorias, o trabalho é conduzido em sete etapas, com acompanhamento e validação da direção da empresa.",
-    "fases": [
-      {
-        "nome": "Diagnóstico",
-        "faixa": "Etapas 1 a 4",
-        "etapas": [
-          {
-            "numero": 1,
-            "titulo": "Reunião com a direção",
-            "texto": "Entendo o momento da empresa, suas necessidades e os objetivos da gestão para definir o ponto de partida do trabalho."
-          },
-          {
-            "numero": 2,
-            "titulo": "Painel de acompanhamento",
-            "texto": "Estruturo um ambiente de acompanhamento para que a direção visualize o andamento do projeto, as entregas, as pendências e as etapas de validação."
-          },
-          {
-            "numero": 3,
-            "titulo": "Levantamento da operação atual (As Is)",
-            "texto": "Entrevisto os responsáveis indicados pela direção para compreender como as atividades são realizadas, identificar gargalos e mapear as necessidades dos setores."
-          },
-          {
-            "numero": 4,
-            "titulo": "Apresentação do cenário atual",
-            "texto": "Apresento os fluxos da operação atual e os pontos de atenção identificados, construindo com a direção uma visão comum do diagnóstico."
-          }
-        ]
-      },
-      {
-        "nome": "Direção",
-        "faixa": "Etapa 5",
-        "etapas": [
-          {
-            "numero": 5,
-            "titulo": "Definição das melhorias",
-            "texto": "Alinho com a direção as mudanças prioritárias e identifico onde sistemas e automações podem contribuir para a nova operação."
-          }
-        ]
-      },
-      {
-        "nome": "Desenho",
-        "faixa": "Etapa 6",
-        "etapas": [
-          {
-            "numero": 6,
-            "titulo": "Desenho da operação futura (To Be)",
-            "texto": "Estruturo os processos propostos, as responsabilidades e a integração com as ferramentas previstas. O desenho é submetido à aprovação da direção antes da implantação."
-          }
-        ]
-      },
-      {
-        "nome": "Implantação",
-        "faixa": "Etapa 7",
-        "etapas": [
-          {
-            "numero": 7,
-            "titulo": "Implantação das soluções",
-            "texto": "Elaboro a documentação, desenvolvo e entrego as ferramentas previstas no projeto e treino equipes e líderes para aplicar os processos aprovados à rotina da empresa."
-          }
-        ]
       }
     ]
   },
   "exemplo": {
     "titulo": "Veja como um processo ganha forma",
     "etiqueta": "Exemplo de fluxo BPMN",
-    "introducao": "A admissão de um novo colaborador ilustra como um fluxo torna visíveis as responsabilidades de cada setor, a sequência das atividades, os pontos de decisão e o momento de utilização do sistema.",
+    "introducao": "Na admissão de um novo colaborador, o fluxo mostra quem faz o quê, em que ordem, onde há decisões e em que momento o sistema entra.",
     "nota": "Fluxo ilustrativo criado para demonstrar o método. Não representa um processo real.",
     "desenho_titulo": "Exemplo de fluxo de admissão de um novo colaborador",
     "desenho_descricao": "O fluxo começa com a contratação aprovada. O RH recebe os documentos e verifica se estão completos. Se faltarem documentos, solicita os itens pendentes e retorna à etapa de recebimento. Quando a documentação está completa, o RH cadastra o colaborador no sistema. O gestor da área prepara o posto de trabalho e os acessos, depois treina o colaborador na função. O fluxo termina quando o colaborador está pronto para iniciar suas atividades.",
     "repetir": "Ver de novo",
-    "repetir_rotulo": "Ver de novo a montagem do fluxo"
+    "repetir_rotulo": "Ver de novo a montagem do fluxo",
+    "botao": "Ver como ficaria na minha empresa",
+    "apoio": "Descreva um processo da sua empresa e conversamos sobre por onde começar."
+  },
+  "metodo": {
+    "titulo": "Como funciona",
+    "introducao": "Quatro fases, com acompanhamento e validação da direção em cada uma.",
+    "fases": [
+      {
+        "nome": "Diagnóstico",
+        "faixa": "Etapas 1 a 4",
+        "texto": "Reunião com a direção, painel para acompanhar as entregas, entrevistas com quem a direção indicar e apresentação da operação atual desenhada em fluxos."
+      },
+      {
+        "nome": "Direção",
+        "faixa": "Etapa 5",
+        "texto": "Definimos com a direção as mudanças prioritárias e onde sistemas e automações entram."
+      },
+      {
+        "nome": "Desenho",
+        "faixa": "Etapa 6",
+        "texto": "Desenho a operação futura, com responsabilidades e ferramentas previstas. Só segue para a implantação com a aprovação da direção."
+      },
+      {
+        "nome": "Implantação",
+        "faixa": "Etapa 7",
+        "texto": "Entrego POPs, regimentos e minutas, o sistema pronto e o treinamento de equipes e líderes."
+      }
+    ]
   },
   "sobre": {
-    "titulo": "Sobre mim",
+    "titulo": "Sobre o Rafael",
     "foto_alt": "Rafael Albuquerque",
-    "paragrafos": []
+    "paragrafos": [
+      "Sou Rafael Albuquerque, consultor empresarial e gestor de processos em Caruaru-PE. Atendo empresas de qualquer porte.",
+      "Meu trabalho junta o que costuma ficar separado: desenhar o processo e desenvolver o sistema que o executa. Os POPs já explicam como usar o sistema, e a empresa deixa de depender de papel, planilha e da memória das pessoas.",
+      "Já trabalhei com Grupo N9, A Fórmula Caruaru, AutoVip Associação e Caruá Auto Center."
+    ]
   },
   "perguntas": {
-    "titulo": "Perguntas frequentes",
+    "titulo": "Primeira conversa e perguntas frequentes",
     "itens": [
       {
-        "pergunta": "Preciso ter processos documentados para começar?",
-        "resposta": "Não. O diagnóstico é justamente o ponto de partida para compreender como a empresa trabalha hoje. As rotinas existentes e os materiais já disponíveis servem de base para o mapeamento e a definição das melhorias."
+        "pergunta": "O que acontece na primeira conversa?",
+        "resposta": "Não é preciso ter nada documentado: o diagnóstico parte de como a empresa trabalha hoje.",
+        "passos": [
+          "Você conta, pelo WhatsApp, o momento e os desafios da empresa.",
+          "Fazemos a reunião inicial com o proprietário, a direção ou quem decide: o momento atual, os dados e aonde a empresa quer chegar.",
+          "Dessa reunião sai o ponto de partida do trabalho."
+        ],
+        "aberta": true
       },
       {
-        "pergunta": "Como o trabalho é realizado na prática?",
-        "resposta": "O método é organizado em quatro fases: diagnóstico, direção, desenho e implantação. Primeiro, conheço a operação e identifico suas necessidades. Depois, apresento as melhorias para validação e implanto as soluções previstas no projeto."
+        "pergunta": "Quanto custa?",
+        "resposta": "O investimento depende do tamanho da operação e do que será entregue: mapeamento, POPs, treinamento, sistema. Por isso não há tabela de preços. Valores e condições são combinados diretamente comigo, depois que eu entender a necessidade da empresa.",
+        "passos": [],
+        "aberta": false
       },
       {
-        "pergunta": "Como a empresa acompanha o andamento do projeto?",
-        "resposta": "A direção acompanha as entregas, as pendências e o progresso por meio de um painel dedicado ao projeto. As fases são apresentadas para validação antes do avanço às etapas seguintes."
+        "pergunta": "Quanto tempo leva?",
+        "resposta": "O prazo varia com o porte da empresa e com o que será implantado. Ele é combinado com a direção, junto com as entregas, que ficam visíveis no painel de acompanhamento.",
+        "passos": [],
+        "aberta": false
       },
       {
-        "pergunta": "Quem participa do levantamento dos processos?",
-        "resposta": "Os responsáveis e colaboradores indicados pela direção, de acordo com as atividades analisadas. A participação de quem conhece a rotina ajuda a construir um diagnóstico fiel à operação."
+        "pergunta": "E se eu não quiser seguir adiante?",
+        "resposta": "O trabalho avança em fases validadas pela direção: o desenho da operação futura só vai para a implantação depois da sua aprovação. As condições comerciais são tratadas diretamente comigo.",
+        "passos": [],
+        "aberta": false
       },
       {
-        "pergunta": "Os sistemas são programas prontos de mercado?",
-        "resposta": "O desenvolvimento é orientado pelas necessidades e pelos processos de cada empresa. As ferramentas são construídas sob medida para o escopo definido, e os procedimentos documentados orientam a equipe quanto ao seu uso."
-      },
-      {
-        "pergunta": "Você também elabora regimentos e minutas?",
-        "resposta": "Sim. Elaboro regimentos internos e a redação-base de minutas relacionadas à organização da empresa. Os documentos que envolvem conteúdo jurídico devem passar pela revisão de advogado antes de sua adoção. O trabalho de consultoria não substitui assessoria jurídica."
-      },
-      {
-        "pergunta": "E se a empresa ainda não tiver missão, visão e valores?",
-        "resposta": "Esses fundamentos podem ser construídos com a direção durante o projeto, para orientar a identidade, os objetivos e os princípios da organização."
-      },
-      {
-        "pergunta": "Com quem é realizada a primeira reunião?",
-        "resposta": "A reunião inicial é realizada com o proprietário, a direção ou os responsáveis pelas decisões da empresa. É o momento de compreender a situação atual, as prioridades e os objetivos do trabalho."
+        "pergunta": "Vocês atendem empresas do meu porte?",
+        "resposta": "Atendo empresas de qualquer porte. O que muda é o tamanho do trabalho: o diagnóstico mostra por onde começar.",
+        "passos": [],
+        "aberta": false
       }
     ]
   },
   "final": {
     "titulo": "Vamos conversar sobre a organização da sua empresa?",
-    "texto": "Conte-me quais são os desafios da sua operação. A partir dessa conversa, podemos identificar o ponto de partida para um trabalho alinhado às necessidades da sua empresa.",
-    "botao": "Falar no WhatsApp",
-    "formulario_titulo": "Prepare sua mensagem",
+    "texto": "Conte quais são os desafios da sua operação. A partir da conversa, definimos o ponto de partida.",
+    "botao": "Marcar a primeira conversa",
+    "apoio": "Reunião inicial com a direção da empresa.",
+    "formulario_titulo": "Prefere escrever antes? Prepare sua mensagem",
     "campo_nome": "Seu nome",
     "campo_empresa": "Nome da empresa",
-    "campo_necessidade": "O que você gostaria de melhorar na sua empresa?",
-    "dica_necessidade": "Por exemplo: organizar compras, padronizar a admissão de colaboradores, melhorar o controle de estoque ou automatizar rotinas.",
+    "campo_necessidade": "O que você gostaria de melhorar?",
+    "dica_necessidade": "Por exemplo: organizar compras, padronizar a admissão ou automatizar rotinas.",
     "botao_formulario": "Abrir no WhatsApp",
     "erro_obrigatorio": "Preencha este campo para continuar."
   },
@@ -343,5 +226,14 @@
     "titulo": "Página não encontrada",
     "texto": "A página que você procura não está disponível. Volte à página inicial para conhecer os serviços da Alinha.",
     "voltar": "Voltar à página inicial"
-  }
+  },
+  "_confirmar": [
+    "Primeira conversa: formato, duração e se é gratuita (hoje o texto não promete nada além da reunião inicial com a direção).",
+    "Investimento: forma de cobrança e faixas, se o Rafael quiser publicar (hoje: 'combinado diretamente comigo').",
+    "Prazo típico de um projeto (hoje: 'varia com o porte e o que será implantado').",
+    "Compromisso/saída: condições contratuais e o que acontece se a empresa não quiser avançar (hoje: só a validação por fase, que já estava no método).",
+    "Sobre: formação, tempo de atuação, setores e sistemas entregues. Hoje só há fatos do CLAUDE.md e dos logos autorizados.",
+    "Sobre: foto. A foto atual é a de conteudo/foto-perfil-500.jpg (autoportrait casual); trocar por foto profissional quando houver.",
+    "'Já trabalhei com' + 4 empresas: confirmar que a autorização dos logos cobre a citação do nome no texto."
+  ]
 }

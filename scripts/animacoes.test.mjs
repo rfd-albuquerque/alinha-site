@@ -147,11 +147,11 @@ test('item 0: nenhuma linha do desenho vertical cruza o rótulo das raias', () =
   }
 });
 
-test('topo sem frase de apoio; rodapé com slogan em destaque, link do WhatsApp com glifo oficial e botão de privacidade', () => {
+test('topo com linha de apoio sob o botão e slogan visível; rodapé com slogan em destaque, link do WhatsApp com glifo oficial e botão de privacidade', () => {
   const h = html();
-  assert.doesNotMatch(h, /topo__apoio|Consultoria conduzida em conjunto/);
-  assert.doesNotMatch(css(), /topo__apoio/);
-  assert.ok(!('apoio' in JSON.parse(ler('src/textos.json')).topo));
+  assert.doesNotMatch(h, /Consultoria conduzida em conjunto/);
+  assert.match(h, /<p class="apoio">Atendimento direto com o Rafael, pelo WhatsApp\.<\/p>/);
+  assert.match(h, /<p class="topo__legenda">Do papel ao sistema<\/p>/);
   const rodape = h.match(/<footer[\s\S]*<\/footer>/)[0];
   assert.match(rodape, /<p class="rodape__slogan">Do papel ao sistema<\/p>/);
   assert.match(rodape, /<a class="rodape__whatsapp" href="https:\/\/wa\.me\/5581991239087\?text=[^"]+" data-origem="rodape" aria-label="WhatsApp: \(81\) 99123-9087"><img class="rodape__whatsapp-icone" src="\/img\/whatsapp\.svg" alt="" width="20" height="20"[^>]*><strong>\(81\) 99123-9087<\/strong><\/a>/);
@@ -164,22 +164,10 @@ test('topo sem frase de apoio; rodapé com slogan em destaque, link do WhatsApp 
   assert.match(css(), /\.rodape__marca \.rodape__slogan \{[^}]*color: var\(--cor-sol\)[^}]*font-weight: 700/);
 });
 
-test('pilares: texto dentro de cada pilar, sem hifenização, 14 px no mínimo e fluxo que converge no resultado (v2)', () => {
-  const h = html();
-  const miolo = h.match(/<div class="templo__miolo">[\s\S]*?<p class="templo__teto"/)[0];
-  const pilares = [...miolo.matchAll(/<div class="templo__pilar[^"]*">\s*<h3 class="templo__titulo">([^<]+)<\/h3>\s*<p class="templo__texto">([^<]+)<\/p>\s*<\/div>/g)];
-  assert.deepEqual(pilares.map((m) => m[1]), ['Processos', 'Pessoas', 'Sistemas']);
-  const c = css();
-  for (const m of c.matchAll(/\.templo[^{]*\{[^}]*\}/g)) assert.doesNotMatch(m[0], /hyphens:\s*auto/, 'nenhuma hifenização automática nos pilares');
-  assert.match(c, /\.templo__pilar \{[^}]*hyphens: manual/);
-  for (const m of c.matchAll(/\.templo__texto \{[^}]*font-size:\s*([\d.]+)rem/g)) assert.ok(Number(m[1]) >= 0.875, `texto do pilar abaixo de 14 px (${m[1]}rem)`);
-  assert.match(c, /\.templo \{[^}]*container-type: inline-size/);
-});
-
 test('fundos BPMN só textura: fluxo denso e aberto, sem moldura, com furos atrás de texto, ilustração, botões e logos', () => {
   const c = css();
   // Topo: três furos (ilustração, botão de pausa, coluna de texto); pilares, rodapé e páginas de texto também têm furos.
-  for (const sel of ['.topo__desenho', '.templo', '.rodape', '.texto-legal', '.secao--escura']) assert.match(c, new RegExp(`${sel.replace('.', '\.')} \{[^}]*--furo-1:`), `${sel}: furo em degradê`);
+  for (const sel of ['.topo__desenho', '.rodape', '.texto-legal', '.secao--escura']) assert.match(c, new RegExp(`${sel.replace('.', '\.')} \{[^}]*--furo-1:`), `${sel}: furo em degradê`);
   assert.match(c, /\.topo__desenho \{[^}]*--furo-2:[^}]*--furo-3:/, 'topo: furo do botão e da coluna de texto');
   assert.match(c, /mask-composite: intersect, intersect, intersect/);
   assert.doesNotMatch(c, /\.topo::before|\.topo::after|fundo-bpmn|padrao-bpmn/);

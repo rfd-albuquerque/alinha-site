@@ -6,7 +6,16 @@
             {{#cada t.problema.sinais}}<li>{{.}}</li>
             {{/cada}}
           </ul>
+          {{! Citação só em texto, sem link (decisão de 02/12/2026). Revisão do advogado pendente (CLAUDE.md). }}
+          <figure class="citacao">
+            <blockquote class="citacao__trecho"><p>{{t.problema.citacao.trecho}}</p></blockquote>
+            <figcaption class="citacao__fonte">{{t.problema.citacao.rotulo_fonte}} {{t.problema.citacao.autor}}, {{t.problema.citacao.veiculo}}, <time datetime="{{t.problema.citacao.data_iso}}">{{t.problema.citacao.data}}</time>. Artigo: “{{t.problema.citacao.materia}}”</figcaption>
+          </figure>
           <p class="problema__fecho">{{t.problema.fecho}}</p>
+          <div class="chamada">
+            <a class="botao botao--primario" href="{{wa.problema}}" data-origem="problema"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>{{t.problema.botao}}</a>
+            <p class="apoio">{{t.problema.apoio}}</p>
+          </div>
         </div>
       </div>
     </section>

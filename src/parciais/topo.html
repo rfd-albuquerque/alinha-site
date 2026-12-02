@@ -6,11 +6,12 @@
           <p class="acoes">
             <a class="botao botao--primario botao--grande" href="{{wa.topo}}" data-origem="topo"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>{{t.topo.botao}}</a>
           </p>
+          <p class="apoio">{{t.topo.apoio}}</p>
         </div>
         <div class="topo__desenho entrada entrada--atraso">
           {{> desenho-topo}}
           {{! O botão nasce oculto: js/desenho-topo.js mostra quando há animação (WCAG 2.2.2). Sem JavaScript ou com menos movimento, o desenho fica parado no estado final. }}
-          <p class="topo__legenda" aria-hidden="true">{{site.slogan}}</p>
+          <p class="topo__legenda">{{site.slogan}}</p>
           <button type="button" class="desenho__pausa" data-pausar="{{t.topo.animacao_pausar}}" data-continuar="{{t.topo.animacao_retomar}}" hidden>{{t.topo.animacao_pausar}}</button>
         </div>
       </div>

@@ -7,7 +7,7 @@
   "descritivo": "Consultoria em gestão de processos, documentação, treinamento de equipes e desenvolvimento de sistemas sob medida. Da organização da operação à implantação de soluções, com acompanhamento da direção da empresa.",
 
   "url_site": "https://alinha-processos.pages.dev",
-  "indexar": true,
+  "indexar": false,
   "_indexar_leia": "false = pré-divulgação: todas as páginas pedem aos buscadores para não indexar. Mude para true só depois da revisão do advogado no aviso de privacidade (docs/publicacao-cloudflare.md).",
   "cidade": "Caruaru",
   "uf": "PE",
@@ -16,9 +16,10 @@
   "whatsapp": "5581991239087",
   "mensagens": {
     "topo": "Olá! Conheci a Alinha pelo site e gostaria de conversar sobre a organização dos processos da minha empresa.",
-    "meio": "Olá! Gostaria de entender como funciona o diagnóstico de processos e como ele pode ajudar minha empresa.",
+    "problema": "Olá! Vi no site da Alinha que me identifiquei com os problemas de processos e gostaria de contar a situação da minha empresa.",
+    "exemplo": "Olá! Vi o exemplo de fluxo no site da Alinha e gostaria de saber como ficaria na minha empresa.",
     "fixo": "Olá! Vi o site da Alinha e gostaria de saber como a consultoria de processos pode ajudar minha empresa.",
-    "final": "Olá! Gostaria de conversar sobre as necessidades da minha empresa e conhecer o trabalho da Alinha.",
+    "final": "Olá! Gostaria de marcar a primeira conversa sobre as necessidades da minha empresa com a Alinha.",
     "formulario": "Olá! Meu nome é {nome}, da empresa {empresa}. Gostaria de conversar sobre: {necessidade}"
   },
 
@@ -35,9 +36,8 @@
   ],
   "_logos_leia": "Cada item: nome, arquivo (em img/clientes/), largura e altura do arquivo em px, altura_exibicao (px na faixa) e autorizado: true. alt é opcional (padrão: \"Logotipo da <nome>\"). Logo sem autorização não entra. Para incluir ou retirar uma empresa, basta editar esta lista e rodar node scripts/gerar.mjs. Arquivos novos: gere com conteudo/logos-clientes/preparar-logos.py (fora deste repositório).",
 
-  "mostrar_sobre": false,
-  "foto_sobre": "",
-  "_foto_sobre_exemplo": "img/rafael-500.jpg (só quando a bio estiver pronta)",
+  "mostrar_sobre": true,
+  "foto_sobre": "img/rafael-500.jpg",
 
-  "data_atualizacao": "2026-12-01"
+  "data_atualizacao": "2026-12-02"
 }
