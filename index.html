@@ -51,7 +51,7 @@
   <header class="cabecalho">
     <div class="envoltorio cabecalho__linha">
       <a class="marca" href="#topo" aria-label="Alinha Processos e Sistemas, início">
-        <img class="marca__logo" src="/img/marca/alinha-horizontal-claro.svg" alt="" width="195" height="56">
+        <img class="marca__logo" src="/img/marca/alinha-horizontal-claro.svg" alt="" width="195" height="56" fetchpriority="high">
       </a>
       <nav class="menu" aria-label="Principal">
         <ul class="menu__lista">
@@ -477,7 +477,7 @@
             </div>
             <div class="campo">
               <label for="campo-necessidade">O que você gostaria de melhorar?</label>
-              <textarea id="campo-necessidade" rows="4" maxlength="500" required aria-describedby="dica-necessidade erro-necessidade"></textarea>
+              <textarea id="campo-necessidade" rows="4" maxlength="500" autocomplete="off" required aria-describedby="dica-necessidade erro-necessidade"></textarea>
               <p class="campo__dica" id="dica-necessidade">Por exemplo: organizar compras, padronizar a admissão ou automatizar rotinas.</p>
               <p class="campo__erro" id="erro-necessidade" aria-live="polite" hidden></p>
             </div>

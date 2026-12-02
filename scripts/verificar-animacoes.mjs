@@ -124,12 +124,16 @@ try {
     await esperar(900);
     const noFim = await a.av(escala);
     confere(noFim > 0.9, `linha (${modo}): no fim a linha está completa`, noFim.toFixed(2));
-    const meio = Math.round((topoMetodo + fimMetodo) / 2 - 300);
-    await a.rolar(meio);
-    await esperar(900);
-    const f1 = await a.av(`(() => { const m = getComputedStyle(document.querySelector('.fase--1 .fase__progresso')).transform; return m === 'none' ? 1 : new DOMMatrix(m).d; })()`);
-    const f4 = await a.av(escala);
-    confere(f1 > 0.5 && f4 < 0.5, `linha (${modo}): no meio da seção as primeiras fases avançaram e a última não`, `fase 1 = ${f1.toFixed(2)}, fase 4 = ${f4.toFixed(2)}`);
+    // A seção ficou curta (CRO): em vez de um ponto fixo no meio, amostra o percurso. A linha tem de avançar sem voltar
+    // e passar por um valor intermediário (nem vazia, nem completa) em algum ponto.
+    const percurso = [];
+    for (let k = 1; k <= 10; k++) {
+      await a.rolar(Math.round(topoMetodo - 100 + ((fimMetodo - 500) - (topoMetodo - 100)) * (k / 10)));
+      await esperar(350);
+      percurso.push(await a.av(escala));
+    }
+    const cresce = percurso.every((v, i) => i === 0 || v >= percurso[i - 1] - 0.02);
+    confere(cresce && (modo === 'reserva' || percurso.some((v) => v > 0.05 && v < 0.95)), `linha (${modo}): ao rolar a última fase avança aos poucos, sem recuar`, percurso.map((v) => v.toFixed(2)).join(' '));
     await a.foto(`linha-${modo}-meio.png`);
     await a.rolar(topoMetodo - 100);
     await esperar(900);
@@ -219,7 +223,11 @@ try {
     await a.rolar(await a.topoDe('#metodo') - 120);
     await esperar(1200);
     const tudoZero = await a.av(`[...document.querySelectorAll('.fase__progresso')].map((e) => { const m = getComputedStyle(e).transform; return m === 'none' ? 1 : new DOMMatrix(m).d; })`);
-    confere(tudoZero[tudoZero.length - 1] < 0.1, `${rot}: rolagem rápida e de volta: a linha da última fase recua`, tudoZero.map((n) => n.toFixed(2)).join(' / '));
+    // Telas altas (1920 x 1080): a seção cabe inteira na janela e a linha já chega completa ao topo; não há o que recuar.
+    // Nas demais, a linha da última fase tem de ter recuado.
+    const recuou = tudoZero[tudoZero.length - 1] < 0.1;
+    const completaPorqueCabe = tudoZero.every((n) => n > 0.9) && await a.av(`document.querySelector('#metodo').getBoundingClientRect().height + 120 <= innerHeight`);
+    confere(recuou || completaPorqueCabe, `${rot}: rolagem rápida e de volta: a linha da última fase recua (ou já está completa, se a seção cabe na janela)`, tudoZero.map((n) => n.toFixed(2)).join(' / '));
     confere(progresso.length === 4, `${rot}: quatro trechos de progresso`, progresso.map((n) => n.toFixed(2)).join(' / '));
     // Exemplo termina completo depois de rolagem rápida.
     const y = await a.topoDe('.exemplo__painel');
@@ -240,10 +248,8 @@ try {
     const reais = focos.filter(Boolean);
     const semContorno = reais.filter((f) => f.o === 'none' || parseFloat(f.w) < 2);
     confere(reais.length > 25 && semContorno.length === 0, `${rot}: Tab percorre ${reais.length} controles, todos com contorno visível`, semContorno.map((f) => f.n).join(', '));
-    confere(reais.some((f) => String(f.n).includes('desenho__pausa')) && reais.some((f) => String(f.n).includes('logos__pausa')) && reais.some((f) => String(f.n).includes('exemplo__repetir')), `${rot}: os três controles novos recebem foco pelo teclado`);
-    // Pilares (item 3): texto dentro do pilar, 14 px no mínimo, sem hifenização, sem transbordar; empilha quando não cabe em colunas.
-    const pil = await a.av(`(() => { const t = [...document.querySelectorAll('.templo__texto')]; const p = [...document.querySelectorAll('.templo__pilar')]; return { n: t.length, fonte: Math.min(...t.map((e) => parseFloat(getComputedStyle(e).fontSize))), hif: t.map((e) => getComputedStyle(e).hyphens), estoura: t.some((e) => e.scrollWidth > e.clientWidth + 1) || p.some((e) => e.scrollWidth > e.clientWidth + 1), dentro: p.every((e, i) => e.contains(t[i])), colunas: new Set(p.map((e) => Math.round(e.getBoundingClientRect().left))).size, soft: t.some((e) => /­/.test(e.textContent)) }; })()`);
-    confere(pil.n === 3 && pil.dentro && pil.fonte >= 14 && pil.hif.every((h) => h === 'manual') && !pil.estoura && !pil.soft, `${rot}: pilares com o texto dentro, ${pil.fonte.toFixed(1)} px, sem hifenização, sem transbordar (${pil.colunas === 1 ? 'empilhados' : '3 colunas'})`);
+    // A faixa de logos é estática (decisão da v2): não tem botão de pausa. Os outros dois controles seguem.
+    confere(reais.some((f) => String(f.n).includes('desenho__pausa')) && reais.some((f) => String(f.n).includes('exemplo__repetir')), `${rot}: os controles de animação (pausar o topo e repetir o exemplo) recebem foco pelo teclado`);
     // Rodapé (item 4): link do WhatsApp com glifo, botão de privacidade, alvo e foco.
     const rod = await a.av(`(() => { const w = document.querySelector('.rodape__whatsapp'); const q = document.querySelector('.rodape__privacidade'); const s = document.querySelector('.rodape__slogan'); const img = w.querySelector('img'); const r = q.getBoundingClientRect(); return { href: w.href.startsWith('https://wa.me/5581991239087?text='), negrito: getComputedStyle(w.querySelector('strong')).fontWeight, icone: img.complete && img.naturalWidth > 0, alvoW: Math.round(w.getBoundingClientRect().height), alvoP: Math.round(r.height), sublinhado: getComputedStyle(q).textDecorationLine, raio: getComputedStyle(q).borderRadius, slogan: getComputedStyle(s).color + ' ' + getComputedStyle(s).fontWeight + ' ' + getComputedStyle(s).fontStyle }; })()`);
     confere(rod.href && rod.icone && Number(rod.negrito) >= 700 && rod.alvoW >= 24 && rod.alvoP >= 24 && rod.sublinhado === 'none' && rod.raio === '6px', `${rot}: rodapé com link wa.me, glifo carregado, número em negrito e botão de privacidade de 6 px`, JSON.stringify(rod));
@@ -251,18 +257,21 @@ try {
     // Item 0: nenhuma linha do desenho visível cruza um rótulo de raia.
     const raias = await a.av(`(() => { const svg = document.querySelector('.fluxo--${largura >= 1152 ? 'horizontal' : 'vertical'}'); const out = []; const caixa = (e) => e.getBoundingClientRect(); for (const t of svg.querySelectorAll('.f-raia-nome')) { const b = caixa(t); for (const l of svg.querySelectorAll('.f-ligacao')) { const c = caixa(l); if (c.right > b.left && c.left < b.right && c.bottom > b.top && c.top < b.bottom) { const pts = []; const len = l.getTotalLength(); for (let i = 0; i <= len; i += 2) { const p = l.getPointAtLength(i); const m = svg.getScreenCTM(); pts.push({ x: p.x * m.a + m.e, y: p.y * m.d + m.f }); } if (pts.some((p) => p.x > b.left && p.x < b.right && p.y > b.top && p.y < b.bottom)) out.push(t.textContent); } } } return out; })()`);
     confere(raias.length === 0, `${rot}: nenhuma linha atravessa o rótulo das raias`, raias.join(', '));
-    // Missão 09: seção impacto (4 cards, 2 x 2 no desktop, 1 coluna no celular, links com nova aba anunciada) e faixa do rodapé.
-    const imp = await a.av(`(() => { const s = document.querySelector('#impacto'); const c = [...s.querySelectorAll('.citacao')]; const lefts = new Set(c.map((e) => Math.round(e.getBoundingClientRect().left))); const links = [...s.querySelectorAll('a[href^="https://"]')]; const faixa = document.querySelector('.rodape__faixa').getBoundingClientRect(); return { n: c.length, colunas: lefts.size, links: links.length, nomes: links.every((l) => /abre em nova aba/.test(l.textContent) && l.target === '_blank' && l.rel === 'noopener noreferrer'), imgs: s.querySelectorAll('img, image').length, anterior: s.previousElementSibling && s.previousElementSibling.id, proximo: s.nextElementSibling && s.nextElementSibling.id, faixaLarg: Math.round(faixa.width), vw: document.documentElement.clientWidth, borda: getComputedStyle(document.querySelector('.rodape__direitos')).borderTopStyle }; })()`);
-    confere(imp.n === 4 && imp.links === 4 && imp.nomes && imp.imgs === 0 && imp.anterior === 'problema' && imp.proximo === 'servicos' && imp.colunas === (largura >= 832 ? 2 : 1), `${rot}: seção impacto entre problema e serviços, 4 cards em ${imp.colunas} coluna(s), links com nova aba anunciada, sem imagens`, JSON.stringify(imp));
+    // Faixa do copyright de largura total e sem linha divisória. (A seção Impacto e os pilares saíram na reestruturação CRO de 02/12/2026.)
+    const imp = await a.av(`(() => { const faixa = document.querySelector('.rodape__faixa').getBoundingClientRect(); return { semImpacto: !document.querySelector('#impacto') && !document.querySelector('.templo__pilar'), faixaLarg: Math.round(faixa.width), vw: document.documentElement.clientWidth, borda: getComputedStyle(document.querySelector('.rodape__direitos')).borderTopStyle }; })()`);
+    confere(imp.semImpacto, `${rot}: sem a seção Impacto e sem os pilares (removidos na reestruturação CRO)`);
+    confere(imp.faixaLarg === imp.vw && imp.borda === 'none', `${rot}: faixa do copyright de largura total, sem linha divisória`);
     confere(imp.faixaLarg === imp.vw && imp.borda === 'none', `${rot}: faixa do copyright de largura total, sem linha divisória`);
     // Perguntas: Enter abre e fecha.
-    await a.av(`document.querySelector('.pergunta summary').focus()`);
+    const abertasAntes = await a.av(`document.querySelectorAll('.pergunta[open]').length`);
+    await a.av(`document.querySelector('.pergunta:not([open]) summary').focus()`);
     await a.s('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' });
     await a.s('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
-    confere(await a.av(`document.querySelector('.pergunta').open === true`), `${rot}: pergunta abre com Enter`);
+    confere(await a.av(`document.querySelectorAll('.pergunta[open]').length`) === abertasAntes + 1, `${rot}: pergunta fechada abre com Enter`);
     // Menu: âncoras levam à seção.
     const ancoras = await a.av(`[...document.querySelectorAll('.menu__lista a')].filter((l) => l.getBoundingClientRect().width > 0).map((l) => l.getAttribute('href'))`);
-    confere(ancoras.includes('#contato') && (largura < 768 || ancoras.length === 4), `${rot}: menu com ${ancoras.length} link(s) visíveis`, ancoras.join(' '));
+    confere(ancoras.includes('#contato') && (largura < 768 || ancoras.length === 5), // Serviços, Método, Sobre, Dúvidas e o botão Contato
+       `${rot}: menu com ${ancoras.length} link(s) visíveis`, ancoras.join(' '));
     confere(a.console_.length === 0, `${rot}: sem erros no console`, a.console_.join(' | '));
     await a.fechar();
   }

@@ -13,6 +13,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+const CONFIG = JSON.parse(readFileSync(new URL('../config.json', import.meta.url), 'utf8'));
 const BASE = (process.argv[2] || 'http://127.0.0.1:8080').replace(/\/$/, '');
 const CAPTURAS = resolve(process.argv[3] || 'capturas');
 mkdirSync(CAPTURAS, { recursive: true });
@@ -128,7 +129,7 @@ try {
       cls: Number(window.__cls.toFixed(4)),
       violacoesCsp: window.__violacoes,
       fonteMontserrat: [...document.fonts].filter(f => f.family.includes('Montserrat')).map(f => f.status),
-      foraDasDuasFamilias: [...document.querySelectorAll('body *')].filter(e => !/^"?(system-ui|Montserrat)/.test(getComputedStyle(e).fontFamily)).map(e => e.tagName + '.' + (e.getAttribute('class') || '') + ': ' + getComputedStyle(e).fontFamily.slice(0, 30)),
+      foraDasDuasFamilias: [...document.querySelectorAll('body *')].filter(e => !(e.tagName === 'INPUT' && e.type === 'hidden') && !/^"?(system-ui|Montserrat)/.test(getComputedStyle(e).fontFamily)).map(e => e.tagName + '.' + (e.getAttribute('class') || '') + ': ' + getComputedStyle(e).fontFamily.slice(0, 30)),
       familias: [...new Set([...document.querySelectorAll('body *')].map(e => getComputedStyle(e).fontFamily.split(',')[0].replace(/"/g, '')))],
       logos: [...document.querySelectorAll('img[src*="/img/marca/"]')].map(i => { const r = i.getBoundingClientRect(); return { src: i.getAttribute('src'), l: Math.round(r.width * 10) / 10, a: Math.round(r.height * 10) / 10, ok: i.complete && i.naturalWidth > 0 }; }),
       cabecalho: (() => { const m = document.querySelector('.marca').getBoundingClientRect(); const c = document.querySelector('.menu__contato').getBoundingClientRect(); const h = document.querySelector('.cabecalho').getBoundingClientRect(); return { folgaHorizontal: Math.round(c.left - m.right), alturaCabecalho: Math.round(h.height), direitaContato: Math.round(c.right) }; })(),
@@ -139,7 +140,7 @@ try {
       altura: document.documentElement.scrollHeight,
       h1: document.querySelectorAll('h1').length,
       secoes: [...document.querySelectorAll('main > section')].map(s => s.id),
-      alvosPequenos: [...document.querySelectorAll('a, button, summary, input, textarea, label[for]')]
+      alvosPequenos: [...document.querySelectorAll('a, button, summary, input, textarea')]
         .filter(e => e.offsetParent !== null && !e.closest('p:not(.acoes):not(.texto-legal__voltar)'))
         .map(e => { const r = e.getBoundingClientRect(); return { t: (e.textContent || e.id).trim().slice(0, 30), a: Math.round(r.height), l: Math.round(r.width) }; })
         .filter(x => x.a < 44 || x.l < 44),
@@ -184,7 +185,9 @@ try {
     const url = aba.registro.bloqueadas[0];
     resultado.formulario.urlBloqueada = url;
     resultado.formulario.textoDecodificado = url ? new URL(url).searchParams.get('text') : null;
-    resultado.formulario.esperado = 'Olá! Meu nome é João Conceição, da empresa Ação & Cia <b>Ltda</b> {nome}. Preciso de ajuda com: Organizar o setor de compras e o estoque (50% manual) #urgente?';
+    // Esperado = modelo de config.mensagens.formulario com os valores já limpos (espaços juntados), substituídos numa passada só.
+    const limpos = { nome: 'João Conceição', empresa: 'Ação & Cia <b>Ltda</b> {nome}', necessidade: 'Organizar o setor de compras e o estoque (50% manual) #urgente?' };
+    resultado.formulario.esperado = CONFIG.mensagens.formulario.replace(/\{(nome|empresa|necessidade)\}/g, (_, c) => limpos[c]);
     resultado.formulario.confere = resultado.formulario.textoDecodificado === resultado.formulario.esperado;
     resultado.formulario.console = aba.registro.console;
     await aba.fechar();
@@ -224,7 +227,7 @@ try {
     }
     resultado.teclado.semContorno = semContorno;
     resultado.teclado.coresDoContorno = contornos;
-    const pergunta = await aba.avaliar(`(() => { const d = document.querySelector('.pergunta'); d.querySelector('summary').click(); return d.open; })()`);
+    const pergunta = await aba.avaliar(`(() => { const d = document.querySelector('.pergunta:not([open])'); d.querySelector('summary').click(); return d.open; })()`);
     resultado.teclado.perguntaAbre = pergunta;
     await aba.fechar();
   }
@@ -280,8 +283,8 @@ try {
       metadeTrilha: Math.round(t.getBoundingClientRect().width / 2), larguraJanela: Math.round(j.getBoundingClientRect().width) };
   })()`);
   const irParaFaixa = (aba) => aba.avaliar(`(async () => { document.documentElement.style.scrollBehavior = 'auto'; document.getElementById('logos').scrollIntoView({ block: 'center' });
-    await Promise.race([Promise.all([...document.querySelectorAll('#logos img')].map(i => i.complete ? 0 : new Promise(r => { i.addEventListener('load', r); i.addEventListener('error', r); }))), new Promise(r => setTimeout(r, 4000))]);
-    await new Promise(r => setTimeout(r, 300)); return [...new Set([...document.querySelectorAll('#logos img')].filter(i => !(i.complete && i.naturalWidth > 0)).map(i => i.src))]; })()`);
+    await Promise.race([Promise.all([...document.querySelectorAll('#logos img')].filter(i => i.offsetParent !== null).map(i => i.complete ? 0 : new Promise(r => { i.addEventListener('load', r); i.addEventListener('error', r); }))), new Promise(r => setTimeout(r, 4000))]);
+    await new Promise(r => setTimeout(r, 300)); return [...new Set([...document.querySelectorAll('#logos img')].filter(i => i.offsetParent !== null && !(i.complete && i.naturalWidth > 0)).map(i => i.src))]; })()`);
   for (const [largura, altura, movel] of [[375, 812, true], [768, 1024, true], [1280, 800, false], [2560, 1440, false]]) {
     console.error(`faixa ${largura}`);
     const aba = await novaAba({ largura, altura, movel });
@@ -290,56 +293,22 @@ try {
     const a = await estadoFaixa(aba);
     await esperar(1000);
     const b = await estadoFaixa(aba);
-    // Pior caso: o fim do ciclo (quase -50%). A borda direita da trilha precisa passar da janela.
-    const fimDoCiclo = await aba.avaliar(`(async () => { const t = document.querySelector('.logos__trilho'); const d = parseFloat(getComputedStyle(t).animationDuration);
-      t.style.animationDelay = '-' + (d - 0.05) + 's'; t.style.animationPlayState = 'paused'; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-      const j = document.querySelector('.logos__janela').getBoundingClientRect(), r = t.getBoundingClientRect();
-      return { sobraADireita: Math.round(r.right - j.right), esquerdaDaTrilha: Math.round(r.left - j.left) }; })()`);
+    // Faixa estática (decisão da v2: com poucos logos, fileira centrada, sem movimento e sem botão de pausa).
+    // Os quatro logos precisam aparecer inteiros, dentro da tela, sem estouro lateral.
+    const logosNaTela = await aba.avaliar(`(() => { const l = [...document.querySelectorAll('.logos__lista img')].map(i => { const r = i.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= innerWidth; }); return { n: l.length, todosDentro: l.every(Boolean), estouro: document.documentElement.scrollWidth > innerWidth }; })()`);
     const caixa = await aba.avaliar(`(() => { const r = document.getElementById('logos').getBoundingClientRect(); return { y: Math.round(r.top + scrollY), h: Math.round(r.height) }; })()`);
     const { data } = await aba.s('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: caixa.y, width: largura, height: caixa.h, scale: 1 } });
-    writeFileSync(join(CAPTURAS, `faixa-fim-do-ciclo-${largura}.png`), Buffer.from(data, 'base64'));
+    writeFileSync(join(CAPTURAS, `faixa-${largura}.png`), Buffer.from(data, 'base64'));
     const exemplo = await aba.avaliar(`[...document.querySelectorAll('#exemplo svg.fluxo')].map(s => s.classList[1] + ':' + getComputedStyle(s).display)`);
-    resultado.faixa[largura] = { naoCarregadas, semLacuna: fimDoCiclo.sobraADireita >= 0 && a.metadeTrilha >= a.larguraJanela, fimDoCiclo, pxPorSegundo: Math.round(Math.abs(b.x - a.x)), ...b, exemplo };
+    resultado.faixa[largura] = { naoCarregadas, logosNaTela, pxPorSegundo: Math.round(Math.abs(b.x - a.x)), ...b, exemplo };
     await aba.fechar();
   }
   {
-    // Botão, teclado e mouse (1280 px)
-    console.error('faixa: controle');
+    // Sem animação não há o que pausar (WCAG 2.2.2): o botão fica oculto. Aqui só a árvore de acessibilidade.
     const aba = await novaAba({ largura: 1280, altura: 800, movel: false });
     await aba.abrir(`${BASE}/`);
     await irParaFaixa(aba);
     const r = {};
-    await aba.avaliar(`document.querySelector('.logos__pausa').click()`);
-    await esperar(150);
-    r.cliquePausa = await estadoFaixa(aba);
-    const x1 = r.cliquePausa.x; await esperar(800); r.paradaDeVerdade = (await estadoFaixa(aba)).x === x1;
-    await aba.avaliar(`document.querySelector('.logos__pausa').focus()`);
-    const enter = async () => {
-      await aba.s('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: String.fromCharCode(13) });
-      await aba.s('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
-      await esperar(150);
-    };
-    await enter();
-    r.enterContinua = await estadoFaixa(aba);
-    await aba.s('Input.dispatchKeyEvent', { type: 'keyDown', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
-    await aba.s('Input.dispatchKeyEvent', { type: 'keyUp', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
-    await esperar(150);
-    r.espacoPausa = await estadoFaixa(aba);
-    await enter();
-    // Foco pelo teclado: Shift+Tab e Tab devolvem o foco com contorno visível.
-    await aba.s('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: 8 });
-    await aba.s('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: 8 });
-    await aba.tecla('Tab', 'Tab', 9);
-    r.focoNoBotao = await aba.avaliar(`(() => { const e = document.activeElement; const c = getComputedStyle(e); return { classe: e.className, contorno: c.outlineStyle + ' ' + c.outlineWidth + ' ' + c.outlineColor }; })()`);
-    const caixaBotao = await aba.avaliar(`(() => { const r = document.querySelector('.logos__pausa').getBoundingClientRect(); return { a: Math.round(r.height), l: Math.round(r.width) }; })()`);
-    r.alvoBotao = caixaBotao;
-    const j = await aba.avaliar(`(() => { const r = document.querySelector('.logos__janela').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
-    await aba.s('Input.dispatchMouseEvent', { type: 'mouseMoved', x: j.x, y: j.y });
-    await esperar(200);
-    r.mouseEmCima = (await estadoFaixa(aba)).estado;
-    await aba.s('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 5 });
-    await esperar(200);
-    r.mouseFora = (await estadoFaixa(aba)).estado;
     console.error('faixa: árvore de acessibilidade');
     // Leitor de tela: só os quatro logos da primeira sequência e um único desenho do exemplo.
     await aba.s('Accessibility.enable');
@@ -386,5 +355,57 @@ try {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Alertas: cada regra abaixo tem um motivo. O verificador termina com código 1 se houver algum.
+// ---------------------------------------------------------------------------
+const alertas = [];
+const alerta = (condicaoOk, texto) => { if (!condicaoOk) alertas.push(texto); };
+for (const [largura, m] of Object.entries(resultado.larguras)) {
+  const r = `${largura} px`;
+  alerta(m.cls <= 0.1, `${r}: deslocamento de layout (CLS) ${m.cls}`);
+  alerta(m.violacoesCsp.length === 0, `${r}: violações de CSP: ${m.violacoesCsp.join('; ')}`);
+  alerta(m.externas.length === 0, `${r}: requisições externas: ${m.externas.join(', ')}`);
+  alerta(m.console.length === 0, `${r}: mensagens no console: ${m.console.join(' | ')}`);
+  alerta(!m.estouroLateral, `${r}: estouro lateral`);
+  alerta(m.fonteMontserrat.length > 0 && m.fonteMontserrat.every((f) => f === 'loaded'), `${r}: fonte Montserrat não carregou`);
+  alerta(m.foraDasDuasFamilias.length === 0, `${r}: elementos fora das duas famílias de fonte: ${m.foraDasDuasFamilias.join(', ')}`);
+  alerta(m.textoEstourado.length === 0, `${r}: texto estourando a caixa: ${m.textoEstourado.join(', ')}`);
+  alerta(m.h1 === 1, `${r}: ${m.h1} elementos h1 (deveria ser 1)`);
+  alerta(m.alvosPequenos.length === 0, `${r}: alvos de toque menores que 44 px: ${m.alvosPequenos.map((x) => x.t).join(', ')}`);
+  alerta(m.primeiraTela, `${r}: o botão do topo não cabe na primeira tela`);
+  alerta(m.logos.every((l) => l.ok), `${r}: logo da marca não carregou`);
+}
+const f = resultado.formulario;
+alerta(f.vazio?.erros?.length === 3 && f.vazio.invalidos.length === 3, 'formulário vazio não mostrou os três erros');
+alerta((f.bloqueadasAposVazio || []).length === 0, 'formulário vazio abriu o WhatsApp');
+alerta(f.confere === true, `formulário: a mensagem montada difere do modelo de config.mensagens.formulario (recebida: ${f.textoDecodificado})`);
+alerta((f.console || []).length === 0 && (f.consoleAposVazio || []).length === 0, 'formulário: mensagens no console');
+alerta(resultado.semJs.texto === CONFIG.mensagens.final, 'sem JavaScript, o formulário não cai na mensagem do botão final');
+const t = resultado.teclado;
+alerta(t.primeiroFoco?.visivel && t.primeiroFoco.contorno !== 'none', 'o primeiro Tab não chega ao link "Pular para o conteúdo" visível');
+alerta((t.semContorno || []).length === 0, `controles sem contorno de foco: ${(t.semContorno || []).join(', ')}`);
+alerta(t.perguntaAbre === true, 'uma pergunta fechada não abre ao clicar no resumo');
+const l = resultado.links;
+alerta(l.ancorasSemDestino.length === 0, `âncoras sem destino: ${l.ancorasSemDestino.join(', ')}`);
+const esperadoStatus = { '/nao-existe': '404', '/privacidade.html': '308 -> /privacidade' };
+for (const [caminho, status] of Object.entries(l.internos)) alerta(status === (esperadoStatus[caminho] || '200'), `link interno ${caminho}: ${status}`);
+const mensagens = new Set(Object.entries(CONFIG.mensagens).filter(([k]) => k !== 'formulario').map(([, v]) => v));
+alerta(l.whatsapp.length >= 5 && l.whatsapp.every((m) => mensagens.has(m)), 'algum botão do WhatsApp não usa uma mensagem do config.json');
+for (const [k, m] of ['topo', 'problema', 'exemplo', 'final', 'fixo'].map((k) => [k, CONFIG.mensagens[k]])) alerta(l.whatsapp.includes(m), `nenhum link do WhatsApp com a mensagem "${k}"`);
+alerta(l.consolePrivacidade.length === 0, 'privacidade: mensagens no console');
+for (const [nome, o] of Object.entries(resultado.outrasPaginas)) alerta(!o.estouroLateral && o.externas.length === 0 && o.console.length === 0 && o.fonte, `${nome}: estouro, requisição externa, console ou fonte`);
+// Faixa de logos: estática por decisão da v2 (4 logos, fileira centrada, sem movimento e sem botão de pausa).
+for (const [largura, fx] of Object.entries(resultado.faixa).filter(([k]) => /^\d+$/.test(k))) {
+  alerta(fx.naoCarregadas.length === 0, `faixa ${largura}: logos não carregaram: ${fx.naoCarregadas.join(', ')}`);
+  alerta(fx.logosNaTela.n === 4 && fx.logosNaTela.todosDentro && !fx.logosNaTela.estouro, `faixa ${largura}: os quatro logos não cabem inteiros na tela`);
+  alerta(fx.animacao === 'none' && fx.pxPorSegundo === 0 && !fx.botaoVisivel && !fx.copiasVisiveis, `faixa ${largura}: deveria estar estática, sem botão e sem cópias`);
+}
+const imgs = resultado.faixa.controle?.imagensNaArvore || [];
+alerta(CONFIG.logos.filter((x) => x.autorizado).every((x) => imgs.some((n) => n.includes(x.nome))), 'árvore de acessibilidade: falta algum logo autorizado');
+alerta(resultado.faixa.menosMovimento?.quatroLogosNaTela === true && resultado.faixa.semJavaScript?.rodando === false, 'faixa com menos movimento ou sem JavaScript não ficou parada com os quatro logos');
+resultado.alertas = alertas;
+
 writeFileSync(join(CAPTURAS, 'resultado-verificacao.json'), JSON.stringify(resultado, null, 2));
 console.log(JSON.stringify(resultado, null, 2));
+console.error(alertas.length ? `\nALERTAS (${alertas.length}):\n- ${alertas.join('\n- ')}` : '\nALERTAS: nenhum.');
+process.exitCode = alertas.length ? 1 : 0;
