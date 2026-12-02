@@ -1,7 +1,7 @@
 <section id="sobre" class="secao sobre" aria-labelledby="sobre-titulo">
       <div class="envoltorio sobre__grade">
-        {{! [CONFIRMAR] foto: a atual é img/rafael-500.jpg (copiada de conteudo/foto-perfil-500.jpg); trocar por foto profissional quando houver, mantendo o caminho e 500 x 500 px. }}
-        {{#se tem_foto_sobre}}<img class="sobre__foto" src="/{{site.foto_sobre}}" alt="{{t.sobre.foto_alt}}" width="500" height="500" loading="lazy" decoding="async">{{/se}}
+        {{! [CONFIRMAR] foto: foto profissional tratada, em produção pelo Rafael. Para ativar, preencher sobre.foto no config.json (retrato 4:5, mínimo 800 x 1000 px, webp). Vazio = só texto. }}
+        {{#se tem_foto_sobre}}<img class="sobre__foto" src="/{{site.sobre.foto}}" alt="{{t.sobre.foto_alt}}" width="800" height="1000" loading="lazy" decoding="async">{{/se}}
         <div class="sobre__texto">
           {{! [CONFIRMAR] bio: formação, tempo de atuação, setores e sistemas entregues só entram com dados confirmados pelo Rafael (docs/pendencias-cro.md). }}
           <h2 id="sobre-titulo">{{t.sobre.titulo}}</h2>

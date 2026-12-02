@@ -153,8 +153,7 @@
     "foto_alt": "Rafael Albuquerque",
     "paragrafos": [
       "Sou Rafael Albuquerque, consultor empresarial e gestor de processos em Caruaru-PE. Atendo empresas de qualquer porte.",
-      "Meu trabalho junta o que costuma ficar separado: desenhar o processo e desenvolver o sistema que o executa. Os POPs já explicam como usar o sistema, e a empresa deixa de depender de papel, planilha e da memória das pessoas.",
-      "Já trabalhei com Grupo N9, A Fórmula Caruaru, AutoVip Associação e Caruá Auto Center."
+      "Meu trabalho junta o que costuma ficar separado: desenhar o processo e desenvolver o sistema que o executa. Os POPs já explicam como usar o sistema, e a empresa deixa de depender de papel, planilha e da memória das pessoas."
     ]
   },
   "perguntas": {
@@ -229,7 +228,7 @@
     "Prazo típico de um projeto (hoje: 'varia com o porte e o que será implantado').",
     "Compromisso/saída: condições contratuais e o que acontece se a empresa não quiser avançar (hoje: só a validação por fase, que já estava no método).",
     "Sobre: formação, tempo de atuação, setores e sistemas entregues. Hoje só há fatos do CLAUDE.md e dos logos autorizados.",
-    "Sobre: foto. A foto atual é a de conteudo/foto-perfil-500.jpg (autoportrait casual); trocar por foto profissional quando houver.",
+    "Sobre: foto profissional tratada (retrato 4:5, mínimo 800 x 1000 px, webp), em produção pelo Rafael; ao chegar, preencher sobre.foto no config.json.",
     "'Já trabalhei com' + 4 empresas: confirmar que a autorização dos logos cobre a citação do nome no texto."
   ]
 }

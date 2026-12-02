@@ -57,7 +57,7 @@ Mude para `true` somente depois da revisão jurídica do aviso de privacidade. D
 ### Ligar seções ocultas
 
 - **Faixa de logos** (ligada): a lista fica em `config.json` (`logos`), com `nome`, `arquivo` (em `img/clientes/`), `largura` e `altura` do arquivo, `altura_exibicao` e `"autorizado": true`; `alt` é opcional (padrão "Logotipo da <nome>"). Para incluir ou retirar uma empresa, edite só a lista e rode o gerador: ele calcula quantas cópias cobrem telas de até 2560 px. As versões do site saem de `conteudo/logos-clientes/preparar-logos.py`, no repositório privado (recorte, WebP sem perda, sem metadados). Logo sem autorização não entra; se uma empresa pedir a retirada, remova no mesmo dia. `mostrar_logos: false` esconde a faixa.
-- **Sobre mim**: escreva a bio em `src/textos.json` (`sobre.paragrafos`), coloque a foto em `img/` e indique o caminho em `foto_sobre`, depois mude `mostrar_sobre` para `true`.
+- **Sobre mim**: escreva a bio em `src/textos.json` (`sobre.paragrafos`), para a foto, ponha o arquivo em `img/` (retrato 4:5, mínimo 800 x 1000 px, webp) e indique o caminho em `sobre.foto` do `config.json`; vazio, a seção aparece só com texto. `mostrar_sobre` liga ou desliga a seção.
 - **Rodapé**: `razao_social`, `cnpj` e `email` só aparecem quando preenchidos.
 
 ### Trocar o nome e a identidade

@@ -211,12 +211,26 @@ test('regimentos e minutas: cartão curto e aviso completo no FAQ', () => {
 test('seção Sobre só aparece com a flag e a bio preenchida; a foto só com o caminho configurado', () => {
   assert.doesNotMatch(gerar((c) => { c.mostrar_sobre = false; })['index.html'], /id="sobre"/);
   assert.doesNotMatch(gerar((c) => { c.mostrar_sobre = true; }, (t) => { t.sobre.paragrafos = []; })['index.html'], /id="sobre"/);
-  const html = gerar((c) => { c.mostrar_sobre = true; c.foto_sobre = ''; }, (t) => { t.sobre.paragrafos = ['Texto da bio.']; })['index.html'];
+  const html = gerar((c) => { c.mostrar_sobre = true; c.sobre = { foto: '' }; }, (t) => { t.sobre.paragrafos = ['Texto da bio.']; })['index.html'];
   assert.match(html, /id="sobre"/);
   assert.doesNotMatch(html, /sobre__foto/);
-  const completa = gerar()['index.html'];
-  assert.match(completa, /<img class="sobre__foto" src="\/img\/rafael-500\.jpg" alt="Rafael Albuquerque" width="500" height="500"/);
-  assert.ok(existsSync(join(RAIZ, 'img/rafael-500.jpg')), 'foto referenciada existe');
+  // Padrão do projeto: foto vazia, seção só com texto.
+  const padrao = gerar()['index.html'];
+  assert.match(padrao, /id="sobre"/);
+  assert.doesNotMatch(padrao, /sobre__foto|rafael-500/);
+  assert.equal(JSON.parse(readFileSync(join(RAIZ, 'config.json'), 'utf8')).sobre.foto, '');
+  // Com o campo preenchido (e o arquivo existindo), a foto 4:5 entra ao lado do texto.
+  const comFoto = gerar((c) => { c.sobre = { foto: 'img/clientes/grupo-n9.webp' }; })['index.html'];
+  assert.match(comFoto, /<img class="sobre__foto" src="\/img\/clientes\/grupo-n9\.webp" alt="Rafael Albuquerque" width="800" height="1000"/);
+  // Campo apontando para arquivo inexistente ou fora da pasta do site: erro claro.
+  assert.throws(() => gerar((c) => { c.sobre = { foto: 'img/nao-existe.webp' }; }), /não existe/);
+  assert.throws(() => gerar((c) => { c.sobre = { foto: '../foto.webp' }; }), /sobre\.foto/);
+});
+
+test('o Sobre não repete os nomes das empresas da faixa de logos', () => {
+  const html = gerar()['index.html'];
+  const sobre = html.match(/<section id="sobre"[\s\S]*?<\/section>/)[0];
+  assert.doesNotMatch(sobre, /Grupo N9|Fórmula Caruaru|AutoVip|Caruá Auto Center|Já trabalhei com/);
 });
 
 test('rodapé mostra razão social, CNPJ e e-mail só quando preenchidos, com escape de HTML', () => {

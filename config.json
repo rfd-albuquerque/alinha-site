@@ -37,7 +37,8 @@
   "_logos_leia": "Cada item: nome, arquivo (em img/clientes/), largura e altura do arquivo em px, altura_exibicao (px na faixa) e autorizado: true. alt é opcional (padrão: \"Logotipo da <nome>\"). Logo sem autorização não entra. Para incluir ou retirar uma empresa, basta editar esta lista e rodar node scripts/gerar.mjs. Arquivos novos: gere com conteudo/logos-clientes/preparar-logos.py (fora deste repositório).",
 
   "mostrar_sobre": true,
-  "foto_sobre": "img/rafael-500.jpg",
+  "sobre": { "foto": "" },
+  "_sobre_leia": "sobre.foto: caminho da foto dentro desta pasta (ex.: img/foto-rafael.webp). Vazio = a seção Sobre aparece só com texto. Formato ideal: retrato 4:5, mínimo 800 x 1000 px, webp. O arquivo precisa existir, senão o gerador acusa erro.",
 
   "data_atualizacao": "2026-12-01"
 }

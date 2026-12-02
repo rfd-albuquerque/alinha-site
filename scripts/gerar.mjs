@@ -169,6 +169,8 @@ export function validarConfig(config) {
     }
     if (l.alt !== undefined && (typeof l.alt !== 'string' || !l.alt.trim())) erros.push(`${onde}.alt, quando existe, não pode ficar vazio`);
   });
+  const foto = config.sobre?.foto;
+  if (foto !== undefined && foto !== '' && !/^(?!\/)[a-z0-9._\/-]+\.(webp|jpg|jpeg|png|avif)$/i.test(foto)) erros.push('config.sobre.foto deve ser um caminho dentro da pasta do site, como img/foto-rafael.webp (ou vazio)');
   if (typeof config.indexar !== 'boolean') erros.push('config.indexar deve ser true ou false, sem aspas');
   if (erros.length) throw new Error('Configuração inválida:\n- ' + erros.join('\n- '));
 }
@@ -244,7 +246,7 @@ export function montarDados(config, textos, versoes = {}) {
       mostrar_logos: mostrarLogos,
       faixa: montarFaixa(logosAutorizados),
       mostrar_sobre: mostrarSobre,
-      tem_foto_sobre: Boolean(config.foto_sobre),
+      tem_foto_sobre: Boolean(config.sobre?.foto),
       jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
       v: versoes,
     },
@@ -278,6 +280,7 @@ export function gerarSite({ raiz = RAIZ, config, textos } = {}) {
   }
 
   const { dados, avisos } = montarDados(config, textos, versoes);
+  if (config.sobre?.foto && !existsSync(join(raiz, config.sobre.foto))) throw new Error(`config.sobre.foto aponta para ${config.sobre.foto}, mas o arquivo não existe em site/.`);
   const cacheParciais = new Map();
   const parcial = (nome) => {
     if (!/^[a-z0-9-]+$/.test(nome)) throw new Error(`Nome de parcial inválido: ${nome}`);
