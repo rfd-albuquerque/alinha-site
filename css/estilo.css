@@ -438,35 +438,31 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .diferencial__texto p { color: var(--cor-sobre-escuro-suave); font-size: 1.15rem; }
 /* Pilares: a descrição fica dentro de cada pilar. Em colunas só quando cabem com 14 px, sem hifenização
    ("responsabilidades" não parte); abaixo disso os pilares se empilham, com o teto em cima e a base embaixo. */
+.diferencial h2 { font-size: clamp(1.9rem, 1.25rem + 2.9vw, 3.15rem); line-height: 1.12; }
+/* v2: três entradas (processos, pessoas, sistemas) convergem num gateway e chegam ao resultado em Sol, como no logo.
+   Mesmo desenho do celular à tela larga: uma coluna de tarefas ligada por um trilho à esquerda. */
 .templo { max-width: 36rem; width: 100%; margin-inline: auto; container-type: inline-size; }
-.templo__miolo { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0.6rem; }
-.templo__teto {
-  margin: 0 -0.4rem 0.2rem; max-width: none;
-  padding: 2.6rem 1rem 0.8rem;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  background: var(--cor-sol); color: var(--cor-marca);
-  font-family: var(--fonte-titulo); font-size: 1.1rem; font-weight: 700; text-align: center;
-}
+.templo__miolo { --trilho-x: 0.95rem; --trilho-cor: color-mix(in srgb, var(--cor-sobre-escuro-suave) 60%, transparent); position: relative; display: grid; row-gap: 0.9rem; padding-left: 2.9rem; }
+.templo__miolo::before { content: ""; position: absolute; left: calc(var(--trilho-x) - 1px); top: 2rem; bottom: 1.7rem; width: 2px; background: var(--trilho-cor); }
 .templo__pilar {
-  min-width: 0; padding: 1.1rem 1.25rem 1.5rem;
-  border-top: 0.55rem solid var(--cor-sobre-escuro);
-  background: var(--cor-escuro-2);
-  box-shadow: inset 3px 0 0 var(--cor-linha-escura), inset -3px 0 0 var(--cor-linha-escura);
-  text-align: center; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; word-break: normal;
+  position: relative; min-width: 0; padding: 1.05rem 1.25rem 1.2rem; border-radius: var(--raio-cartao);
+  background: var(--cor-escuro-2); box-shadow: inset 0 0 0 1px var(--cor-linha-escura), 0 14px 26px -20px var(--cor-escuro-fundo);
+  text-align: left; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; word-break: normal;
 }
-.templo__titulo { margin: 0 0 0.6rem; color: var(--cor-sobre-escuro); font-size: 1.05rem; line-height: 1.25; }
-.templo__texto { margin: 0 auto; max-width: 28ch; color: var(--cor-sobre-escuro-suave); font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
-.templo__base { height: 0.8rem; border-bottom: 0.5rem solid var(--cor-sobre-escuro-suave); background: var(--cor-sobre-escuro); }
-@container (min-width: 27.5rem) {
-  .templo__miolo { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0.6rem; }
-  .templo__teto, .templo__base { grid-column: 1 / -1; }
-  .templo__teto { margin-bottom: 0.4rem; }
-  .templo__pilar { padding: 1.1rem 0.5rem 1.5rem; }
-  .templo__texto { font-size: 0.875rem; max-width: none; }
+.templo__pilar::before { content: ""; position: absolute; left: calc(var(--trilho-x) - 2.9rem); top: 1.95rem; width: calc(2.9rem - var(--trilho-x)); height: 2px; background: var(--trilho-cor); }
+.templo__pilar::after { content: ""; position: absolute; left: -0.5rem; top: calc(1.95rem - 5px); border: 6px solid transparent; border-left: 8px solid var(--cor-sobre-escuro-suave); border-right-width: 0; }
+.templo__titulo { margin: 0 0 0.35rem; color: var(--cor-sobre-escuro); font-size: 1.1rem; line-height: 1.25; }
+.templo__texto { margin: 0; max-width: none; color: var(--cor-sobre-escuro-suave); font-size: 0.9375rem; line-height: 1.5; text-wrap: pretty; }
+.templo__teto {
+  position: relative; display: flex; align-items: center; min-height: 3.4rem; margin: 0.35rem 0 0; max-width: none; padding: 0.75rem 1.25rem;
+  border-radius: var(--raio-cartao); background: var(--cor-sol); color: var(--cor-marca);
+  font-family: var(--fonte-titulo); font-size: 1.1rem; font-weight: 700; line-height: 1.2;
+  box-shadow: 0 18px 30px -20px var(--cor-escuro-fundo);
 }
-@container (min-width: 33rem) {
-  .templo__pilar { padding-inline: 0.75rem; }
-  .templo__texto { font-size: 0.9375rem; }
+.templo__teto::before { content: ""; position: absolute; left: calc(var(--trilho-x) - 2.9rem); top: 50%; width: calc(2.9rem - var(--trilho-x)); height: 2px; margin-top: -1px; background: var(--cor-sol); }
+.templo__teto::after {
+  content: ""; position: absolute; left: calc(var(--trilho-x) - 2.9rem - 0.65rem + 1px); top: 50%; width: 1.3rem; height: 1.3rem; margin-top: -0.65rem;
+  border: 3px solid var(--cor-sol); background: var(--cor-escuro); transform: rotate(45deg);
 }
 @media (min-width: 60rem) {
   .diferencial__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5rem; }

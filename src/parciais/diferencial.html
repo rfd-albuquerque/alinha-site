@@ -6,13 +6,13 @@
           {{/cada}}
         </div>
         <div class="templo">
+          {{! Três entradas (processos, pessoas, sistemas) convergem num gateway e chegam ao resultado: a convergência do logo. }}
           <div class="templo__miolo">
-            <p class="templo__teto">{{t.diferencial.teto}}</p>
             {{#cada t.diferencial.pilares}}<div class="templo__pilar templo__pilar--{{@numero}}">
               <h3 class="templo__titulo">{{titulo}}</h3>
               <p class="templo__texto">{{texto}}</p>
             </div>
-            {{/cada}}<div class="templo__base" aria-hidden="true"></div>
+            {{/cada}}<p class="templo__teto">{{t.diferencial.teto}}</p>
           </div>
         </div>
       </div>

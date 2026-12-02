@@ -164,16 +164,15 @@ test('topo sem frase de apoio; rodapé com slogan em destaque, link do WhatsApp 
   assert.match(css(), /\.rodape__marca \.rodape__slogan \{[^}]*color: var\(--cor-sol\)[^}]*font-weight: 700/);
 });
 
-test('pilares: texto dentro de cada pilar, sem hifenização, 14 px no mínimo e pilares empilhados quando não cabem', () => {
+test('pilares: texto dentro de cada pilar, sem hifenização, 14 px no mínimo e fluxo que converge no resultado (v2)', () => {
   const h = html();
-  const miolo = h.match(/<div class="templo__miolo">[\s\S]*?<div class="templo__base"/)[0];
+  const miolo = h.match(/<div class="templo__miolo">[\s\S]*?<p class="templo__teto"/)[0];
   const pilares = [...miolo.matchAll(/<div class="templo__pilar[^"]*">\s*<h3 class="templo__titulo">([^<]+)<\/h3>\s*<p class="templo__texto">([^<]+)<\/p>\s*<\/div>/g)];
   assert.deepEqual(pilares.map((m) => m[1]), ['Processos', 'Pessoas', 'Sistemas']);
   const c = css();
   for (const m of c.matchAll(/\.templo[^{]*\{[^}]*\}/g)) assert.doesNotMatch(m[0], /hyphens:\s*auto/, 'nenhuma hifenização automática nos pilares');
   assert.match(c, /\.templo__pilar \{[^}]*hyphens: manual/);
   for (const m of c.matchAll(/\.templo__texto \{[^}]*font-size:\s*([\d.]+)rem/g)) assert.ok(Number(m[1]) >= 0.875, `texto do pilar abaixo de 14 px (${m[1]}rem)`);
-  assert.match(c, /@container \(min-width: 27\.5rem\)/);
   assert.match(c, /\.templo \{[^}]*container-type: inline-size/);
 });
 
