@@ -22,6 +22,7 @@
   "menu_contato": "Contato",
   "topo": {
     "titulo": "Quem desenha o processo da sua empresa também entrega o sistema que o executa.",
+    "titulo_destaques": ["processo", "sistema que o executa"],
     "_hero_alternativo_ab": {
       "titulo": "Sua empresa funciona mesmo quando a pessoa-chave não está.",
       "subtitulo": "Organizo os processos, documento as rotinas, treino sua equipe e entrego o sistema que mantém tudo funcionando.",
@@ -30,7 +31,6 @@
     },
     "subtitulo": "Mapeio os processos, escrevo os procedimentos, treino a equipe e desenvolvo o sistema sob medida. A empresa deixa de depender de papel, planilha e da memória das pessoas.",
     "botao": "Conversar sobre a minha empresa",
-    "apoio": "Atendimento direto com o Rafael, pelo WhatsApp.",
     "desenho_rotulo": "Do papel ao sistema: anotações de trabalho se transformam em um fluxo organizado e, em seguida, na interface de um sistema.",
     "animacao_pausar": "Pausar animação",
     "animacao_retomar": "Retomar animação",

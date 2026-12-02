@@ -199,6 +199,20 @@ export function montarFaixa(logos) {
   return { primeira, copias, repeticoes, largura_metade: larguraConjunto * repeticoes };
 }
 
+// Título do topo com as palavras de destaque (textos.topo.titulo_destaques) dentro de <span class="destaque">.
+// O texto não muda (o span é só estilo, sem texto gerado por CSS), então leitores de tela leem a frase inteira.
+// Cada destaque precisa aparecer exatamente uma vez no título, senão a geração para.
+export function marcarDestaques(titulo, destaques = []) {
+  let html = escaparHtml(titulo);
+  for (const d of destaques) {
+    const alvo = escaparHtml(d);
+    const partes = html.split(alvo);
+    if (partes.length !== 2) throw new Error(`textos.topo.titulo_destaques: "${d}" deve aparecer exatamente uma vez no título`);
+    html = `${partes[0]}<span class="destaque">${alvo}</span>${partes[1]}`;
+  }
+  return html;
+}
+
 export function montarDados(config, textos, versoes = {}) {
   validarConfig(config);
   const avisos = [];
@@ -239,6 +253,7 @@ export function montarDados(config, textos, versoes = {}) {
         final: linkWhatsApp(config.whatsapp, config.mensagens.final),
         fixo: linkWhatsApp(config.whatsapp, config.mensagens.fixo),
       },
+      titulo_topo_html: marcarDestaques(textos.topo.titulo, textos.topo.titulo_destaques),
       telefone_exibicao: formatarTelefone(config.whatsapp),
       url_base: url,
       ano: config.data_atualizacao.slice(0, 4),

@@ -33,6 +33,10 @@
   --cor-sol: #f2b731;            /* sol: só sobre ameixa (fundo escuro) e em botões com texto ameixa */
   --cor-ouro-logo: #a0700a;      /* losango do logo sobre fundo claro (elemento gráfico) */
 
+  /* Cabeçalho (02/12/2026): degradê horizontal do ameixa (esquerda) ao roxo médio (direita), que é o mesmo roxo da fase 3 do método.
+     Texto claro em toda a largura: névoa sobre o roxo médio tem 8,3:1 (conferido em scripts/contraste.mjs). */
+  --cor-roxo-medio: #4f3f7e;
+
   /* Faixa escura */
   --cor-escuro: #2d1e3a;
   --cor-escuro-2: #3a2a4a;

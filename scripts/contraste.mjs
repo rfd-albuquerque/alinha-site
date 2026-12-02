@@ -100,6 +100,22 @@ const PARES = [
   ['cor-texto-suave', 'cor-superficie', 'botões Pausar e Retomar da faixa (cinza sobre branco)', 4.5],
   ['cor-sobre-escuro-suave', 'cor-marca', 'botão Ver de novo (cinza claro sobre ameixa) e nota em itálico', 4.5],
   ['cor-sol', 'cor-marca', 'Ver de novo com o mouse e foco no painel do exemplo', 4.5],
+  // Cabeçalho escuro, destaque do título e novos fundos (02/12/2026)
+  ['cor-sobre-escuro', 'cor-marca', 'menu, Contato e logo no começo do degradê do cabeçalho', 4.5],
+  ['cor-sobre-escuro', 'cor-roxo-medio', 'menu e Contato no fim do degradê do cabeçalho (pior caso)', 4.5],
+  ['cor-sobre-escuro-suave', 'cor-marca', 'subtítulo do logo (lavanda) no começo do degradê', 4.5],
+  ['cor-sobre-escuro-suave', 'cor-roxo-medio', 'lavanda no fim do degradê do cabeçalho', 4.5],
+  ['cor-sol', 'cor-roxo-medio', 'hover do menu e foco em Sol no fim do degradê do cabeçalho', 4.5],
+  ['cor-sol', 'cor-marca', 'losango do logo, hover do menu e foco no começo do degradê', 4.5],
+  ['cor-marca', 'cor-sobre-escuro', 'Contato com o mouse em cima (ameixa sobre névoa)', 4.5],
+  ['cor-marca', 'cor-sobre-escuro-suave', 'Contato pressionado (ameixa sobre lavanda)', 4.5],
+  ['cor-destaque', 'cor-fundo', 'palavras em destaque do título do topo (texto grande; mínimo AA de texto comum)', 4.5],
+  ['cor-texto', 'cor-marca-suave', 'títulos e texto das seções em lilás (exemplo e sobre)', 4.5],
+  ['cor-texto-suave', 'cor-marca-suave', 'texto secundário nas seções em lilás', 4.5],
+  ['cor-destaque', 'cor-marca-suave', 'etiqueta Exemplo sobre o lilás', 4.5],
+  ['cor-marca', 'cor-marca-suave', 'títulos do exemplo e do sobre em ameixa sobre o lilás', 4.5],
+  ['cor-foco', 'cor-marca-suave', 'contorno de foco nas seções em lilás', 3],
+  ['cor-sol', 'cor-escuro-fundo', 'fecho e marcadores em Sol na seção do problema (fim do degradê)', 4.5],
 ];
 
 // Pior caso do brilho: 10% de Sol (marca.css, --cor-brilho) sobre o ameixa claro do degradê.

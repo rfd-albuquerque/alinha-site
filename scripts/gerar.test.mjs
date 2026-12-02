@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gerarSite, validarConfig, formatarTelefone, compilar, renderizar, montarFaixa, ESPACO_LOGOS } from './gerar.mjs';
+import { gerarSite, validarConfig, formatarTelefone, compilar, renderizar, montarFaixa, marcarDestaques, ESPACO_LOGOS } from './gerar.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const configBase = () => JSON.parse(readFileSync(join(RAIZ, 'config.json'), 'utf8'));
@@ -353,9 +353,48 @@ test('exemplo de fluxo: os rótulos do desenho são os da fonte oficial, nos doi
   }
 });
 
-test('theme-color igual à cor de fundo de marca.css', () => {
-  const fundo = readFileSync(join(RAIZ, 'css/marca.css'), 'utf8').match(/--cor-fundo:\s*(#[0-9a-f]{6})/i)[1];
-  assert.ok(gerar()['index.html'].includes(`<meta name="theme-color" content="${fundo}">`));
+test('theme-color igual à cor do cabeçalho (ameixa, início do degradê) em marca.css', () => {
+  const ameixa = readFileSync(join(RAIZ, 'css/marca.css'), 'utf8').match(/--cor-marca:\s*(#[0-9a-f]{6})/i)[1];
+  assert.ok(gerar()['index.html'].includes(`<meta name="theme-color" content="${ameixa}">`));
+});
+
+test('título do topo: "processo" e "sistema que o executa" em destaque, com o mesmo texto e sem texto gerado por CSS', () => {
+  const html = gerar()['index.html'];
+  const h1 = html.match(/<h1 id="topo-titulo">([\s\S]*?)<\/h1>/)[1];
+  assert.equal(h1, 'Quem desenha o <span class="destaque">processo</span> da sua empresa também entrega o <span class="destaque">sistema que o executa</span>.');
+  assert.equal(h1.replace(/<[^>]+>/g, ''), textosBase().topo.titulo, 'o texto do título não pode mudar');
+  const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');
+  assert.match(css, /\.topo h1 \.destaque \{ color: var\(--cor-destaque\); \}/);
+  assert.doesNotMatch(css, /\.destaque::(before|after)/);
+});
+
+test('marcarDestaques: cada destaque precisa aparecer exatamente uma vez no título', () => {
+  assert.throws(() => marcarDestaques('Um processo e outro processo', ['processo']), /exatamente uma vez/);
+  assert.throws(() => marcarDestaques('Sem a palavra', ['processo']), /exatamente uma vez/);
+  assert.equal(marcarDestaques('A & B', []), 'A &amp; B');
+});
+
+test('cabeçalho escuro: degradê horizontal ameixa -> roxo médio, logo para fundo escuro, links claros e foco em Sol', () => {
+  const html = gerar()['index.html'];
+  const cab = html.match(/<header class="cabecalho">[\s\S]*?<\/header>/)[0];
+  assert.match(cab, /\/img\/marca\/alinha-horizontal-escuro\.svg/);
+  assert.doesNotMatch(cab, /alinha-horizontal-claro/);
+  const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');
+  assert.match(css, /\.cabecalho \{[^}]*linear-gradient\(90deg, var\(--cor-marca\) 0%, var\(--cor-roxo-medio\) 100%\)/);
+  assert.match(css, /\.cabecalho :focus-visible \{ outline-color: var\(--cor-sol\); \}/);
+  assert.match(css, /\.menu__lista a \{[^}]*color: var\(--cor-sobre-escuro\)/);
+  assert.match(css, /\.menu__lista \.menu__contato:hover \{ background: var\(--cor-sobre-escuro\); color: var\(--cor-marca\)/);
+});
+
+test('ritmo de fundos: topo e faixa de logos claros, problema em ameixa, exemplo e sobre em lilás, final em ameixa', () => {
+  const html = gerar()['index.html'];
+  assert.match(html, /<section id="problema" class="secao secao--escura problema"/);
+  const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');
+  assert.match(css, /\.exemplo \{ background: var\(--cor-marca-suave\);/);
+  assert.match(css, /\.sobre \{ background: var\(--cor-marca-suave\);/);
+  assert.doesNotMatch(css, /\.topo \{[^}]*background/, 'o topo continua claro');
+  // O botão do problema fica sobre ameixa: precisa ser o botão Sol, não o ameixa.
+  assert.match(html.match(/<section id="problema"[\s\S]*?<\/section>/)[0], /class="botao botao--sol" href="https:\/\/wa\.me\/[^"]+" data-origem="problema"/);
 });
 
 test('aviso de privacidade: texto da etapa 1, minuta só em comentário e sem fornecedores da etapa 2', () => {

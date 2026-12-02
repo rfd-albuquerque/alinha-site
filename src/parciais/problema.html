@@ -1,4 +1,4 @@
-<section id="problema" class="secao problema" aria-labelledby="problema-titulo">
+<section id="problema" class="secao secao--escura problema" aria-labelledby="problema-titulo">
       <div class="envoltorio problema__grade">
         {{! Coluna esquerda: título e citação (um bloco só, fixo ao rolar no desktop). Coluna direita: dores, frase de virada e botão. No celular os dois blocos "desmontam" e a ordem é título, dores, citação, frase, botão. }}
         <div class="problema__lado">
@@ -16,8 +16,8 @@
           </ul>
           <p class="problema__fecho">{{t.problema.fecho}}</p>
           <div class="chamada">
-            <a class="botao botao--primario" href="{{wa.problema}}" data-origem="problema"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>{{t.problema.botao}}</a>
-            <p class="apoio">{{t.problema.apoio}}</p>
+            <a class="botao botao--sol" href="{{wa.problema}}" data-origem="problema"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>{{t.problema.botao}}</a>
+            <p class="apoio apoio--escuro">{{t.problema.apoio}}</p>
           </div>
         </div>
       </div>

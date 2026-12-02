@@ -147,10 +147,13 @@ test('item 0: nenhuma linha do desenho vertical cruza o rótulo das raias', () =
   }
 });
 
-test('topo com linha de apoio sob o botão e slogan visível; rodapé com slogan em destaque, link do WhatsApp com glifo oficial e botão de privacidade', () => {
+test('topo sem linha de apoio sob o botão, com slogan visível; rodapé com slogan em destaque, link do WhatsApp com glifo oficial e botão de privacidade', () => {
   const h = html();
   assert.doesNotMatch(h, /Consultoria conduzida em conjunto/);
-  assert.match(h, /<p class="apoio">Atendimento direto com o Rafael, pelo WhatsApp\.<\/p>/);
+  // 02/12/2026: a linha "Atendimento direto com o Rafael, pelo WhatsApp." saiu do topo (pendência 9 do CRO resolvida pela remoção).
+  const topoHtml = h.match(/<section id="topo"[\s\S]*?<\/section>/)[0];
+  assert.doesNotMatch(topoHtml, /class="apoio"/);
+  assert.doesNotMatch(h, /Atendimento direto com o Rafael/);
   assert.match(h, /<p class="topo__legenda">Do papel ao sistema<\/p>/);
   const rodape = h.match(/<footer[\s\S]*<\/footer>/)[0];
   assert.match(rodape, /<p class="rodape__slogan">Do papel ao sistema<\/p>/);
