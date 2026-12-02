@@ -24,10 +24,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fontes/montserrat-latin-400-700.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/css/marca.css?v=ef2a30c8">
-  <link rel="stylesheet" href="/css/estilo.css?v=3e5efc24">
+  <link rel="stylesheet" href="/css/estilo.css?v=b67f99aa">
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Alinha Processos e Sistemas","slogan":"Do papel ao sistema","description":"Consultoria em gestão de processos, documentação, treinamento de equipes e desenvolvimento de sistemas sob medida. Da organização da operação à implantação de soluções, com acompanhamento da direção da empresa.","url":"https://alinha-processos.pages.dev/","image":"https://alinha-processos.pages.dev/og.png","telephone":"+5581991239087","address":{"@type":"PostalAddress","addressLocality":"Caruaru","addressRegion":"PE","addressCountry":"BR"},"inLanguage":"pt-BR"}</script>
-  <script src="/js/formulario.js?v=0380f071" defer></script>
+  <script src="/js/formulario.js?v=8297721e" defer></script>
   <script src="/js/faixa.js?v=458dece1" defer></script>
   <script src="/js/desenho-topo.js?v=8b44c08f" defer></script>
   <script src="/js/linha-tempo.js?v=71194765" defer></script>
@@ -178,7 +178,15 @@
 
     <section id="problema" class="secao problema" aria-labelledby="problema-titulo">
       <div class="envoltorio problema__grade">
-        <h2 id="problema-titulo">Quando os processos não são claros, a empresa perde tempo, controle e eficiência.</h2>
+        
+        <div class="problema__lado">
+          <h2 id="problema-titulo">Quando os processos não são claros, a empresa perde tempo, controle e eficiência.</h2>
+          
+          <figure class="citacao">
+            <blockquote class="citacao__trecho"><p>um custo silencioso que raramente aparece nos relatórios financeiros</p></blockquote>
+            <figcaption class="citacao__fonte">Fonte: Paulo Rogério Magri, ABES, <time datetime="2026-09-15">15/09/2026</time>. Artigo: “O custo invisível da falta de processos: quanto sua empresa perde sem perceber?”</figcaption>
+          </figure>
+        </div>
         <div class="problema__corpo">
           <ul class="sinais">
             <li>Atividades importantes dependem de pessoas específicas.</li>
@@ -188,11 +196,6 @@
             <li>Informações ficam dispersas entre papéis, planilhas e sistemas.</li>
             
           </ul>
-          
-          <figure class="citacao">
-            <blockquote class="citacao__trecho"><p>um custo silencioso que raramente aparece nos relatórios financeiros</p></blockquote>
-            <figcaption class="citacao__fonte">Fonte: Paulo Rogério Magri, ABES, <time datetime="2026-09-15">15/09/2026</time>. Artigo: “O custo invisível da falta de processos: quanto sua empresa perde sem perceber?”</figcaption>
-          </figure>
           <p class="problema__fecho">A organização começa quando as responsabilidades são claras, as informações estão acessíveis e a equipe sabe como executar cada atividade.</p>
           <div class="chamada">
             <a class="botao botao--primario" href="https://wa.me/5581991239087?text=Ol%C3%A1!%20Vi%20no%20site%20da%20Alinha%20que%20me%20identifiquei%20com%20os%20problemas%20de%20processos%20e%20gostaria%20de%20contar%20a%20situa%C3%A7%C3%A3o%20da%20minha%20empresa." data-origem="problema"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>Reconheço isso na minha empresa</a>
@@ -394,9 +397,9 @@
       <div class="envoltorio sobre__grade">
         
         
-        <div class="sobre__texto">
-          
-          <h2 id="sobre-titulo">Sobre o Rafael</h2>
+        
+        <h2 id="sobre-titulo">Sobre o Rafael</h2>
+        <div class="sobre__corpo">
           <p>Sou Rafael Albuquerque, consultor empresarial e gestor de processos em Caruaru-PE. Atendo empresas de qualquer porte.</p>
           <p>Meu trabalho junta o que costuma ficar separado: desenhar o processo e desenvolver o sistema que o executa. Os POPs já explicam como usar o sistema, e a empresa deixa de depender de papel, planilha e da memória das pessoas.</p>
           
@@ -453,7 +456,9 @@
             <a class="botao botao--sol botao--grande" href="https://wa.me/5581991239087?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20a%20primeira%20conversa%20sobre%20as%20necessidades%20da%20minha%20empresa%20com%20a%20Alinha." data-origem="final"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>Marcar a primeira conversa</a>
           </p>
           <p class="apoio apoio--escuro">Reunião inicial com a direção da empresa.</p>
-          <details class="formulario-caixa">
+        </div>
+        
+        <details class="formulario-caixa" open>
             <summary class="formulario-caixa__resumo">Prefere escrever antes? Prepare sua mensagem</summary>
             <form class="formulario" id="formulario" action="https://wa.me/5581991239087" method="get" novalidate
             data-whatsapp="5581991239087" data-modelo="Olá! Meu nome é {nome}, da empresa {empresa}. Gostaria de conversar sobre: {necessidade}" data-erro="Preencha este campo para continuar." data-origem="formulario"
@@ -479,7 +484,6 @@
             <button class="botao botao--primario botao--largo" type="submit"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>Abrir no WhatsApp</button>
           </form>
           </details>
-        </div>
       </div>
     </section>
 

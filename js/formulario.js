@@ -1,5 +1,30 @@
 // Formulário de contato: monta a mensagem no navegador e abre o WhatsApp.
 // Nada é guardado nem enviado a servidor. Sem dependências.
+// Caixa do formulário: no desktop (a partir de 60rem) fica sempre aberta, como cartão, e o cabeçalho deixa de ser um
+// botão; no celular abre recolhida e a pessoa decide. Sem JavaScript, fica aberta. Sem dependências.
+(function () {
+  'use strict';
+  var caixa = document.querySelector('.formulario-caixa');
+  if (!caixa || !window.matchMedia) return;
+  var resumo = caixa.querySelector('summary');
+  var larga = window.matchMedia('(min-width: 60rem)');
+  function ajustar() {
+    if (larga.matches) {
+      caixa.open = true;
+      if (resumo) resumo.setAttribute('tabindex', '-1');
+    } else {
+      caixa.open = false;
+      if (resumo) resumo.removeAttribute('tabindex');
+    }
+  }
+  if (resumo) {
+    resumo.addEventListener('click', function (evento) { if (larga.matches) evento.preventDefault(); });
+    resumo.addEventListener('keydown', function (evento) { if (larga.matches && (evento.key === ' ' || evento.key === 'Enter')) evento.preventDefault(); });
+  }
+  ajustar();
+  if (larga.addEventListener) larga.addEventListener('change', ajustar); else if (larga.addListener) larga.addListener(ajustar);
+})();
+
 (function () {
   'use strict';
 

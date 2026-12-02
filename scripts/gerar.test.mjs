@@ -428,3 +428,28 @@ test('rodapé: sem a linha divisória e com a faixa do copyright de largura tota
   assert.doesNotMatch(direitos, /border/, 'sem linha divisória acima do copyright');
   assert.match(css, /\.rodape__faixa \{[^}]*background/);
 });
+
+test('problema: título e citação numa coluna; dores, frase de virada e botão na outra; sem enfeite de conexão', () => {
+  const html = gerar()['index.html'];
+  const secao = html.match(/<section id="problema"[\s\S]*?<\/section>/)[0];
+  const lado = secao.match(/<div class="problema__lado">([\s\S]*?)<\/div>\s*<div class="problema__corpo">/)[1];
+  assert.match(lado, /<h2 id="problema-titulo">/);
+  assert.match(lado, /class="citacao"/);
+  const corpo = secao.split('<div class="problema__corpo">')[1];
+  assert.match(corpo, /^\s*<ul class="sinais">/);
+  assert.ok(corpo.indexOf('problema__fecho') < corpo.indexOf('data-origem="problema"'), 'a frase de virada vem logo antes do botão');
+  const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');
+  assert.doesNotMatch(css, /\.sinais li:not\(:last-child\)::after/, 'sem linha de conexão entre as dores');
+  assert.doesNotMatch(css, /\.problema__fecho::before/, 'sem losango na frase de virada');
+});
+
+test('final: formulário é irmão do bloco de texto (duas colunas no desktop) e vem aberto no HTML', () => {
+  const html = gerar()['index.html'];
+  const secao = html.match(/<section id="contato"[\s\S]*?<\/section>/)[0];
+  assert.match(secao, /<\/div>\s*(\{\{.*?\}\}\s*)?<details class="formulario-caixa" open>/);
+  assert.match(secao, /Prefere escrever antes\? Prepare sua mensagem/);
+  const js = readFileSync(join(RAIZ, 'js/formulario.js'), 'utf8');
+  assert.match(js, /min-width: 60rem/);
+  const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');
+  assert.match(css, /@media \(min-width: 60rem\) \{\s*\.final__grade \{ grid-template-columns/);
+});

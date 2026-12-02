@@ -161,8 +161,10 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 @media (min-width: 48rem) { .barra-fixa { display: none; } }
 
 /* ---------- Seções ---------- */
-.secao { padding-block: clamp(4rem, 9vw, 7rem); }
+.secao { padding-block: clamp(3.25rem, 6.5vw, 5.25rem); }
 .secao h2 { margin-bottom: 1.5rem; }
+/* Seções curtas (Sobre) pedem menos ar que as longas. */
+.sobre { padding-block: clamp(2.75rem, 5vw, 4rem); }
 .secao--escura { color: var(--cor-sobre-escuro); }
 /* Faixas escuras: degradê tonal com brilho Sol sutil no canto, nunca roxo para rosa. */
 .secao--escura, .rodape {
@@ -284,34 +286,30 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 }
 .texto-legal::before, .texto-legal::after { top: 0; left: 0; right: 0; height: 44rem; }
 
-/* Problema (v2): os cinco sinais viram um fluxo (evento inicial, ligações, evento final em traço grosso);
-   o título fica fixo ao lado na tela larga e a frase de virada ganha painel próprio. */
+/* Problema: um destaque por bloco. Dores = lista limpa de marcadores iguais; citação = só a barra lateral;
+   frase de virada = só peso tipográfico. Coluna esquerda (título + citação) fica fixa ao rolar no desktop. */
 .problema { background: var(--cor-superficie); border-block: 1px solid var(--cor-linha); }
-.problema__grade { display: grid; gap: 2.25rem; }
-.problema h2 { max-width: 20ch; font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); line-height: 1.12; }
-.sinais { margin: 0; padding: 0; list-style: none; }
-.sinais li { position: relative; padding: 0.95rem 0 0.95rem 2.9rem; font-size: 1.2rem; line-height: 1.45; }
+.problema__grade { display: grid; gap: 1.75rem; }
+.problema__lado, .problema__corpo { display: contents; }
+.problema h2 { order: 1; margin: 0; max-width: 20ch; font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); line-height: 1.12; }
+.sinais { order: 2; margin: 0; padding: 0; list-style: none; }
+.sinais li { position: relative; padding: 0.6rem 0 0.6rem 1.6rem; font-size: 1.2rem; line-height: 1.45; }
 .sinais li::before {
-  content: ""; position: absolute; left: 0; top: 1.2rem; z-index: 1;
-  width: 1.15rem; height: 1.15rem; border: 2.5px solid var(--cor-marca); border-radius: 50%; background: var(--cor-superficie);
+  content: ""; position: absolute; left: 0.1rem; top: 1.4rem;
+  width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--cor-marca);
 }
-.sinais li:last-child::before { border-width: 6px; }
-.sinais li:not(:last-child)::after {
-  content: ""; position: absolute; left: calc(0.575rem - 1px); top: 2.35rem; bottom: -1.2rem;
-  width: 2px; background: color-mix(in srgb, var(--cor-marca) 28%, var(--cor-linha));
-}
+.problema .citacao { order: 3; margin: 0.5rem 0 0; }
 .problema__fecho {
-  position: relative; margin-top: 2rem; padding: 1.35rem 1.25rem 1.35rem 3.4rem; max-width: none; border-radius: var(--raio-destaque);
-  background: var(--cor-marca-suave); color: var(--cor-marca); font-family: var(--fonte-titulo); font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); font-weight: 700; line-height: 1.4;
+  order: 4; margin: 0.75rem 0 0; max-width: 32ch;
+  color: var(--cor-marca); font-family: var(--fonte-titulo); font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem); font-weight: 700; line-height: 1.3;
 }
-/* Gateway (losango) à frente da frase: a organização é o ponto de decisão. */
-.problema__fecho::before {
-  content: ""; position: absolute; left: 1.15rem; top: 1.5rem; width: 1.15rem; height: 1.15rem;
-  border: 3px solid var(--cor-destaque); transform: rotate(45deg);
-}
+.problema .chamada { order: 5; }
 @media (min-width: 60rem) {
-  .problema__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4.5rem; align-items: start; }
-  .problema h2 { position: sticky; top: 7.5rem; }
+  .problema__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5rem; align-items: start; }
+  .problema__lado { display: block; position: sticky; top: 7.5rem; }
+  .problema__corpo { display: block; }
+  .problema .citacao { margin-top: 2.5rem; }
+  .problema__fecho { margin-top: 2.25rem; margin-bottom: 1.75rem; }
 }
 
 /* Serviços (v2): os dois diferenciais são cartões ameixa com um trecho do fluxo e da tela do sistema;
@@ -440,12 +438,23 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .fluxo--vertical .f-texto { font-size: 15px; }
 .fluxo--vertical .f-rotulo { font-size: 14px; }
 
-/* Sobre */
-.sobre__grade { display: grid; gap: 2rem; align-items: center; }
-.sobre__foto { width: 100%; max-width: 20rem; height: auto; border-radius: var(--raio-cartao); }
-@media (min-width: 48rem) { .sobre__grade { grid-template-columns: 20rem 1fr; gap: 3.5rem; } }
+/* Sobre: mesma grade de Método e Perguntas (título à esquerda, texto à direita). Com foto (config sobre.foto),
+   a foto 4:5 ocupa a coluna da esquerda e título e texto ficam à direita. */
+.sobre__grade { display: grid; gap: 1.25rem; }
+.sobre__grade h2 { margin: 0; }
+.sobre__corpo { max-width: 40rem; }
+.sobre__corpo p { max-width: none; margin: 0 0 1rem; }
+.sobre__corpo p:first-child { color: var(--cor-texto); font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.4rem); line-height: 1.5; }
+.sobre__foto { width: 100%; max-width: 20rem; aspect-ratio: 4 / 5; height: auto; object-fit: cover; border-radius: var(--raio-cartao); }
+@media (min-width: 48rem) {
+  .sobre__grade { grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; }
+  .sobre__grade h2 { position: sticky; top: 7.5rem; }
+  .sobre__grade--foto { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 4rem; row-gap: 1.25rem; }
+  .sobre__grade--foto .sobre__foto { grid-column: 1; grid-row: 1 / span 2; max-width: none; }
+  .sobre__grade--foto h2 { grid-column: 2; grid-row: 1; position: static; }
+  .sobre__grade--foto .sobre__corpo { grid-column: 2; grid-row: 2; }
+}
 
-/* Perguntas */
 .perguntas { background: var(--cor-superficie); border-top: 1px solid var(--cor-linha); }
 .perguntas__grade { display: grid; gap: 1rem; }
 .pergunta { border-bottom: 1px solid var(--cor-linha); }
@@ -488,7 +497,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 }
 .final :focus-visible { outline-color: var(--cor-sol); }
 .final .formulario :focus-visible { outline-color: var(--cor-foco); }
-.final__grade { display: grid; gap: 3rem; align-items: start; }
+.final__grade { display: grid; gap: 2.5rem; align-items: start; }
 .final__texto { max-width: 40rem; }
 .final h2 { max-width: 16ch; color: var(--cor-sobre-escuro); font-size: clamp(1.9rem, 1.25rem + 2.9vw, 3.15rem); line-height: 1.12; }
 .final h2.barra::after { background: var(--cor-sol); }
@@ -778,16 +787,14 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 /* Sobre. */
 .sobre { background: var(--cor-superficie); border-top: 1px solid var(--cor-linha); }
 .sobre + .perguntas { background: var(--cor-fundo); }
-.sobre__foto { aspect-ratio: 1; object-fit: cover; }
-.sobre__texto p { max-width: 60ch; }
 
 /* Primeira conversa: passos dentro da primeira pergunta. */
 .pergunta__passos { margin: 0 0 1.25rem; padding-left: 1.4rem; color: var(--cor-texto-suave); }
 .pergunta__passos li { margin-bottom: 0.4rem; padding-left: 0.25rem; }
 .pergunta__passos li::marker { color: var(--cor-marca); font-weight: 700; }
 
-/* Formulário: alternativa secundária, recolhida abaixo do botão principal. */
-.formulario-caixa { margin-top: 1.75rem; }
+/* Formulário: no celular, alternativa recolhida abaixo do botão principal; no desktop, cartão sempre aberto ao lado do texto. */
+.formulario-caixa { margin-top: 0; }
 .formulario-caixa__resumo {
   display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.25rem 0;
   color: var(--cor-sobre-escuro); font-weight: 650; cursor: pointer; list-style: none;
@@ -803,3 +810,17 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 .botao { text-wrap: balance; }
 .pergunta p:has(+ .pergunta__passos) { padding-bottom: 0.6rem; }
 .formulario-caixa__resumo:hover { color: var(--cor-sol); }
+@media (min-width: 60rem) {
+  .final__grade { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 5rem; align-items: center; }
+  .formulario-caixa {
+    padding: 2rem; color: var(--cor-texto); border-radius: var(--raio-formulario); background: var(--cor-superficie);
+    box-shadow: 0 1px 2px var(--sombra-fina), 0 28px 56px -24px var(--cor-escuro-fundo);
+  }
+  .formulario-caixa__resumo, .formulario-caixa__resumo:hover {
+    display: block; min-height: 0; padding: 0; color: var(--cor-texto); cursor: default; pointer-events: none;
+    font-family: var(--fonte-titulo); font-size: 1.3rem; line-height: 1.25; text-decoration: none;
+  }
+  .formulario-caixa__resumo::after { display: none; }
+  .formulario-caixa .formulario { margin-top: 1.25rem; padding: 0; background: transparent; box-shadow: none; border-radius: 0; }
+  .formulario-caixa .campo textarea { min-height: 6.5rem; }
+}

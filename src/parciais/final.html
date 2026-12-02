@@ -7,7 +7,9 @@
             <a class="botao botao--sol botao--grande" href="{{wa.final}}" data-origem="final"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>{{t.final.botao}}</a>
           </p>
           <p class="apoio apoio--escuro">{{t.final.apoio}}</p>
-          <details class="formulario-caixa">
+        </div>
+        {{! Desktop: formulário sempre aberto em cartão, ao lado do texto (js/formulario.js). Celular: recolhido. Sem JavaScript fica aberto. }}
+        <details class="formulario-caixa" open>
             <summary class="formulario-caixa__resumo">{{t.final.formulario_titulo}}</summary>
             <form class="formulario" id="formulario" action="https://wa.me/{{site.whatsapp}}" method="get" novalidate
             data-whatsapp="{{site.whatsapp}}" data-modelo="{{site.mensagens.formulario}}" data-erro="{{t.final.erro_obrigatorio}}" data-origem="formulario"
@@ -33,6 +35,5 @@
             <button class="botao botao--primario botao--largo" type="submit"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>{{t.final.botao_formulario}}</button>
           </form>
           </details>
-        </div>
       </div>
     </section>
