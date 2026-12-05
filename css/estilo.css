@@ -900,11 +900,12 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 .f-tarefa--espera { stroke-dasharray: 6 4; }
 .f-retorno { fill: none; stroke: var(--cor-sobre-escuro-suave); stroke-width: 1.75; stroke-dasharray: 5 5; }
 .exemplo .chamada { margin-top: 2.5rem; }
-/* Os dois desenhos se montam em sequência: primeiro o atual, depois o aprovado. */
-.quadro--aprovado { --base: 2.4s; }
+/* Os dois desenhos se montam em sequência: primeiro o atual, depois o aprovado. Os passos andam na metade do
+   intervalo para o conjunto terminar em menos de 5 s (WCAG 2.2.2: sem precisar de botão de pausa). */
+.quadro--aprovado { --base: 2.1s; }
 @media (prefers-reduced-motion: no-preference) {
-  .exemplo--rodando .quadro--aprovado .x { animation-delay: calc(var(--t, 0s) + var(--base)); }
-  .exemplo--rodando .quadro--aprovado .f-ponta.x { animation-delay: calc(var(--t, 0s) + var(--base) + 0.4s); }
+  .exemplo--rodando .quadro .x { animation-delay: calc(var(--t, 0s) * 0.5 + var(--base, 0s)); }
+  .exemplo--rodando .quadro .f-ponta.x { animation-delay: calc(var(--t, 0s) * 0.5 + var(--base, 0s) + 0.4s); }
 }
 
 /* Sobre: foto 4:5 com o raio de cartão, ao lado do texto. */
@@ -930,3 +931,14 @@ body:has(> .texto-legal) > .rodape { flex: none; }
   .sobre__grade--foto h2 { grid-row: 2; align-self: auto; }
   .sobre__grade--foto .sobre__corpo { grid-row: 3; }
 }
+
+/* Título longo do texto aprovado: corpo menor e medida maior que a do título anterior, para o botão caber na primeira tela. */
+.topo h1 { max-width: 19ch; font-size: clamp(1.95rem, 1.2rem + 2.4vw, 3rem); line-height: 1.12; }
+@media (min-width: 60rem) {
+  .topo { padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem); }
+  .topo__grade { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3.5rem; }
+  .topo__sub { margin-top: 1.25rem; font-size: 1.0625rem; }
+  .topo .acoes { margin-top: 1.5rem; }
+  .topo .barra::after { margin-top: 0.75rem; }
+}
+@media (min-width: 72rem) { .topo__sub { font-size: 1.125rem; } }

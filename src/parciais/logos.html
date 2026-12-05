@@ -3,7 +3,7 @@
         <div class="logos__cabeca">
           <div class="logos__identificacao">
             <h2 id="logos-titulo" class="logos__titulo">{{t.logos.titulo}}</h2>
-            <p class="logos__assinatura">{{site.nome_completo}}, {{t.logos.assinatura}}</p>
+            <p class="logos__assinatura"><span translate="no">{{site.nome_completo}}</span>, {{t.logos.assinatura}}</p>
           </div>
           {{! O botão nasce oculto: js/faixa.js mostra quando há animação. Sem JavaScript, a faixa roda e pausa com o mouse. }}
           <button type="button" class="logos__pausa" aria-controls="logos-trilho" data-pausar="{{t.logos.pausar}}" data-continuar="{{t.logos.continuar}}" hidden>{{t.logos.pausar}}</button>
