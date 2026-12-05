@@ -75,43 +75,37 @@
         "icone": "fluxo",
         "titulo": "Mapeamento de processos e fluxos BPMN",
         "texto": "Você enxerga o processo inteiro, do início à entrega. A direção consegue identificar onde o trabalho trava e decidir quais mudanças têm prioridade.",
-        "entrega": "Fluxograma do processo atual e fluxograma aprovado para implantação, com etapas, responsáveis e critérios de decisão.",
-        "destaque": true
+        "entrega": "Fluxograma do processo atual e fluxograma aprovado para implantação, com etapas, responsáveis e critérios de decisão."
       },
       {
         "icone": "sistema",
         "titulo": "Sistemas e automações sob medida",
         "texto": "Sua equipe trabalha com informações reunidas em um só lugar. Você acompanha o andamento do trabalho e identifica as pendências que exigem atenção.",
-        "entrega": "Sistema desenvolvido e implantado de acordo com o fluxo aprovado, com os registros, as telas de acompanhamento e as automações definidos no projeto.",
-        "destaque": true
+        "entrega": "Sistema desenvolvido e implantado de acordo com o fluxo aprovado, com os registros, as telas de acompanhamento e as automações definidos no projeto."
       },
       {
         "icone": "documento",
         "titulo": "POPs e manuais de trabalho",
         "texto": "O conhecimento de quem executa as tarefas fica registrado na empresa. A equipe ganha uma referência comum para fazer o trabalho e conferir a qualidade da entrega.",
-        "entrega": "Procedimentos operacionais padrão (POPs) e manuais de consulta com o passo a passo, as responsabilidades e os critérios de conferência das rotinas documentadas.",
-        "destaque": false
+        "entrega": "Procedimentos operacionais padrão (POPs) e manuais de consulta com o passo a passo, as responsabilidades e os critérios de conferência das rotinas documentadas."
       },
       {
         "icone": "pessoas",
         "titulo": "Treinamento de equipes e líderes",
         "texto": "A equipe aprende a executar os processos implantados. Os líderes ficam preparados para acompanhar o trabalho, orientar as pessoas e manter o padrão depois da consultoria.",
-        "entrega": "Treinamento da equipe nos procedimentos e nas ferramentas do projeto, com orientação específica aos líderes responsáveis por cada rotina.",
-        "destaque": false
+        "entrega": "Treinamento da equipe nos procedimentos e nas ferramentas do projeto, com orientação específica aos líderes responsáveis por cada rotina."
       },
       {
         "icone": "regimento",
         "titulo": "Regimentos e minutas",
         "texto": "As regras internas ficam acessíveis a quem precisa aplicá-las. Cada líder conhece os limites da sua autoridade e sabe quais decisões cabem à direção.",
-        "entrega": "Regimentos internos com regras e responsabilidades definidas e minutas preparadas para revisão de um advogado.",
-        "destaque": false
+        "entrega": "Regimentos internos com regras e responsabilidades definidas e minutas preparadas para revisão de um advogado."
       },
       {
         "icone": "bussola",
         "titulo": "Missão, visão e valores",
         "texto": "A direção e os líderes passam a ter uma referência comum para definir prioridades e comunicar o rumo da empresa.",
-        "entrega": "Documento de missão, visão e valores construído com a direção, com o propósito da empresa, seus objetivos de longo prazo e os princípios que orientam suas decisões.",
-        "destaque": false
+        "entrega": "Documento de missão, visão e valores construído com a direção, com o propósito da empresa, seus objetivos de longo prazo e os princípios que orientam suas decisões."
       }
     ]
   },

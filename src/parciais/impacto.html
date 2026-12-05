@@ -1,4 +1,4 @@
-<section id="impacto" class="secao secao--escura impacto" aria-labelledby="impacto-titulo">
+<section id="impacto" class="secao impacto" aria-labelledby="impacto-titulo">
       <div class="envoltorio impacto__grade">
         {{! Coluna esquerda: título e citação (fixos ao rolar no desktop). Direita: itens, frase final e botão. No celular os blocos "desmontam". }}
         <div class="impacto__lado">
@@ -14,10 +14,13 @@
             {{#cada t.impacto.itens}}<li>{{.}}</li>
             {{/cada}}
           </ul>
-          <p class="impacto__fecho"><strong>{{t.impacto.fecho}}</strong></p>
-          <div class="chamada">
+          {{! A consequência e a ação ficam juntas num painel ameixa (o Sol só aparece sobre ameixa). }}
+          <div class="impacto__painel">
+            <p class="impacto__fecho"><strong>{{t.impacto.fecho}}</strong></p>
+            <div class="chamada">
             <a class="botao botao--sol" href="{{wa.impacto}}" data-origem="impacto"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>{{t.impacto.botao}}</a>
             <p class="apoio apoio--escuro">{{t.impacto.apoio}}</p>
+            </div>
           </div>
         </div>
       </div>

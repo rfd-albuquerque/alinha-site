@@ -197,7 +197,7 @@ test('fluxogramas: dois desenhos (atual e aprovado), cada um vertical e horizont
 test('regimentos e minutas: a entrega diz que a minuta passa por revisão de um advogado; destaques mantidos', () => {
   const t = textosBase();
   assert.match(t.servicos.itens.find((i) => i.icone === 'regimento').entrega, /revisão de um advogado/);
-  assert.deepEqual(t.servicos.itens.filter((i) => i.destaque).map((i) => i.titulo), ['Mapeamento de processos e fluxos BPMN', 'Sistemas e automações sob medida']);
+  assert.doesNotMatch(gerar()['index.html'], /cartao--destaque|cartao__arte/, 'um só estilo de cartão');
 });
 
 test('seção Sobre: só com a flag e a bio; foto em duas larguras, com alt factual, lazy e fora de og/JSON-LD', () => {
@@ -388,13 +388,15 @@ test('cabeçalho escuro: degradê horizontal ameixa -> roxo médio, logo para fu
   assert.match(css, /\.menu__lista \.menu__contato:hover \{ background: var\(--cor-sobre-escuro\); color: var\(--cor-marca\)/);
 });
 
-test('ritmo de fundos: topo e logos claros, impacto em ameixa, sobre em lilás, final em ameixa', () => {
+test('ritmo de fundos: impacto em névoa com painel ameixa, fluxogramas na faixa ameixa, sobre em lilás, final em ameixa', () => {
   const html = gerar()['index.html'];
-  assert.match(html, /<section id="impacto" class="secao secao--escura impacto"/);
+  assert.match(html, /<section id="impacto" class="secao impacto"/);
+  assert.match(html, /<section id="fluxogramas" class="secao secao--escura exemplo"/);
+  assert.equal((html.match(/class="secao secao--escura/g) || []).length, 1, 'uma só faixa escura no meio da página');
   const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');
   assert.match(css, /\.sobre \{ background: var\(--cor-marca-suave\);/);
   assert.doesNotMatch(css, /\.topo \{[^}]*background/);
-  assert.match(html.match(/<section id="impacto"[\s\S]*?<\/section>/)[0], /class="botao botao--sol" href="https:\/\/wa\.me\/[^"]+" data-origem="impacto"/);
+  assert.match(html.match(/<div class="impacto__painel">[\s\S]*?<\/section>/)[0], /class="botao botao--sol" href="https:\/\/wa\.me\/[^"]+" data-origem="impacto"/);
 });
 
 test('aviso de privacidade: texto da etapa 1, minuta só em comentário e sem fornecedores da etapa 2', () => {
@@ -488,14 +490,17 @@ test('pendências de confirmação: cada [CONFIRMAR] do código tem registro em 
   if (existsSync(doc)) assert.match(readFileSync(doc, 'utf8'), /CONFIRMAR/);
 });
 
-test('rodapé: sem a linha divisória e com a faixa do copyright de largura total', () => {
+test('rodapé: inteiro na ameixa mais escura, sem faixa de outra cor e sem linha divisória; emenda com o fechamento', () => {
   const html = gerar()['index.html'];
   const rodape = html.match(/<footer[\s\S]*<\/footer>/)[0];
   assert.match(rodape, /<div class="rodape__faixa">\s*<div class="envoltorio">\s*<p class="rodape__direitos">© 2026 <span translate="no">Alinha Processos e Sistemas<\/span><\/p>/);
   const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');
   const direitos = css.match(/\.rodape__direitos \{[^}]*\}/)[0];
   assert.doesNotMatch(direitos, /border/, 'sem linha divisória acima do copyright');
-  assert.match(css, /\.rodape__faixa \{[^}]*background/);
+  assert.doesNotMatch(css.match(/\.rodape__faixa \{[^}]*\}/)[0], /background|border/);
+  assert.match(css, /\.rodape \{ background: var\(--cor-escuro-fundo\);/);
+  assert.match(css, /\.final \{\n  background:[\s\S]*?var\(--cor-escuro-fundo\) 100%\);/, 'o degradê do fechamento termina na cor do rodapé');
+  assert.doesNotMatch(css.match(/\.final \{\n  position[^}]*\}/)[0], /border/);
 });
 
 test('final: formulário é irmão do bloco de texto (duas colunas no desktop) e vem aberto no HTML', () => {
