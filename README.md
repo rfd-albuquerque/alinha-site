@@ -16,8 +16,8 @@ Site estático: HTML, CSS e JavaScript simples, sem frameworks, sem dependência
 | `js/formulario.js` | Monta a mensagem do formulário e abre o WhatsApp. Não guarda nem envia nada |
 | `js/faixa.js` | Botão Pausar/Retomar da faixa de logos (a animação é só CSS) |
 | `js/desenho-topo.js` | Liga o ciclo do desenho do topo e o pausa (botão, fora da tela, aba oculta). Sem ele, ou com menos movimento, o desenho fica parado no estado final |
-| `js/linha-tempo.js` | Liga a linha do "Como funciona" à rolagem. Em navegadores com `animation-timeline` o trabalho é do CSS; nos outros usa IntersectionObserver |
-| `js/exemplo.js` | Monta o diagrama do exemplo uma vez, ao entrar na tela, e atende o botão "Ver de novo" |
+| `js/linha-tempo.js` | Liga a linha do método ("Como conduzo o trabalho") à rolagem. Em navegadores com `animation-timeline` o trabalho é do CSS; nos outros usa IntersectionObserver |
+| `js/exemplo.js` | Monta os dois fluxogramas uma vez, ao entrar na tela (menos de 5 s), e atende o botão "Rever as entregas" |
 | `img/clientes/` | Logos de clientes autorizados, gerados fora deste repositório |
 | `fontes/` | Montserrat (400 a 700, WOFF) e a licença SIL OFL 1.1 |
 | `img/whatsapp.svg` | Glifo oficial do WhatsApp (Meta, Brand Resource Center, versão digital RGB branca), sem alteração. Não redesenhe nem gire |
@@ -35,6 +35,7 @@ Requisito: Node.js 18 ou superior (nada para instalar com npm).
 ```powershell
 node scripts/gerar.mjs              # regenera as páginas depois de mudar config.json, textos ou modelos
 node --test scripts/gerar.test.mjs scripts/animacoes.test.mjs  # testes (links do WhatsApp, seções ocultas, escape de HTML, animações etc.)
+node scripts/conferir-texto.mjs     # confere se o texto aprovado (../conteudo/) está literal em index.html
 node scripts/contraste.mjs          # confere o contraste AA das cores de marca.css
 node scripts/gerar-og.mjs           # SOBRESCREVE og.png (usa o Chrome ou o Edge do computador); confira antes de commitar
 node scripts/servir.mjs 8080        # abre o site em http://127.0.0.1:8080, com os cabeçalhos do _headers e compressão (como o Cloudflare)
@@ -49,22 +50,22 @@ Antes de cada commit: `node scripts/gerar.mjs` e `node --test scripts/gerar.test
 
 `config.json` tem a chave `indexar`:
 
-- `false` (atual, pré-divulgação): todas as páginas saem com `noindex`, sem `canonical`; o `sitemap.xml` fica sem endereços e o `robots.txt` sem a linha `Sitemap` (a leitura continua permitida, para o buscador enxergar o `noindex`).
-- `true`: páginas indexáveis, com `canonical`, sitemap e linha `Sitemap`. A página 404 continua sempre fora.
+- `false` (pré-divulgação): todas as páginas saem com `noindex`, sem `canonical`; o `sitemap.xml` fica sem endereços e o `robots.txt` sem a linha `Sitemap` (a leitura continua permitida, para o buscador enxergar o `noindex`).
+- `true` (atual, desde 05/12/2026): páginas indexáveis, com `canonical`, sitemap e linha `Sitemap`. A página 404 continua sempre fora.
 
-Mude para `true` somente depois da revisão jurídica do aviso de privacidade. Depois: `node scripts/gerar.mjs`, testes e commit.
+A validação do aviso de privacidade pelo advogado continua pendente. Depois de mudar a chave: `node scripts/gerar.mjs`, testes e commit.
 
 ### Ligar seções ocultas
 
 - **Faixa de logos** (ligada): a lista fica em `config.json` (`logos`), com `nome`, `arquivo` (em `img/clientes/`), `largura` e `altura` do arquivo, `altura_exibicao` e `"autorizado": true`; `alt` é opcional (padrão "Logotipo da <nome>"). Para incluir ou retirar uma empresa, edite só a lista e rode o gerador: ele calcula quantas cópias cobrem telas de até 2560 px. As versões do site saem de `conteudo/logos-clientes/preparar-logos.py`, no repositório privado (recorte, WebP sem perda, sem metadados). Logo sem autorização não entra; se uma empresa pedir a retirada, remova no mesmo dia. `mostrar_logos: false` esconde a faixa.
-- **Sobre mim**: escreva a bio em `src/textos.json` (`sobre.paragrafos`), para a foto, ponha o arquivo em `img/` (retrato 4:5, mínimo 800 x 1000 px, webp) e indique o caminho em `sobre.foto` do `config.json`; vazio, a seção aparece só com texto. `mostrar_sobre` liga ou desliga a seção.
+- **Sobre mim** (ligada): título e parágrafos em `src/textos.json` (`sobre`). A foto fica em `img/` em dois tamanhos WebP 4:5 (`-480` e `-800`, sem EXIF) e `sobre.foto` no `config.json` aponta para a de 800. Sem foto (vazio), a seção aparece só com texto; `mostrar_sobre` liga ou desliga a seção.
 - **Rodapé**: `razao_social`, `cnpj` e `email` só aparecem quando preenchidos.
 
 ### Trocar o nome e a identidade
 
 1. `config.json`: `nome`, `nome_completo`, `slogan`, `descritivo` e `url_site`.
 2. `css/marca.css`: cores e fontes. Depois rode `node scripts/contraste.mjs`.
-3. Cores que não leem as variáveis do CSS: `theme-color` em `src/parciais/cabeca.html` (um teste confere se é igual a `--cor-fundo`), os SVGs (favicon, logos, padrão) e `src/og.html`.
+3. Cores que não leem as variáveis do CSS: `theme-color` em `src/parciais/cabeca.html` (um teste confere se é igual à cor do cabeçalho em `marca.css`), os SVGs (favicon, logos, padrão) e `src/og.html`.
 4. A fonte fica em cache por um ano (`_headers`): se trocar o arquivo, **mude o nome dele** e atualize `css/marca.css` e o `preload` em `cabeca.html`.
 5. `node scripts/gerar.mjs` e testes.
 
@@ -83,11 +84,10 @@ Mude para `true` somente depois da revisão jurídica do aviso de privacidade. D
 - O aviso de `privacidade.html` é o da etapa 1 (site e atendimento humano), em `src/paginas/privacidade.html`. É uma minuta para revisão jurídica: não substitui assessoria de advogado.
 - Células da tabela de fornecedores marcadas como "[a confirmar]" só mudam com confirmação em fonte oficial.
 
-## Pendências (01/12/2026)
+## Pendências (05/12/2026)
 
-- **Aviso de privacidade:** validação definitiva pelo advogado. Trava a divulgação; depois dela, mudar `indexar` para `true`.
-- **Logos de clientes:** a autorização das quatro empresas foi informada pelo Rafael; falta guardar o registro (mensagem, e-mail ou documento), **fora deste repositório**, que é público.
-- Antes de divulgar: conferir se o número usa o WhatsApp Business e rever os "[a confirmar]" da tabela de fornecedores.
-- Seção "Sobre mim" (oculta): bio e foto, quando o Rafael decidir mostrar.
-- Prazo típico de projeto e se a primeira conversa será gratuita (muda o texto do botão final).
+- **Aviso de privacidade:** validação definitiva pelo advogado; o site já está liberado para indexação.
+- Rever os "[a confirmar]" da tabela de fornecedores e conferir se o número usa o WhatsApp Business.
+- Citação da ABES e nome do veículo: revisão do advogado.
+- **Logos de clientes:** guardar o registro da autorização **fora deste repositório**, que é público.
 - Depois: depoimentos e cases reais, com autorização.

@@ -8,7 +8,7 @@
 
   "url_site": "https://alinha-processos.pages.dev",
   "indexar": true,
-  "_indexar_leia": "false = pré-divulgação: todas as páginas pedem aos buscadores para não indexar. Mude para true só depois da revisão do advogado no aviso de privacidade (docs/publicacao-cloudflare.md).",
+  "_indexar_leia": "false = pré-divulgação: todas as páginas pedem aos buscadores para não indexar. Está true desde 05/12/2026 (missão 10); a validação do aviso de privacidade pelo advogado continua pendente (docs/publicacao-cloudflare.md).",
   "cidade": "Caruaru",
   "uf": "PE",
   "idioma": "pt-BR",

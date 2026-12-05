@@ -482,7 +482,7 @@ test('conferência literal acusa parágrafo trocado e link ausente', () => {
   assert.deepEqual(r.hrefsFaltando, ['https://exemplo.org/a']);
 });
 
-test('pendências de confirmação: cada [CONFIRMAR] do código tem registro em docs/pendencias-cro.md e nada disso vai para a página', () => {
+test('pendências de confirmação: lista presente em textos.json, registro em docs/pendencias-cro.md e nenhum marcador na página', () => {
   const dados = textosBase();
   assert.ok(Array.isArray(dados._confirmar) && dados._confirmar.length >= 5);
   for (const [nome, html] of Object.entries(gerar())) assert.doesNotMatch(html, /CONFIRMAR/, `${nome}: marcador interno vazou`);

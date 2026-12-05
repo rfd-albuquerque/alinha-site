@@ -16,11 +16,11 @@
         <div class="exemplo__painel">
           {{! Dois documentos ilustrativos: processo atual e aprovado para implantação. Cada um tem versão vertical (celular) e horizontal; a que não está em uso fica com display: none. }}
           <figure class="quadro quadro--atual">
-            <figcaption class="quadro__titulo">{{#cada t.fluxogramas.tabela.linhas}}{{#se @indice}}{{senao}}{{entrega}}{{/se}}{{/cada}} <span class="quadro__selo">{{t.fluxogramas.ilustrativo}}</span></figcaption>
+            <figcaption class="quadro__titulo">{{t.fluxogramas.tabela.linhas.0.entrega}} <span class="quadro__selo">{{t.fluxogramas.ilustrativo}}</span></figcaption>
             {{> desenho-atual}}
           </figure>
           <figure class="quadro quadro--aprovado">
-            <figcaption class="quadro__titulo">{{#cada t.fluxogramas.tabela.linhas}}{{#se @indice}}{{entrega}}{{/se}}{{/cada}} <span class="quadro__selo">{{t.fluxogramas.ilustrativo}}</span></figcaption>
+            <figcaption class="quadro__titulo">{{t.fluxogramas.tabela.linhas.1.entrega}} <span class="quadro__selo">{{t.fluxogramas.ilustrativo}}</span></figcaption>
             {{> desenho-aprovado}}
           </figure>
           {{! Nasce oculto: js/exemplo.js mostra quando os diagramas se montam (uma vez, ao entrar na tela). }}

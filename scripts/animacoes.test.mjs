@@ -86,7 +86,7 @@ test('linha do método: progresso por rolagem em CSS com reserva por Intersectio
   assert.doesNotMatch(vivo, /etapa__corpo|\.etapa p|opacity:\s*0|visibility:\s*hidden|display:\s*none/);
 });
 
-test('exemplo animado: linhas com pathLength, doze passos nos dois desenhos, sem marker, botão Ver de novo', () => {
+test('exemplo animado: linhas com pathLength, doze passos nos dois desenhos, sem marker, botão Rever as entregas', () => {
   const h = html();
   const svgs = [...h.matchAll(/<svg class="fluxo fluxo--(?:vertical|horizontal)"[\s\S]*?<\/svg>/g)].map((m) => m[0]);
   assert.equal(svgs.length, 4);
