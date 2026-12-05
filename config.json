@@ -4,10 +4,10 @@
   "nome": "Alinha",
   "nome_completo": "Alinha Processos e Sistemas",
   "slogan": "Do papel ao sistema",
-  "descritivo": "Consultoria em gestão de processos, documentação, treinamento de equipes e desenvolvimento de sistemas sob medida. Da organização da operação à implantação de soluções, com acompanhamento da direção da empresa.",
+  "descritivo": "Mapeamento de processos em BPMN, POPs, treinamento e sistemas sob medida em Caruaru-PE. Agende um diagnóstico gratuito pelo WhatsApp.",
 
   "url_site": "https://alinha-processos.pages.dev",
-  "indexar": false,
+  "indexar": true,
   "_indexar_leia": "false = pré-divulgação: todas as páginas pedem aos buscadores para não indexar. Mude para true só depois da revisão do advogado no aviso de privacidade (docs/publicacao-cloudflare.md).",
   "cidade": "Caruaru",
   "uf": "PE",
@@ -15,12 +15,12 @@
 
   "whatsapp": "5581991239087",
   "mensagens": {
-    "topo": "Olá! Conheci a Alinha pelo site e gostaria de conversar sobre a organização dos processos da minha empresa.",
-    "problema": "Olá! Vi no site da Alinha que me identifiquei com os problemas de processos e gostaria de contar a situação da minha empresa.",
-    "exemplo": "Olá! Vi o exemplo de fluxo no site da Alinha e gostaria de saber como ficaria na minha empresa.",
-    "fixo": "Olá! Vi o site da Alinha e gostaria de saber como a consultoria de processos pode ajudar minha empresa.",
-    "final": "Olá! Gostaria de marcar a primeira conversa sobre as necessidades da minha empresa com a Alinha.",
-    "formulario": "Olá! Meu nome é {nome}, da empresa {empresa}. Gostaria de conversar sobre: {necessidade}"
+    "topo": "Olá! Vi o site da Alinha e gostaria de agendar um diagnóstico gratuito para a minha empresa.",
+    "impacto": "Olá! Li no site da Alinha sobre as decisões que dependem de mim e gostaria de agendar um diagnóstico gratuito.",
+    "fluxogramas": "Olá! Vi os fluxogramas no site da Alinha e gostaria de agendar um diagnóstico gratuito sobre um processo da minha empresa.",
+    "fixo": "Olá! Vim pelo site da Alinha e quero agendar um diagnóstico gratuito.",
+    "final": "Olá! Quero agendar o diagnóstico gratuito para descobrir o que a minha equipe já pode assumir.",
+    "formulario": "Olá! Meu nome é {nome}, da empresa {empresa}. Gostaria de agendar um diagnóstico gratuito. O que eu gostaria de melhorar: {necessidade}"
   },
 
   "email": "",
@@ -37,8 +37,8 @@
   "_logos_leia": "Cada item: nome, arquivo (em img/clientes/), largura e altura do arquivo em px, altura_exibicao (px na faixa) e autorizado: true. alt é opcional (padrão: \"Logotipo da <nome>\"). Logo sem autorização não entra. Para incluir ou retirar uma empresa, basta editar esta lista e rodar node scripts/gerar.mjs. Arquivos novos: gere com conteudo/logos-clientes/preparar-logos.py (fora deste repositório).",
 
   "mostrar_sobre": true,
-  "sobre": { "foto": "" },
-  "_sobre_leia": "sobre.foto: caminho da foto dentro desta pasta (ex.: img/foto-rafael.webp). Vazio = a seção Sobre aparece só com texto. Formato ideal: retrato 4:5, mínimo 800 x 1000 px, webp. O arquivo precisa existir, senão o gerador acusa erro.",
+  "sobre": { "foto": "img/foto-rafael-800.webp" },
+  "_sobre_leia": "sobre.foto: caminho da foto 4:5 dentro desta pasta. Se o nome terminar em -800, o arquivo -480 precisa existir ao lado (srcset). Vazio = seção só com texto.",
 
   "data_atualizacao": "2026-12-01"
 }

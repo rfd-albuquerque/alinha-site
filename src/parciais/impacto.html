@@ -1,0 +1,24 @@
+<section id="impacto" class="secao secao--escura impacto" aria-labelledby="impacto-titulo">
+      <div class="envoltorio impacto__grade">
+        {{! Coluna esquerda: título e citação (fixos ao rolar no desktop). Direita: itens, frase final e botão. No celular os blocos "desmontam". }}
+        <div class="impacto__lado">
+          <h2 id="impacto-titulo">{{t.impacto.titulo}}</h2>
+          {{! Citação literal com link para a matéria (texto aprovado de 05/12/2026). Revisão do advogado pendente (CLAUDE.md). }}
+          <figure class="citacao">
+            <blockquote class="citacao__trecho" cite="{{t.impacto.citacao.url}}"><p>{{t.impacto.citacao.trecho}}</p></blockquote>
+            <figcaption class="citacao__fonte">{{t.impacto.citacao.autor}}, {{t.impacto.citacao.veiculo}}, <time datetime="{{t.impacto.citacao.data_iso}}">{{t.impacto.citacao.data}}</time>. <a href="{{t.impacto.citacao.url}}" target="_blank" rel="noopener noreferrer">{{t.impacto.citacao.materia}}<span class="so-leitor"> {{t.impacto.citacao.nova_aba}}</span></a></figcaption>
+          </figure>
+        </div>
+        <div class="impacto__corpo">
+          <ul class="sinais">
+            {{#cada t.impacto.itens}}<li>{{.}}</li>
+            {{/cada}}
+          </ul>
+          <p class="impacto__fecho"><strong>{{t.impacto.fecho}}</strong></p>
+          <div class="chamada">
+            <a class="botao botao--sol" href="{{wa.impacto}}" data-origem="impacto"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>{{t.impacto.botao}}</a>
+            <p class="apoio apoio--escuro">{{t.impacto.apoio}}</p>
+          </div>
+        </div>
+      </div>
+    </section>

@@ -151,7 +151,7 @@ export function validarConfig(config) {
   ['nome', 'nome_completo', 'slogan', 'descritivo', 'url_site', 'whatsapp', 'data_atualizacao'].forEach(exigir);
   if (config.whatsapp && !/^55\d{10,11}$/.test(config.whatsapp)) erros.push('config.whatsapp deve ter só números: 55 + DDD + número');
   if (config.url_site && !/^https:\/\/[^/\s]+$/.test(config.url_site)) erros.push('config.url_site deve começar com https:// e não terminar com /');
-  for (const origem of ['topo', 'problema', 'exemplo', 'final', 'fixo', 'formulario']) {
+  for (const origem of ['topo', 'impacto', 'fluxogramas', 'final', 'fixo', 'formulario']) {
     if (!config.mensagens?.[origem]?.trim()) erros.push(`config.mensagens.${origem} está vazia`);
   }
   for (const chave of ['{nome}', '{empresa}', '{necessidade}']) {
@@ -213,6 +213,15 @@ export function marcarDestaques(titulo, destaques = []) {
   return html;
 }
 
+// Foto "…-800.webp" ganha a variante "…-480.webp" no srcset; outros nomes saem sem srcset.
+const variante480 = (foto) => (/-800\.(\w+)$/.test(foto || '') ? foto.replace(/-800\.(\w+)$/, '-480.$1') : '');
+const srcsetFoto = (foto) => (variante480(foto) ? `/${variante480(foto)} 480w, /${foto} 800w` : '');
+
+export function validarCitacao(c) {
+  if (!/^https:\/\/[^\s"<>]+$/.test(c?.url || '')) throw new Error('textos.impacto.citacao.url deve ser um endereço https');
+  if (String(c.trecho).trim().split(/\s+/).length > 20) throw new Error('textos.impacto.citacao.trecho passa de 20 palavras');
+}
+
 export function montarDados(config, textos, versoes = {}) {
   validarConfig(config);
   const avisos = [];
@@ -248,8 +257,8 @@ export function montarDados(config, textos, versoes = {}) {
       t: textos,
       wa: {
         topo: linkWhatsApp(config.whatsapp, config.mensagens.topo),
-        problema: linkWhatsApp(config.whatsapp, config.mensagens.problema),
-        exemplo: linkWhatsApp(config.whatsapp, config.mensagens.exemplo),
+        impacto: linkWhatsApp(config.whatsapp, config.mensagens.impacto),
+        fluxogramas: linkWhatsApp(config.whatsapp, config.mensagens.fluxogramas),
         final: linkWhatsApp(config.whatsapp, config.mensagens.final),
         fixo: linkWhatsApp(config.whatsapp, config.mensagens.fixo),
       },
@@ -262,6 +271,7 @@ export function montarDados(config, textos, versoes = {}) {
       faixa: montarFaixa(logosAutorizados),
       mostrar_sobre: mostrarSobre,
       tem_foto_sobre: Boolean(config.sobre?.foto),
+      foto_srcset: srcsetFoto(config.sobre?.foto),
       jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
       v: versoes,
     },
@@ -295,7 +305,10 @@ export function gerarSite({ raiz = RAIZ, config, textos } = {}) {
   }
 
   const { dados, avisos } = montarDados(config, textos, versoes);
-  if (config.sobre?.foto && !existsSync(join(raiz, config.sobre.foto))) throw new Error(`config.sobre.foto aponta para ${config.sobre.foto}, mas o arquivo não existe em site/.`);
+  validarCitacao(textos.impacto.citacao);
+  for (const arq of [config.sobre?.foto, variante480(config.sobre?.foto)]) {
+    if (arq && !existsSync(join(raiz, arq))) throw new Error(`config.sobre.foto aponta para ${arq}, mas o arquivo não existe em site/.`);
+  }
   const cacheParciais = new Map();
   const parcial = (nome) => {
     if (!/^[a-z0-9-]+$/.test(nome)) throw new Error(`Nome de parcial inválido: ${nome}`);
@@ -307,7 +320,7 @@ export function gerarSite({ raiz = RAIZ, config, textos } = {}) {
   for (const p of PAGINAS) {
     const t = textos;
     const titulos = {
-      'index.html': `${t.titulo_pagina} | ${config.nome_completo}`,
+      'index.html': t.titulo_pagina,
       'privacidade.html': `${t.privacidade.titulo} | ${config.nome_completo}`,
       '404.html': `${t.pagina_404.titulo} | ${config.nome_completo}`,
     };

@@ -297,29 +297,29 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 /* Problema: um destaque por bloco. Dores = lista limpa de marcadores iguais; citação = só a barra lateral;
    frase de virada = só peso tipográfico. Coluna esquerda (título + citação) fica fixa ao rolar no desktop. */
 /* Seção de impacto (02/12/2026): faixa ameixa, como o fechamento. Usa o degradê e a textura de .secao--escura. */
-.problema { --detalhe: var(--cor-sol); }
-.problema :focus-visible { outline-color: var(--cor-sol); }
-.problema__grade { display: grid; gap: 1.75rem; }
-.problema__lado, .problema__corpo { display: contents; }
-.problema h2 { order: 1; margin: 0; max-width: 20ch; font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); line-height: 1.12; }
+.impacto { --detalhe: var(--cor-sol); }
+.impacto :focus-visible { outline-color: var(--cor-sol); }
+.impacto__grade { display: grid; gap: 1.75rem; }
+.impacto__lado, .impacto__corpo { display: contents; }
+.impacto h2 { order: 1; margin: 0; max-width: 20ch; font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); line-height: 1.12; }
 .sinais { order: 2; margin: 0; padding: 0; list-style: none; }
 .sinais li { position: relative; padding: 0.6rem 0 0.6rem 1.6rem; font-size: 1.2rem; line-height: 1.45; }
 .sinais li::before {
   content: ""; position: absolute; left: 0.1rem; top: 1.4rem;
   width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--cor-sol);
 }
-.problema .citacao { order: 3; margin: 0.5rem 0 0; }
-.problema__fecho {
+.impacto .citacao { order: 3; margin: 0.5rem 0 0; }
+.impacto__fecho {
   order: 4; margin: 0.75rem 0 0; max-width: 32ch;
   color: var(--cor-sol); font-family: var(--fonte-titulo); font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem); font-weight: 700; line-height: 1.35;
 }
-.problema .chamada { order: 5; }
+.impacto .chamada { order: 5; }
 @media (min-width: 60rem) {
-  .problema__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5rem; align-items: start; }
-  .problema__lado { display: block; position: sticky; top: 7.5rem; }
-  .problema__corpo { display: block; }
-  .problema .citacao { margin-top: 2.5rem; }
-  .problema__fecho { margin-top: 2.25rem; margin-bottom: 1.75rem; }
+  .impacto__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5rem; align-items: start; }
+  .impacto__lado { display: block; position: sticky; top: 7.5rem; }
+  .impacto__corpo { display: block; }
+  .impacto .citacao { margin-top: 2.5rem; }
+  .impacto__fecho { margin-top: 2.25rem; margin-bottom: 1.75rem; }
 }
 
 /* Serviços (v2): os dois diferenciais são cartões ameixa com um trecho do fluxo e da tela do sistema;
@@ -361,8 +361,8 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   .cartao:not(.cartao--destaque) { display: flex; flex-direction: column; }
   .cartao:not(.cartao--destaque) .cartao__icone { margin-bottom: 0.9rem; }
   /* A linha "Resolve" fica na base de cada cartão, alinhada entre eles. */
-  .cartao:not(.cartao--destaque) p:not(.cartao__resolve) { margin-bottom: 0.9rem; }
-  .cartao:not(.cartao--destaque) .cartao__resolve { margin-top: auto; }
+  .cartao:not(.cartao--destaque) p:not(.cartao__entrega) { margin-bottom: 0.9rem; }
+  .cartao:not(.cartao--destaque) .cartao__entrega { margin-top: auto; }
 }
 
 /* Método: uma linha do tempo vertical. Cada fase pinta seu trecho da linha; um losango
@@ -785,9 +785,9 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 /* Problema: citação curta com a fonte em texto (sem link). */
 .citacao { margin: 2rem 0 0; }
 .citacao__trecho { margin: 0; padding-left: 1rem; border-left: 3px solid var(--cor-destaque); }
-.problema .citacao__trecho { border-left-color: var(--cor-sol); }
-.problema .citacao__trecho p { color: var(--cor-sobre-escuro); }
-.problema .citacao__fonte { color: var(--cor-sobre-escuro-suave); }
+.impacto .citacao__trecho { border-left-color: var(--cor-sol); }
+.impacto .citacao__trecho p { color: var(--cor-sobre-escuro); }
+.impacto .citacao__fonte { color: var(--cor-sobre-escuro-suave); }
 .citacao__trecho p { max-width: none; margin: 0; color: var(--cor-texto); font-family: var(--fonte-titulo); font-size: clamp(1.08rem, 1rem + 0.4vw, 1.25rem); font-weight: 600; line-height: 1.4; }
 .citacao__trecho p::before { content: "\201C"; }
 .citacao__trecho p::after { content: "\201D"; }
@@ -797,10 +797,10 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 .servicos__cabeca { max-width: 46rem; margin-bottom: 2rem; }
 .servicos__cabeca h2 { margin-bottom: 0.9rem; }
 .servicos__intro { margin: 0; color: var(--cor-texto-suave); font-size: 1.15rem; }
-.cartao .cartao__resolve { margin: 0.9rem 0 0; padding-top: 0.8rem; border-top: 1px solid var(--cor-linha); color: var(--cor-texto); font-size: 0.92rem; line-height: 1.45; }
-.cartao .cartao__resolve strong { color: var(--cor-marca); }
-.cartao--destaque .cartao__resolve { border-top-color: var(--cor-linha-escura); color: var(--cor-sobre-escuro-suave); }
-.cartao--destaque .cartao__resolve strong { color: var(--cor-sol); }
+.cartao .cartao__entrega { margin: 0.9rem 0 0; padding-top: 0.8rem; border-top: 1px solid var(--cor-linha); color: var(--cor-texto); font-size: 0.92rem; line-height: 1.45; }
+.cartao .cartao__entrega strong { color: var(--cor-marca); }
+.cartao--destaque .cartao__entrega { border-top-color: var(--cor-linha-escura); color: var(--cor-sobre-escuro-suave); }
+.cartao--destaque .cartao__entrega strong { color: var(--cor-sol); }
 
 /* Método em quatro fases: um bloco de texto por fase. */
 .etapa__corpo p { margin: 0.1rem 0 0; }
@@ -827,7 +827,7 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 .formulario-caixa .formulario { margin-top: 0.75rem; gap: 0.9rem; padding: 1.25rem; }
 .formulario-caixa .campo textarea { min-height: 5rem; }
 /* Cartões compactos: a linha "Resolve" ocupa a largura toda, abaixo do ícone e do texto. */
-.cartao:not(.cartao--destaque) .cartao__resolve { grid-column: 1 / -1; }
+.cartao:not(.cartao--destaque) .cartao__entrega { grid-column: 1 / -1; }
 .botao { text-wrap: balance; }
 .pergunta p:has(+ .pergunta__passos) { padding-bottom: 0.6rem; }
 .formulario-caixa__resumo:hover { color: var(--cor-sol); }
@@ -844,4 +844,33 @@ body:has(> .texto-legal) > .rodape { flex: none; }
   .formulario-caixa__resumo::after { display: none; }
   .formulario-caixa .formulario { margin-top: 1.25rem; padding: 0; background: transparent; box-shadow: none; border-radius: 0; }
   .formulario-caixa .campo textarea { min-height: 6.5rem; }
+}
+
+/* ---------- Missão 10: estrutura nova (o refinamento visual vem na fase 2) ---------- */
+.topo__sub p { margin-bottom: 0.75rem; }
+.impacto__fecho strong { font-weight: 700; }
+.citacao__fonte a { color: var(--cor-sobre-escuro); }
+.cartao__entrega { margin-top: auto; }
+.entregas { width: 100%; max-width: 60rem; margin: 2rem 0 0; border-collapse: collapse; text-align: left; }
+.entregas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.entregas tr, .entregas th, .entregas td { display: block; }
+.entregas tr { padding: 0.9rem 0; border-top: 1px solid var(--cor-linha); }
+.entregas th { text-align: left; color: var(--cor-marca); }
+@media (min-width: 48rem) {
+  .entregas thead { position: static; width: auto; height: auto; clip-path: none; display: table-header-group; }
+  .entregas tr { display: table-row; padding: 0; }
+  .entregas th, .entregas td { display: table-cell; padding: 0.9rem 1.5rem 0.9rem 0; vertical-align: top; text-align: left; border-bottom: 1px solid var(--cor-linha); }
+  .entregas th[scope="row"] { width: 18rem; }
+}
+.exemplo .exemplo__nota { margin-top: 1rem; color: var(--cor-texto-suave); text-align: left; }
+.quadro { margin: 0; }
+.quadro + .quadro { margin-top: 2rem; }
+.quadro__titulo { margin-bottom: 0.75rem; color: var(--cor-sobre-escuro); font-weight: 700; }
+.quadro__selo { margin-left: 0.5rem; color: var(--cor-sobre-escuro-suave); font-size: 0.8125rem; font-weight: 400; }
+.f-tarefa--espera { stroke-dasharray: 6 4; }
+.f-retorno { fill: none; stroke: var(--cor-sobre-escuro-suave); stroke-width: 1.75; stroke-dasharray: 5 5; }
+.quadro--aprovado { --base: 2.4s; }
+@media (prefers-reduced-motion: no-preference) {
+  .exemplo--rodando .quadro--aprovado .x { animation-delay: calc(var(--t, 0s) + var(--base)); }
+  .exemplo--rodando .quadro--aprovado .f-ponta.x { animation-delay: calc(var(--t, 0s) + var(--base) + 0.4s); }
 }

@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import { conferir, TEXTO_APROVADO } from './conferir-texto.mjs';
 import { gerarSite, validarConfig, formatarTelefone, compilar, renderizar, montarFaixa, marcarDestaques, ESPACO_LOGOS } from './gerar.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -28,27 +30,23 @@ test('os arquivos gravados estão atualizados em relação a config e modelos', 
   }
 });
 
-test('botões de WhatsApp (topo, problema, exemplo, final), a barra fixa do celular e o link do rodapé, cada um com a mensagem aprovada e a origem certa', () => {
+test('botões de WhatsApp (topo, impacto, fluxogramas, final), barra fixa e rodapé, cada um com sua mensagem e origem', () => {
   const html = gerar()['index.html'];
   const config = configBase();
   const links = [...html.matchAll(/<a [^>]*href="(https:\/\/wa\.me\/[^"]+)"[^>]*data-origem="([a-z]+)"/g)];
   assert.equal(links.length, 6);
   const porOrigem = Object.fromEntries(links.map(([, href, origem]) => [origem, decodificarEntidades(href)]));
-  for (const origem of ['topo', 'problema', 'exemplo', 'final', 'fixo']) {
+  const chaves = ['topo', 'impacto', 'fluxogramas', 'final', 'fixo'];
+  for (const origem of chaves) {
     const url = new URL(porOrigem[origem]);
     assert.equal(url.pathname, `/${config.whatsapp}`);
     assert.equal(url.searchParams.get('text'), config.mensagens[origem]);
+    assert.match(config.mensagens[origem], /diagnóstico gratuito/);
   }
-  assert.match(porOrigem.topo, /Ol%C3%A1!%20Conheci%20a%20Alinha%20pelo%20site/);
-  // O link do rodapé usa a mensagem do topo.
+  assert.match(porOrigem.topo, /diagn%C3%B3stico%20gratuito/);
   assert.equal(new URL(porOrigem.rodape).searchParams.get('text'), config.mensagens.topo);
-  assert.equal(new URL(porOrigem.rodape).pathname, `/${config.whatsapp}`);
-  // A barra fixa do celular tem mensagem própria, diferente das demais, para medir a origem pelo texto.
-  assert.notEqual(config.mensagens.fixo, config.mensagens.topo);
-  assert.notEqual(config.mensagens.fixo, config.mensagens.final);
-  // Cada botão tem mensagem própria: dá para saber de qual seção veio o contato.
-  const mensagens = ['topo', 'problema', 'exemplo', 'final', 'fixo'].map((o) => config.mensagens[o]);
-  assert.equal(new Set(mensagens).size, mensagens.length);
+  assert.equal(new Set(chaves.map((o) => config.mensagens[o])).size, chaves.length);
+  for (const chave of ['{nome}', '{empresa}', '{necessidade}']) assert.ok(config.mensagens.formulario.includes(chave));
 });
 
 test('um único h1 e todas as âncoras internas existem', () => {
@@ -60,7 +58,8 @@ test('um único h1 e todas as âncoras internas existem', () => {
   for (const [, alvo] of html.matchAll(/href="#([^"]+)"|<use href="#([^"]+)"/g)) if (alvo) assert.ok(ids.includes(alvo));
 });
 
-test('sem script ou estilo inline e sem recurso externo', () => {
+test('sem script ou estilo inline e sem recurso externo; o único link externo além do WhatsApp é a matéria citada', () => {
+  const materia = textosBase().impacto.citacao.url;
   for (const [nome, html] of Object.entries(gerar())) {
     if (!nome.endsWith('.html')) continue;
     assert.doesNotMatch(html, /\sstyle=/, `${nome}: atributo style`);
@@ -69,13 +68,12 @@ test('sem script ou estilo inline e sem recurso externo', () => {
     for (const [, tipo, corpo] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
       if (corpo.trim()) assert.match(tipo, /application\/ld\+json/, `${nome}: script inline executável`);
     }
-    // Nenhum recurso (src) vem de fora e não há link externo além do WhatsApp (decisão de 02/12/2026: zero links de saída).
     for (const [, url] of html.matchAll(/\ssrc="(https?:[^"]+)"/g)) assert.fail(`${nome}: recurso externo ${url}`);
     for (const [, url] of html.matchAll(/<[a-z]+ [^>]*\shref="(https?:[^"]+)"[^>]*>/g)) {
-      if (url.startsWith('https://wa.me/') || url.startsWith(configBase().url_site)) continue;
+      if (url.startsWith('https://wa.me/') || url.startsWith(configBase().url_site) || url === materia) continue;
       assert.fail(`${nome}: link externo não previsto ${url}`);
     }
-    assert.doesNotMatch(html, /target="_blank"/, `${nome}: nenhum link abre em nova aba`);
+    for (const [tag] of html.matchAll(/<a [^>]*target="_blank"[^>]*>/g)) assert.match(tag, /rel="noopener noreferrer"/, `${nome}: ${tag}`);
   }
 });
 
@@ -151,18 +149,12 @@ test('configuração dos logos: medidas obrigatórias', () => {
   assert.throws(() => validarConfig({ ...configBase(), logos: [logoX({ arquivo: 'https://exemplo.com/x.png' })] }), /arquivo/);
 });
 
-test('botões: textos específicos por seção, "Abrir no WhatsApp" no formulário e nenhum "Falar no WhatsApp" genérico', () => {
+test('botões: "Agende um diagnóstico gratuito" nas seções e na barra fixa; "Abrir mensagem no WhatsApp" no formulário', () => {
   const html = gerar()['index.html'];
-  const rotulos = [...html.matchAll(/<a [^>]*data-origem="(topo|problema|exemplo|final|fixo)"[^>]*>(?:<svg[\s\S]*?<\/svg>)?([^<]+)<\/a>/g)].map((m) => [m[1], m[2].trim()]);
-  assert.deepEqual(rotulos, [
-    ['topo', 'Conversar sobre a minha empresa'],
-    ['problema', 'Reconheço isso na minha empresa'],
-    ['exemplo', 'Ver como ficaria na minha empresa'],
-    ['final', 'Marcar a primeira conversa'],
-    ['fixo', 'Falar com o Rafael'],
-  ]);
+  const rotulos = [...html.matchAll(/<a [^>]*data-origem="(topo|impacto|fluxogramas|final|fixo)"[^>]*>(?:<svg[\s\S]*?<\/svg>)?([^<]+)<\/a>/g)].map((m) => [m[1], m[2].trim()]);
+  assert.deepEqual(rotulos, ['topo', 'impacto', 'fluxogramas', 'final', 'fixo'].map((o) => [o, 'Agende um diagnóstico gratuito']));
   assert.doesNotMatch(html, /Falar no WhatsApp/);
-  assert.match(html, /<button class="botao[^"]*" type="submit">[\s\S]*?Abrir no WhatsApp<\/button>/);
+  assert.match(html, /<button class="botao[^"]*" type="submit">[\s\S]*?Abrir mensagem no WhatsApp<\/button>/);
 });
 
 test('sem rótulo acima do h1 e sem caixa-alta forçada no CSS', () => {
@@ -184,47 +176,55 @@ test('como funciona: uma linha do tempo com as quatro fases, uma etapa-bloco por
   assert.doesNotMatch(metodo, /fase__faixa/, 'sem rótulo "Etapa N": o número do círculo é o da fase');
 });
 
-test('exemplo de fluxo: rótulo "Exemplo" visível, dois desenhos com título e descrição, sem pessoa', () => {
+test('fluxogramas: dois desenhos (atual e aprovado), cada um vertical e horizontal, com "Exemplo ilustrativo" e sem pessoa', () => {
   const html = gerar()['index.html'];
-  const secao = html.match(/<section id="exemplo"[\s\S]*?<\/section>/)[0];
-  assert.ok(html.indexOf('id="exemplo"') < html.indexOf('id="metodo"') && html.indexOf('id="metodo"') < html.indexOf('id="perguntas"'), 'o exemplo vem antes do método');
-  assert.match(secao, /<p class="etiqueta">Exemplo de fluxo BPMN<\/p>/);
+  const secao = html.match(/<section id="fluxogramas"[\s\S]*?<\/section>/)[0];
+  assert.ok(html.indexOf('id="fluxogramas"') < html.indexOf('id="metodo"'));
+  assert.match(secao, /<p class="etiqueta">Mapeamento em BPMN<\/p>/);
+  assert.equal((secao.match(/<th scope="row">/g) || []).length, 2);
   const svgs = [...secao.matchAll(/<svg class="fluxo fluxo--(vertical|horizontal)"[^>]*role="img" aria-labelledby="([^"]+)"[^>]*>([\s\S]*?)<\/svg>/g)];
-  assert.deepEqual(svgs.map((m) => m[1]), ['vertical', 'horizontal']);
+  assert.deepEqual(svgs.map((m) => m[1]), ['vertical', 'horizontal', 'vertical', 'horizontal']);
   for (const [, , rotulos, corpo] of svgs) {
     const [titulo, desc] = rotulos.split(' ');
     assert.match(corpo, new RegExp(`<title id="${titulo}">[^<]{10,}</title>`));
     assert.match(corpo, new RegExp(`<desc id="${desc}">[^<]{80,}</desc>`));
   }
-  assert.doesNotMatch(secao.replace(/<div class="chamada">[\s\S]*?<\/div>/, ''), /Rafael/, 'o exemplo não tem pessoa');
+  assert.equal((secao.match(/Exemplo ilustrativo/g) || []).length, 2);
+  assert.match(secao, /<button type="button" class="exemplo__repetir"[^>]*hidden>Rever as entregas<\/button>/);
+  assert.doesNotMatch(secao.replace(/<div class="chamada">[\s\S]*?<\/div>/, ''), /Rafael/);
 });
 
-test('regimentos e minutas: cartão curto e aviso completo no FAQ', () => {
+test('regimentos e minutas: a entrega diz que a minuta passa por revisão de um advogado; destaques mantidos', () => {
   const t = textosBase();
-  const cartao = t.servicos.itens.find((i) => i.icone === 'regimento');
-  assert.match(cartao.texto, /advogado/);
-  assert.match(cartao.texto, /não substitui assessoria jurídica/);
-  const destaques = t.servicos.itens.filter((i) => i.destaque).map((i) => i.titulo);
-  assert.deepEqual(destaques, ['Mapeamento de processos e fluxos BPMN','Sistemas e automações sob medida']);
+  assert.match(t.servicos.itens.find((i) => i.icone === 'regimento').entrega, /revisão de um advogado/);
+  assert.deepEqual(t.servicos.itens.filter((i) => i.destaque).map((i) => i.titulo), ['Mapeamento de processos e fluxos BPMN', 'Sistemas e automações sob medida']);
 });
 
-test('seção Sobre só aparece com a flag e a bio preenchida; a foto só com o caminho configurado', () => {
+test('seção Sobre: só com a flag e a bio; foto em duas larguras, com alt factual, lazy e fora de og/JSON-LD', () => {
   assert.doesNotMatch(gerar((c) => { c.mostrar_sobre = false; })['index.html'], /id="sobre"/);
-  assert.doesNotMatch(gerar((c) => { c.mostrar_sobre = true; }, (t) => { t.sobre.paragrafos = []; })['index.html'], /id="sobre"/);
-  const html = gerar((c) => { c.mostrar_sobre = true; c.sobre = { foto: '' }; }, (t) => { t.sobre.paragrafos = ['Texto da bio.']; })['index.html'];
-  assert.match(html, /id="sobre"/);
-  assert.doesNotMatch(html, /sobre__foto/);
-  // Padrão do projeto: foto vazia, seção só com texto.
-  const padrao = gerar()['index.html'];
-  assert.match(padrao, /id="sobre"/);
-  assert.doesNotMatch(padrao, /sobre__foto|rafael-500/);
-  assert.equal(JSON.parse(readFileSync(join(RAIZ, 'config.json'), 'utf8')).sobre.foto, '');
-  // Com o campo preenchido (e o arquivo existindo), a foto 4:5 entra ao lado do texto.
-  const comFoto = gerar((c) => { c.sobre = { foto: 'img/clientes/grupo-n9.webp' }; })['index.html'];
-  assert.match(comFoto, /<img class="sobre__foto" src="\/img\/clientes\/grupo-n9\.webp" alt="Rafael Albuquerque" width="800" height="1000"/);
-  // Campo apontando para arquivo inexistente ou fora da pasta do site: erro claro.
+  assert.doesNotMatch(gerar(() => {}, (t) => { t.sobre.paragrafos = []; })['index.html'], /id="sobre"/);
+  assert.doesNotMatch(gerar((c) => { c.sobre = { foto: '' }; })['index.html'], /sobre__foto/);
+  const html = gerar()['index.html'];
+  const img = html.match(/<img class="sobre__foto"[^>]*>/)[0];
+  assert.match(img, /src="\/img\/foto-rafael-800\.webp"/);
+  assert.match(img, /srcset="\/img\/foto-rafael-480\.webp 480w, \/img\/foto-rafael-800\.webp 800w"/);
+  assert.match(img, /sizes="[^"]+"/);
+  assert.match(img, /alt="Retrato de Rafael Albuquerque, de óculos, barba e camiseta vinho, de braços cruzados"/);
+  assert.match(img, /width="800" height="1000" loading="lazy" decoding="async"/);
+  assert.doesNotMatch(html.match(/<head>[\s\S]*<\/head>/)[0], /foto-rafael/);
   assert.throws(() => gerar((c) => { c.sobre = { foto: 'img/nao-existe.webp' }; }), /não existe/);
   assert.throws(() => gerar((c) => { c.sobre = { foto: '../foto.webp' }; }), /sobre\.foto/);
+});
+
+test('foto: dois WebP 4:5 de até 64 KB, sem EXIF nem perfil de cor embutido', () => {
+  for (const [largura, altura] of [[480, 600], [800, 1000]]) {
+    const b = readFileSync(join(RAIZ, `img/foto-rafael-${largura}.webp`));
+    assert.ok(b.length <= 64 * 1024, `${largura}: ${b.length} bytes`);
+    assert.equal(b.toString('ascii', 8, 12), 'WEBP');
+    assert.doesNotMatch(b.toString('latin1'), /EXIF|ICCP|XMP /);
+    assert.equal(b.toString('ascii', 12, 16), 'VP8 ');
+    assert.deepEqual([b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff], [largura, altura]);
+  }
 });
 
 test('o Sobre não repete os nomes das empresas da faixa de logos', () => {
@@ -252,12 +252,13 @@ test('JSON-LD é válido e não permite fechar a tag script', () => {
   assert.ok(!('email' in dados) && !('taxID' in dados));
 });
 
-test('perguntas frequentes: as cinco objeções, sem números, preços, prazos ou promessas inventados', () => {
+test('perguntas: cinco, a primeira com três passos; diagnóstico gratuito; nenhum valor ou prazo inventado', () => {
   const itens = textosBase().perguntas.itens;
   assert.equal(itens.length, 5);
-  assert.match(itens.map((i) => i.pergunta).join('|'), /primeira conversa[\s\S]*Quanto custa[\s\S]*Quanto tempo[\s\S]*seguir adiante[\s\S]*porte/);
-  const faq = JSON.stringify(textosBase().perguntas);
-  assert.doesNotMatch(faq, /R\$|\d|grátis|gratuit|garanti|sem compromisso|semanas|\bdias\b|\bmeses\b/i, 'sem número, preço, prazo ou promessa não confirmada (ver docs/pendencias-cro.md)');
+  assert.equal(itens[0].passos.length, 3);
+  assert.match(itens[0].pergunta, /diagnóstico gratuito/);
+  assert.match(itens.map((i) => i.pergunta).join('|'), /Quanto custa[\s\S]*Quanto tempo[\s\S]*seguir adiante[\s\S]*porte/);
+  assert.doesNotMatch(JSON.stringify(itens), /R\$|\d|garanti|semanas|\bdias\b|\bmeses\b/i);
 });
 
 test('validação da configuração', () => {
@@ -325,11 +326,11 @@ test('o nome completo vem no título, no og:site_name, no rodapé e no JSON-LD; 
   const saida = gerar();
   const completo = configBase().nome_completo;
   const idx = saida['index.html'];
-  assert.match(idx, /<title>Consultoria em gestão de processos e sistemas sob medida \| Alinha Processos e Sistemas<\/title>/);
+  assert.match(idx, /<title>Alinha Processos e Sistemas \| Consultoria em Caruaru-PE<\/title>/);
   const PORTE = /pequenas e médias|pequenas empresas|médias empresas|\bPMEs?\b|grandes empresas|somente empresas|apenas empresas/i;
   for (const nome of ['index.html', 'privacidade.html', '404.html']) {
     assert.ok(saida[nome].includes(`<meta property="og:site_name" content="${completo}">`), `${nome}: og:site_name`);
-    assert.ok(saida[nome].includes(`| ${completo}</title>`), `${nome}: título`);
+    assert.ok(new RegExp(`<title>[^<]*${completo}[^<]*</title>`).test(saida[nome]), `${nome}: título`);
     assert.doesNotMatch(saida[nome], PORTE, `${nome}: restringe ou cita o porte`);
   }
   assert.match(idx, /<footer[\s\S]*<span translate="no">Alinha Processos e Sistemas<\/span>[\s\S]*<\/footer>/);
@@ -342,14 +343,15 @@ test('o nome completo vem no título, no og:site_name, no rodapé e no JSON-LD; 
   assert.doesNotMatch(saida['404.html'], /<footer[\s\S]*Rafael[\s\S]*<\/footer>/);
 });
 
-test('exemplo de fluxo: os rótulos do desenho são os da fonte oficial, nos dois desenhos', () => {
+test('fluxograma aprovado: os rótulos da fonte oficial estão nas duas versões do desenho', () => {
   const html = gerar()['index.html'];
-  const svgs = [...html.matchAll(/<svg class="fluxo fluxo--(?:vertical|horizontal)"[\s\S]*?<\/svg>/g)];
+  const aprovado = html.match(/quadro--aprovado[\s\S]*?<\/figure>/)[0];
+  const svgs = [...aprovado.matchAll(/<svg class="fluxo [\s\S]*?<\/svg>/g)];
   assert.equal(svgs.length, 2);
   const esperados = ['RH', 'Gestor da área', 'Contratação aprovada', 'Receber documentos', 'Documentos completos?', 'Sim', 'Não', 'Solicitar documentos pendentes', 'Cadastrar no sistema', 'Preparar posto e acessos', 'Treinar na função', 'Colaborador pronto para iniciar'];
   for (const [svg] of svgs) {
     const textos = [...svg.matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)].map((m) => m[1].replace(/<\/tspan><tspan[^>]*>/g, ' ').replace(/<[^>]+>/g, '').trim());
-    for (const e of esperados) assert.ok(textos.includes(e.normalize('NFC')) || textos.includes(e), `rótulo ausente: ${e}`);
+    for (const e of esperados) assert.ok(textos.includes(e), `rótulo ausente: ${e}`);
   }
 });
 
@@ -358,11 +360,11 @@ test('theme-color igual à cor do cabeçalho (ameixa, início do degradê) em ma
   assert.ok(gerar()['index.html'].includes(`<meta name="theme-color" content="${ameixa}">`));
 });
 
-test('título do topo: "processo" e "sistema que o executa" em destaque, com o mesmo texto e sem texto gerado por CSS', () => {
+test('título do topo: texto aprovado, uma expressão em destaque, sem texto gerado por CSS', () => {
   const html = gerar()['index.html'];
   const h1 = html.match(/<h1 id="topo-titulo">([\s\S]*?)<\/h1>/)[1];
-  assert.equal(h1, 'Quem desenha o <span class="destaque">processo</span> da sua empresa também entrega o <span class="destaque">sistema que o executa</span>.');
-  assert.equal(h1.replace(/<[^>]+>/g, ''), textosBase().topo.titulo, 'o texto do título não pode mudar');
+  assert.equal(h1.replace(/<[^>]+>/g, ''), 'Se você desligar o celular por um dia inteiro, o que fica parado na sua empresa?');
+  assert.match(h1, /<span class="destaque">o que fica parado<\/span>/);
   const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');
   assert.match(css, /\.topo h1 \.destaque \{ color: var\(--cor-destaque\); \}/);
   assert.doesNotMatch(css, /\.destaque::(before|after)/);
@@ -386,15 +388,13 @@ test('cabeçalho escuro: degradê horizontal ameixa -> roxo médio, logo para fu
   assert.match(css, /\.menu__lista \.menu__contato:hover \{ background: var\(--cor-sobre-escuro\); color: var\(--cor-marca\)/);
 });
 
-test('ritmo de fundos: topo e faixa de logos claros, problema em ameixa, exemplo e sobre em lilás, final em ameixa', () => {
+test('ritmo de fundos: topo e logos claros, impacto em ameixa, sobre em lilás, final em ameixa', () => {
   const html = gerar()['index.html'];
-  assert.match(html, /<section id="problema" class="secao secao--escura problema"/);
+  assert.match(html, /<section id="impacto" class="secao secao--escura impacto"/);
   const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');
-  assert.match(css, /\.exemplo \{ background: var\(--cor-marca-suave\);/);
   assert.match(css, /\.sobre \{ background: var\(--cor-marca-suave\);/);
-  assert.doesNotMatch(css, /\.topo \{[^}]*background/, 'o topo continua claro');
-  // O botão do problema fica sobre ameixa: precisa ser o botão Sol, não o ameixa.
-  assert.match(html.match(/<section id="problema"[\s\S]*?<\/section>/)[0], /class="botao botao--sol" href="https:\/\/wa\.me\/[^"]+" data-origem="problema"/);
+  assert.doesNotMatch(css, /\.topo \{[^}]*background/);
+  assert.match(html.match(/<section id="impacto"[\s\S]*?<\/section>/)[0], /class="botao botao--sol" href="https:\/\/wa\.me\/[^"]+" data-origem="impacto"/);
 });
 
 test('aviso de privacidade: texto da etapa 1, minuta só em comentário e sem fornecedores da etapa 2', () => {
@@ -412,42 +412,72 @@ test('data por extenso usa "1º" no primeiro dia do mês', () => {
   assert.match(gerar((c) => { c.data_atualizacao = '2027-01-15'; })['privacidade.html'], /Última atualização: 15 de janeiro de 2027\./);
 });
 
-// ---------- Missão 09: seção "O custo de operar sem processos definidos" e rodapé com faixa ----------
-const secaoImpacto = (html) => {
-  const m = html.match(/<section id="impacto"[\s\S]*?<\/section>/);
-  assert.ok(m, 'seção impacto ausente');
-  return m[0];
-};
-const palavras = (t) => t.trim().split(/\s+/).length;
-
-test('estrutura enxuta: nove seções na ordem do relatório; Impacto e Diferencial não existem mais', () => {
+// ---------- Missão 10: texto aprovado ----------
+test('estrutura: nove seções na ordem do texto aprovado e menu com Sobre', () => {
   const html = gerar()['index.html'];
-  const ids = [...html.matchAll(/<section id="([a-z]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(ids.filter((i) => !/^fase/.test(i)), ['topo', 'logos', 'problema', 'servicos', 'exemplo', 'metodo', 'sobre', 'perguntas', 'contato']);
-  assert.doesNotMatch(html, /id="impacto"|id="diferencial"|templo/);
-  assert.match(html, /Quem desenha o processo também desenvolve o sistema/, 'a frase do diferencial segue nos serviços');
-  assert.match(html, /<p class="topo__legenda">Do papel ao sistema<\/p>/, 'slogan visível no topo');
-  const ancoras = [...html.matchAll(/class="menu__item"><a href="#([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(ancoras, ['servicos', 'metodo', 'sobre', 'perguntas']);
+  const ids = [...html.matchAll(/<section id="([a-z]+)"/g)].map((m) => m[1]).filter((i) => !/^fase/.test(i));
+  assert.deepEqual(ids, ['topo', 'logos', 'impacto', 'servicos', 'fluxogramas', 'metodo', 'sobre', 'perguntas', 'contato']);
+  assert.match(html, /<p class="topo__legenda">Do papel ao sistema<\/p>/);
+  assert.deepEqual([...html.matchAll(/class="menu__item"><a href="#([^"]+)"/g)].map((m) => m[1]), ['servicos', 'metodo', 'sobre', 'perguntas']);
+  assert.doesNotMatch(html, /id="problema"|id="exemplo"/);
 });
 
-test('problema: uma citação só, com a fonte em texto e sem link; trecho com até 20 palavras', () => {
+test('impacto: uma citação literal com link seguro para a matéria, cinco itens e frase final em destaque', () => {
   const html = gerar()['index.html'];
-  const secao = html.match(/<section id="problema"[\s\S]*?<\/section>/)[0];
+  const secao = html.match(/<section id="impacto"[\s\S]*?<\/section>/)[0];
+  const c = textosBase().impacto.citacao;
   assert.equal((secao.match(/<blockquote/g) || []).length, 1);
-  assert.doesNotMatch(secao, /<a [^>]*href="https?:(?!\/\/wa\.me)/);
-  assert.match(secao, /Paulo Rogério Magri, ABES, <time datetime="2026-09-15">15\/09\/2026<\/time>/);
+  assert.ok(secao.includes(`<blockquote class="citacao__trecho" cite="${c.url}">`));
+  assert.match(secao, new RegExp(`<a href="${c.url}" target="_blank" rel="noopener noreferrer">`));
+  assert.doesNotMatch(secao, /<img/);
+  assert.ok(c.trecho.split(/\s+/).length <= 20);
   assert.equal(secao.match(/<ul class="sinais">[\s\S]*?<\/ul>/)[0].match(/<li>/g).length, 5);
-  const trecho = textosBase().problema.citacao.trecho;
-  assert.ok(trecho.split(/\s+/).length <= 20);
-  assert.match(secao, /data-origem="problema"/);
+  assert.match(secao, /class="impacto__fecho"/);
+  assert.throws(() => gerar(() => {}, (t) => { t.impacto.citacao.url = 'http://abes.org.br/x'; }), /citacao\.url/);
+  assert.throws(() => gerar(() => {}, (t) => { t.impacto.citacao.trecho = 'a '.repeat(21); }), /20 palavras/);
 });
 
-test('serviços: cada um dos seis liga a dor que resolve', () => {
+test('serviços: seis, cada um com parágrafo e linha "Entrega"', () => {
   const itens = textosBase().servicos.itens;
   assert.equal(itens.length, 6);
-  for (const i of itens) assert.ok(i.resolve && i.resolve.length > 15, `${i.titulo}: sem a dor que resolve`);
-  assert.equal((gerar()['index.html'].match(/class="cartao__resolve"/g) || []).length, 6);
+  for (const i of itens) assert.ok(i.texto && i.entrega, i.titulo);
+  assert.equal((gerar()['index.html'].match(/class="cartao__entrega"><strong>Entrega<\/strong>/g) || []).length, 6);
+});
+
+test('sem "sete etapas" no site nem no CLAUDE.md', () => {
+  const RE = /sete etapas|\b7 etapas/i;
+  for (const [nome, html] of Object.entries(gerar())) assert.doesNotMatch(html, RE, nome);
+  const claude = join(RAIZ, '..', 'CLAUDE.md');
+  if (existsSync(claude)) assert.doesNotMatch(readFileSync(claude, 'utf8'), RE);
+});
+
+test('SEO: title de até 60 caracteres e description de até 155, iguais em og e JSON-LD', () => {
+  const html = gerar()['index.html'];
+  const title = html.match(/<title>([^<]+)<\/title>/)[1];
+  const desc = html.match(/<meta name="description" content="([^"]+)"/)[1];
+  assert.ok(title.length <= 60, `title ${title.length}`);
+  assert.ok(desc.length <= 155, `description ${desc.length}`);
+  assert.ok(html.includes(`<meta property="og:title" content="${title}">`));
+  assert.ok(html.includes(`<meta property="og:description" content="${desc}">`));
+  assert.equal(JSON.parse(html.match(/ld\+json">([\s\S]*?)<\/script>/)[1]).description, desc);
+});
+
+test('aviso de privacidade: o <main> não mudou (SHA-256 do site no ar)', () => {
+  const main = gerar()['privacidade.html'].match(/<main[\s\S]*?<\/main>/)[0];
+  assert.equal(createHash('sha256').update(main).digest('hex'), 'c3fc6807c2b6bd116df5e8f523768ad77245194223aaaa7283573c71e4881c6a');
+});
+
+test('texto aprovado: cada título, parágrafo, item e link aparece literalmente na página', { skip: !existsSync(TEXTO_APROVADO) }, () => {
+  const r = conferir(readFileSync(TEXTO_APROVADO, 'utf8'), gerar()['index.html']);
+  assert.deepEqual(r.faltando, []);
+  assert.deepEqual(r.hrefsFaltando, []);
+  assert.ok(r.total > 80, `só ${r.total} fragmentos`);
+});
+
+test('conferência literal acusa parágrafo trocado e link ausente', () => {
+  const r = conferir('# Um título\n\nTexto [matéria](https://exemplo.org/a) aqui.\n', '<h1>Um título</h1><p>Texto outro aqui.</p>');
+  assert.deepEqual(r.faltando, ['Texto matéria aqui.']);
+  assert.deepEqual(r.hrefsFaltando, ['https://exemplo.org/a']);
 });
 
 test('pendências de confirmação: cada [CONFIRMAR] do código tem registro em docs/pendencias-cro.md e nada disso vai para a página', () => {
@@ -468,25 +498,11 @@ test('rodapé: sem a linha divisória e com a faixa do copyright de largura tota
   assert.match(css, /\.rodape__faixa \{[^}]*background/);
 });
 
-test('problema: título e citação numa coluna; dores, frase de virada e botão na outra; sem enfeite de conexão', () => {
-  const html = gerar()['index.html'];
-  const secao = html.match(/<section id="problema"[\s\S]*?<\/section>/)[0];
-  const lado = secao.match(/<div class="problema__lado">([\s\S]*?)<\/div>\s*<div class="problema__corpo">/)[1];
-  assert.match(lado, /<h2 id="problema-titulo">/);
-  assert.match(lado, /class="citacao"/);
-  const corpo = secao.split('<div class="problema__corpo">')[1];
-  assert.match(corpo, /^\s*<ul class="sinais">/);
-  assert.ok(corpo.indexOf('problema__fecho') < corpo.indexOf('data-origem="problema"'), 'a frase de virada vem logo antes do botão');
-  const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');
-  assert.doesNotMatch(css, /\.sinais li:not\(:last-child\)::after/, 'sem linha de conexão entre as dores');
-  assert.doesNotMatch(css, /\.problema__fecho::before/, 'sem losango na frase de virada');
-});
-
 test('final: formulário é irmão do bloco de texto (duas colunas no desktop) e vem aberto no HTML', () => {
   const html = gerar()['index.html'];
   const secao = html.match(/<section id="contato"[\s\S]*?<\/section>/)[0];
   assert.match(secao, /<\/div>\s*(\{\{.*?\}\}\s*)?<details class="formulario-caixa" open>/);
-  assert.match(secao, /Prefere escrever antes\? Prepare sua mensagem/);
+  assert.match(secao, /Prepare sua mensagem para o WhatsApp/);
   const js = readFileSync(join(RAIZ, 'js/formulario.js'), 'utf8');
   assert.match(js, /min-width: 60rem/);
   const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');

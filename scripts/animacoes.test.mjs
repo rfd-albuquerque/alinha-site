@@ -89,15 +89,18 @@ test('linha do método: progresso por rolagem em CSS com reserva por Intersectio
 test('exemplo animado: linhas com pathLength, doze passos nos dois desenhos, sem marker, botão Ver de novo', () => {
   const h = html();
   const svgs = [...h.matchAll(/<svg class="fluxo fluxo--(?:vertical|horizontal)"[\s\S]*?<\/svg>/g)].map((m) => m[0]);
-  assert.equal(svgs.length, 2);
-  for (const svg of svgs) {
+  assert.equal(svgs.length, 4);
+  const aprovados = svgs.filter((x) => /aprovado-[vh]-titulo/.test(x));
+  assert.equal(aprovados.length, 2);
+  for (const svg of svgs) assert.doesNotMatch(svg, /<marker|marker-end/);
+  for (const svg of aprovados) {
     assert.doesNotMatch(svg, /<marker|marker-end/, 'seta por marker aparece antes da linha');
     const ligacoes = [...svg.matchAll(/<path class="f-ligacao[^"]*"[^>]*>/g)].map((m) => m[0]);
     assert.ok(ligacoes.length >= 8);
     for (const l of ligacoes) assert.match(l, /pathLength="1"/, 'ligação sem pathLength');
     for (let n = 1; n <= 12; n++) assert.match(svg, new RegExp(`class="[^"]*\\bx${n}\\b`), `passo x${n} ausente`);
-    assert.match(svg, /<title id="exemplo-[vh]-titulo">Exemplo de fluxo de admissão de um novo colaborador<\/title>/);
-    assert.match(svg, /<desc id="exemplo-[vh]-desc">[^<]{80,}<\/desc>/);
+    assert.match(svg, /<title id="aprovado-[vh]-titulo">Fluxograma aprovado para implantação: admissão de um colaborador \(exemplo ilustrativo\)<\/title>/);
+    assert.match(svg, /<desc id="aprovado-[vh]-desc">[^<]{80,}<\/desc>/);
     assert.match(svg, /<rect class="f-tarefa" rx="8"/, 'cantos de atividade preservados');
     assert.match(svg, /<path class="f-decisao"/, 'losango do gateway preservado');
     assert.match(svg, /<circle class="f-evento f-evento--fim"/, 'evento final preservado');
@@ -105,7 +108,7 @@ test('exemplo animado: linhas com pathLength, doze passos nos dois desenhos, sem
   const botao = h.match(/<button[^>]*class="exemplo__repetir"[^>]*>[^<]*<\/button>/)[0];
   assert.match(botao, /type="button"/);
   assert.match(botao, /\shidden/);
-  assert.match(botao, />Ver de novo</);
+  assert.match(botao, />Rever as entregas</);
   const js = ler('js/exemplo.js');
   assert.match(js, /IntersectionObserver/);
   const c = css();
@@ -132,7 +135,7 @@ test('controles de pausa e repetição: discretos (13 px, peso normal, cinza), a
 
 test('item 0: nenhuma linha do desenho vertical cruza o rótulo das raias', () => {
   const h = html();
-  const v = h.match(/<svg class="fluxo fluxo--vertical"[\s\S]*?<\/svg>/)[0];
+  const v = h.match(/<svg class="fluxo fluxo--vertical"[^>]*aprovado-v[\s\S]*?<\/svg>/)[0];
   const nomes = [...v.matchAll(/<text class="f-raia-nome f-raia-nome--fim" x="(\d+)" y="(\d+)">([^<]+)<\/text>/g)];
   assert.deepEqual(nomes.map((m) => m[3]), ['RH', 'Gestor da área']);
   // Rótulos ancorados à direita (x = 336): ocupam no máximo 130 px à esquerda desse ponto; as linhas verticais (x = 112 e x = 263) ficam longe.
@@ -157,7 +160,7 @@ test('topo sem linha de apoio sob o botão, com slogan visível; rodapé com slo
   assert.match(h, /<p class="topo__legenda">Do papel ao sistema<\/p>/);
   const rodape = h.match(/<footer[\s\S]*<\/footer>/)[0];
   assert.match(rodape, /<p class="rodape__slogan">Do papel ao sistema<\/p>/);
-  assert.match(rodape, /<a class="rodape__whatsapp" href="https:\/\/wa\.me\/5581991239087\?text=[^"]+" data-origem="rodape" aria-label="WhatsApp: \(81\) 99123-9087"><img class="rodape__whatsapp-icone" src="\/img\/whatsapp\.svg" alt="" width="20" height="20"[^>]*><strong>\(81\) 99123-9087<\/strong><\/a>/);
+  assert.match(rodape, /<a class="rodape__whatsapp" href="https:\/\/wa\.me\/5581991239087\?text=[^"]+" data-origem="rodape" aria-label="WhatsApp: \(81\) 99123-9087"><img class="rodape__whatsapp-icone" src="\/img\/whatsapp\.svg" alt="" width="20" height="20"[^>]*><span>WhatsApp<\/span> <strong>\(81\) 99123-9087<\/strong><\/a>/);
   assert.match(rodape, /<a class="rodape__privacidade" href="\/privacidade">Aviso de privacidade<\/a>/);
   const svg = ler('img/whatsapp.svg');
   assert.match(svg, /viewBox="0 0 720 720"/);
@@ -190,14 +193,13 @@ test('fundos BPMN só textura: fluxo denso e aberto, sem moldura, com furos atr�
   assert.match(ler('img/marca/fundo-fluxo-movel.svg'), /viewBox="0 0 1300 2275"/);
 });
 
-test('método sem losangos, nota do exemplo nova e em itálico, fechamento sem o número repetido', () => {
+test('método sem losangos, nota dos fluxogramas em itálico, fechamento sem o número repetido', () => {
   const h = html();
   assert.doesNotMatch(h, /fase__marca/);
   assert.doesNotMatch(css(), /fase__marca/);
-  assert.match(h, /<figcaption class="exemplo__nota">Fluxo ilustrativo criado para demonstrar o método\. Não representa um processo real\.<\/figcaption>/);
+  assert.match(h, /<p class="exemplo__nota">O fluxograma aprovado serve de referência/);
   assert.match(css(), /\.exemplo__nota \{[^}]*font-style: italic/);
   const fechamento = h.match(/<section id="contato"[\s\S]*?<\/section>/)[0];
   assert.doesNotMatch(fechamento, /final__numero|99123-9087/);
-  assert.match(h, /99123-9087/, 'o número continua no rodapé');
-  assert.match(ler('../conteudo/textos-revisados-2026-12-01.md'), /Não representa um processo real\./);
+  assert.match(h, /99123-9087/);
 });

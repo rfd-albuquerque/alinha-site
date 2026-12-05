@@ -1,5 +1,5 @@
 // Exemplo de fluxo: o diagrama se monta uma vez, quando entra na tela, e depois fica todo visível.
-// "Ver de novo" repete. As animações são CSS; aqui só se arma o ocultamento e se dispara a montagem.
+// "Rever as entregas" repete. As animações são CSS; aqui só se arma o ocultamento e se dispara a montagem.
 // Sem JavaScript, com menos movimento pedido ou sem IntersectionObserver, o diagrama fica completo.
 (function () {
   'use strict';
@@ -41,7 +41,7 @@
       observador.disconnect();
       observador = null;
       montar();
-    }, { threshold: 0.35 });
+    }, { threshold: 0.12 });
     observador.observe(painel);
   }
 

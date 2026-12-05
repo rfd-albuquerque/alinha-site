@@ -2,7 +2,6 @@
       <div class="envoltorio perguntas__grade">
         <h2 id="perguntas-titulo">{{t.perguntas.titulo}}</h2>
         <div class="perguntas__lista">
-          {{! [CONFIRMAR] primeira conversa (formato, duração, se é gratuita), investimento, prazo e compromisso: respostas neutras até o Rafael confirmar (docs/pendencias-cro.md). }}
           {{#cada t.perguntas.itens}}<details class="pergunta"{{#se aberta}} open{{/se}}>
             <summary>{{pergunta}}</summary>
             <p>{{resposta}}</p>
