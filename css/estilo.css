@@ -296,34 +296,32 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 
 /* Problema: um destaque por bloco. Dores = lista limpa de marcadores iguais; citação = só a barra lateral;
    frase de virada = só peso tipográfico. Coluna esquerda (título + citação) fica fixa ao rolar no desktop. */
-/* Seção de impacto (02/12/2026): faixa ameixa, como o fechamento. Usa o degradê e a textura de .secao--escura. */
-.problema { --detalhe: var(--cor-sol); }
-.problema :focus-visible { outline-color: var(--cor-sol); }
-.problema__grade { display: grid; gap: 1.75rem; }
-.problema__lado, .problema__corpo { display: contents; }
-.problema h2 { order: 1; margin: 0; max-width: 20ch; font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); line-height: 1.12; }
-.sinais { order: 2; margin: 0; padding: 0; list-style: none; }
+/* Seção de impacto: grade e ordem. Cores e painel no bloco da missão 10, abaixo. */
+.impacto { --detalhe: var(--cor-sol); }
+.impacto__grade { display: grid; gap: 1.75rem; }
+.impacto__lado, .impacto__corpo { display: contents; }
+.impacto h2 { order: 1; margin: 0; max-width: 20ch; font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); line-height: 1.12; }
+.sinais { order: 3; margin: 0; padding: 0; list-style: none; }
 .sinais li { position: relative; padding: 0.6rem 0 0.6rem 1.6rem; font-size: 1.2rem; line-height: 1.45; }
 .sinais li::before {
   content: ""; position: absolute; left: 0.1rem; top: 1.4rem;
   width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--cor-sol);
 }
-.problema .citacao { order: 3; margin: 0.5rem 0 0; }
-.problema__fecho {
+.impacto .citacao { order: 2; margin: 0; }
+.impacto__fecho {
   order: 4; margin: 0.75rem 0 0; max-width: 32ch;
   color: var(--cor-sol); font-family: var(--fonte-titulo); font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem); font-weight: 700; line-height: 1.35;
 }
-.problema .chamada { order: 5; }
+.impacto .chamada { order: 5; }
 @media (min-width: 60rem) {
-  .problema__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5rem; align-items: start; }
-  .problema__lado { display: block; position: sticky; top: 7.5rem; }
-  .problema__corpo { display: block; }
-  .problema .citacao { margin-top: 2.5rem; }
-  .problema__fecho { margin-top: 2.25rem; margin-bottom: 1.75rem; }
+  .impacto__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5rem; align-items: start; }
+  .impacto__lado { display: block; position: sticky; top: 7.5rem; }
+  .impacto__corpo { display: block; }
+  .impacto .citacao { margin-top: 2.5rem; }
+  .impacto__fecho { margin-top: 2.25rem; margin-bottom: 1.75rem; }
 }
 
-/* Serviços (v2): os dois diferenciais são cartões ameixa com um trecho do fluxo e da tela do sistema;
-   os quatro compactos ficam claros, com elevação ao passar o mouse. */
+/* Serviços: grade dos cartões. */
 .cartoes { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
 .cartao {
   display: grid; grid-template-columns: 2.75rem 1fr; column-gap: 1rem; align-items: start;
@@ -338,32 +336,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 }
 .cartao__titulo { margin: 0.15rem 0 0.35rem; font-size: 1.1rem; line-height: 1.25; }
 .cartao p { color: var(--cor-texto-suave); font-size: 1rem; }
-.cartao--destaque {
-  display: flex; flex-direction: column; padding: 1.75rem; border: 0; color: var(--cor-sobre-escuro);
-  background:
-    radial-gradient(70% 60% at 100% 0%, var(--cor-brilho), var(--cor-brilho-fim) 70%),
-    linear-gradient(160deg, var(--cor-escuro-claro) 0%, var(--cor-escuro) 55%, var(--cor-escuro-fundo) 130%);
-  background-color: var(--cor-escuro);
-  box-shadow: 0 1px 2px var(--sombra-fina), 0 22px 40px -26px var(--sombra-funda);
-}
-.cartao--destaque:hover { border-color: transparent; box-shadow: 0 1px 2px var(--sombra-fina), 0 28px 44px -24px var(--sombra-funda); }
-.cartao--destaque::before { content: ""; display: block; width: 4rem; height: 5px; margin-bottom: 1.5rem; background: var(--cor-sol); }
-.cartao--destaque .cartao__icone { width: 3.5rem; height: 3.5rem; padding: 0.7rem; margin-bottom: 1.1rem; background: var(--cor-escuro-2); box-shadow: inset 0 0 0 1px var(--cor-linha-escura); }
-.cartao--destaque .cartao__titulo { margin-bottom: 0.6rem; color: var(--cor-sobre-escuro); font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.55rem); line-height: 1.2; }
-.cartao--destaque p { color: var(--cor-sobre-escuro-suave); font-size: 1.08rem; }
-.cartao__arte { margin-top: auto; padding-top: 1.75rem; width: 100%; max-width: 22rem; height: auto; color: var(--cor-sobre-escuro-suave); overflow: visible; }
-.a-sol { fill: var(--cor-sol); stroke: var(--cor-sol); }
-.a-sol-fill { fill: var(--cor-sol); }
 @media (min-width: 40rem) { .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 64rem) {
-  .cartoes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
-  .cartao--destaque { grid-column: span 2; }
-  .cartao:not(.cartao--destaque) { display: flex; flex-direction: column; }
-  .cartao:not(.cartao--destaque) .cartao__icone { margin-bottom: 0.9rem; }
-  /* A linha "Resolve" fica na base de cada cartão, alinhada entre eles. */
-  .cartao:not(.cartao--destaque) p:not(.cartao__resolve) { margin-bottom: 0.9rem; }
-  .cartao:not(.cartao--destaque) .cartao__resolve { margin-top: auto; }
-}
 
 /* Método: uma linha do tempo vertical. Cada fase pinta seu trecho da linha; um losango
    (gateway) marca a entrada da fase e um evento de fim fecha a etapa 7. */
@@ -391,7 +364,6 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   background: var(--f); color: var(--cor-sobre-marca); font-weight: 700;
   box-shadow: 0 0 0 4px var(--cor-fundo);
 }
-.etapa__titulo { margin: 0.45rem 0 0.3rem; font-family: var(--fonte-texto); font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
 .etapa p { color: var(--cor-texto-suave); }
 /* Celular: o círculo da fase alinha com o nome da fase (e não com o primeiro texto). */
 @media (max-width: 59.99rem) {
@@ -419,7 +391,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 }
 
 /* Exemplo de fluxo */
-.exemplo { background: var(--cor-marca-suave); border-top: 1px solid var(--cor-linha); }
+/* Fluxogramas: o fundo vem de .secao--escura (faixa ameixa, missão 10). */
 .exemplo__cabeca { max-width: 44rem; }
 .exemplo__cabeca p:last-child { color: var(--cor-texto-suave); font-size: 1.15rem; }
 .etiqueta {
@@ -450,7 +422,6 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .f-rotulo--centro { text-anchor: middle; }
 .f-rotulo--fim { text-anchor: end; }
 .f-ligacao { fill: none; stroke: var(--cor-sobre-escuro-suave); stroke-width: 1.75; }
-.f-seta { fill: var(--cor-sobre-escuro-suave); }
 .f-evento { fill: var(--cor-marca); stroke: var(--cor-sobre-escuro); stroke-width: 2; }
 .f-evento--fim { stroke-width: 5; }
 .f-decisao { fill: var(--cor-escuro-2); stroke: var(--cor-sobre-escuro); stroke-width: 2; }
@@ -508,7 +479,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 /* Chamada final e formulário (v2): fechamento em ameixa, o pico da página. O botão direto é o protagonista (Sol com
    texto ameixa: permitido, pois fica sobre fundo escuro); o formulário é o caminho alternativo, em cartão claro. */
 .final {
-  position: relative; color: var(--cor-sobre-escuro); border-bottom: 1px solid var(--cor-linha-escura);
+  position: relative; color: var(--cor-sobre-escuro);
   background:
     radial-gradient(60% 70% at 0% 0%, var(--cor-brilho), var(--cor-brilho-fim) 70%),
     radial-gradient(120% 130% at 18% 0%, var(--cor-escuro-claro) 0%, var(--cor-escuro) 55%, var(--cor-escuro-fundo) 100%);
@@ -547,7 +518,6 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .campo input:active:not([aria-invalid="true"]), .campo textarea:active:not([aria-invalid="true"]) { border-color: var(--cor-marca-forte); }
 .campo__dica { margin: 0.4rem 0 0; color: var(--cor-texto-suave); font-size: 0.9rem; }
 .campo__erro { margin: 0.4rem 0 0; color: var(--cor-erro); font-size: 0.92rem; font-weight: 650; }
-.formulario__aviso { color: var(--cor-texto-suave); font-size: 0.88rem; }
 
 /* Faixa de logos: fundo branco (o logo da AutoVip tem fundo branco opaco), cores originais, sem filtro. */
 .logos { padding-block: 2.25rem 2rem; background: var(--cor-superficie); border-top: 1px solid var(--cor-linha); }
@@ -592,7 +562,6 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .rodape__grade { display: grid; gap: 1.5rem; }
 .rodape p { margin: 0 0 0.25rem; }
 .rodape__logo { height: 4rem; width: auto; margin-bottom: 1.5rem; }
-.rodape__assinatura { color: var(--cor-sobre-escuro); font-weight: 650; }
 .rodape__dados { margin: 0; padding: 0; list-style: none; }
 .rodape__dados li { margin-bottom: 0.25rem; }
 .rodape a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--cor-sobre-escuro); }
@@ -609,8 +578,8 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 }
 .rodape a.rodape__privacidade:hover { border-color: var(--cor-sol); color: var(--cor-sol); background: var(--cor-estria); }
 .rodape a.rodape__privacidade:active { transform: scale(0.98); }
-/* Faixa inferior de largura total, mais escura (quase preto da paleta); o fundo BPMN passa por trás, mais fraco. */
-.rodape__faixa { margin-top: 2.5rem; padding-block: 1.15rem; background: color-mix(in srgb, var(--cor-escuro-fundo) 88%, transparent); }
+/* Linha do copyright: mesma cor do rodapé (missão 10), sem faixa e sem linha. */
+.rodape__faixa { margin-top: 2.5rem; padding-block: 0 2rem; }
 .rodape .rodape__direitos { max-width: none; margin: 0; color: var(--cor-sobre-escuro-suave); font-size: 0.85rem; }
 @media (min-width: 48rem) { .rodape__grade { grid-template-columns: 2fr 1fr; } }
 
@@ -676,7 +645,7 @@ body:has(> .texto-legal) > .rodape { flex: none; }
    Todas só existem com JavaScript e com movimento permitido: os js põem as classes (desenho--vivo,
    linha-tempo--viva, exemplo--armado). Sem eles, ou com prefers-reduced-motion, tudo fica no estado final. */
 
-/* Controles discretos (WCAG 2.2.2): Pausar animação e Ver de novo */
+/* Controles discretos (WCAG 2.2.2): Pausar animação e Rever as entregas */
 .desenho__pausa, .exemplo__repetir {
   display: block; min-height: 2.75rem; min-width: 2.75rem; padding: 0.25rem 0.85rem;
   border: 1px solid color-mix(in srgb, var(--cor-texto-suave) 45%, var(--cor-linha)); border-radius: var(--raio-botao-pequeno); background: transparent;
@@ -752,7 +721,7 @@ body:has(> .texto-legal) > .rodape { flex: none; }
   }
 }
 
-/* 3) Exemplo de fluxo: monta uma vez (cerca de 6,7 s) quando entra na tela; "Ver de novo" repete. */
+/* 3) Fluxogramas: montam uma vez quando entram na tela (tempos no bloco da missão 10); "Rever as entregas" repete. */
 .f-ponta { fill: var(--cor-sobre-escuro-suave); }
 .x-destaque { transform-box: fill-box; transform-origin: center; }
 .x1 { --t: 0s; } .x2 { --t: 0.35s; } .x3 { --t: 0.7s; } .x4 { --t: 0.9s; } .x5 { --t: 1.2s; } .x6 { --t: 1.6s; }
@@ -782,12 +751,9 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 .logos__identificacao { min-width: 0; }
 .logos__assinatura { margin: 0.2rem 0 0; color: var(--cor-texto-suave); font-size: 0.95rem; }
 
-/* Problema: citação curta com a fonte em texto (sem link). */
+/* Impacto: citação curta com a fonte e o link da matéria. */
 .citacao { margin: 2rem 0 0; }
 .citacao__trecho { margin: 0; padding-left: 1rem; border-left: 3px solid var(--cor-destaque); }
-.problema .citacao__trecho { border-left-color: var(--cor-sol); }
-.problema .citacao__trecho p { color: var(--cor-sobre-escuro); }
-.problema .citacao__fonte { color: var(--cor-sobre-escuro-suave); }
 .citacao__trecho p { max-width: none; margin: 0; color: var(--cor-texto); font-family: var(--fonte-titulo); font-size: clamp(1.08rem, 1rem + 0.4vw, 1.25rem); font-weight: 600; line-height: 1.4; }
 .citacao__trecho p::before { content: "\201C"; }
 .citacao__trecho p::after { content: "\201D"; }
@@ -797,10 +763,8 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 .servicos__cabeca { max-width: 46rem; margin-bottom: 2rem; }
 .servicos__cabeca h2 { margin-bottom: 0.9rem; }
 .servicos__intro { margin: 0; color: var(--cor-texto-suave); font-size: 1.15rem; }
-.cartao .cartao__resolve { margin: 0.9rem 0 0; padding-top: 0.8rem; border-top: 1px solid var(--cor-linha); color: var(--cor-texto); font-size: 0.92rem; line-height: 1.45; }
-.cartao .cartao__resolve strong { color: var(--cor-marca); }
-.cartao--destaque .cartao__resolve { border-top-color: var(--cor-linha-escura); color: var(--cor-sobre-escuro-suave); }
-.cartao--destaque .cartao__resolve strong { color: var(--cor-sol); }
+.cartao .cartao__entrega { margin: 0.9rem 0 0; padding-top: 0.8rem; border-top: 1px solid var(--cor-linha); color: var(--cor-texto); font-size: 0.92rem; line-height: 1.45; }
+.cartao .cartao__entrega strong { color: var(--cor-marca); }
 
 /* Método em quatro fases: um bloco de texto por fase. */
 .etapa__corpo p { margin: 0.1rem 0 0; }
@@ -826,8 +790,6 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 .formulario-caixa[open] .formulario-caixa__resumo::after { transform: rotate(-135deg); margin-top: 0.2rem; }
 .formulario-caixa .formulario { margin-top: 0.75rem; gap: 0.9rem; padding: 1.25rem; }
 .formulario-caixa .campo textarea { min-height: 5rem; }
-/* Cartões compactos: a linha "Resolve" ocupa a largura toda, abaixo do ícone e do texto. */
-.cartao:not(.cartao--destaque) .cartao__resolve { grid-column: 1 / -1; }
 .botao { text-wrap: balance; }
 .pergunta p:has(+ .pergunta__passos) { padding-bottom: 0.6rem; }
 .formulario-caixa__resumo:hover { color: var(--cor-sol); }
@@ -845,3 +807,129 @@ body:has(> .texto-legal) > .rodape { flex: none; }
   .formulario-caixa .formulario { margin-top: 1.25rem; padding: 0; background: transparent; box-shadow: none; border-radius: 0; }
   .formulario-caixa .campo textarea { min-height: 6.5rem; }
 }
+
+/* ---------- Missão 10 (05/12/2026): texto aprovado e direção de design ----------
+   Uma única ousadia: os fluxogramas numa faixa ameixa de largura total, onde o processo atual (apagado, com retornos
+   tracejados) se monta antes do aprovado (nítido, com o sistema em Sol). O resto é sóbrio: um estilo de cartão,
+   fundos claros alternados, ouro queimado no claro e Sol só sobre ameixa. Tokens só de marca.css. */
+
+/* Topo: dois parágrafos sob o título. */
+.topo__sub { max-width: 36rem; font-size: clamp(1.06rem, 1rem + 0.3vw, 1.2rem); }
+.topo__sub p { margin-bottom: 0.9rem; }
+.topo__sub p:first-child { color: var(--cor-texto); }
+@media (min-width: 60rem) { .topo h1 { max-width: 15ch; } }
+
+/* Impacto: fundo névoa; título e citação à esquerda; itens com marcador em ouro; consequência e ação num painel ameixa. */
+.impacto { background: var(--cor-fundo); border-top: 1px solid var(--cor-linha); }
+.impacto h2 { color: var(--cor-texto); }
+.impacto .sinais li { font-size: clamp(1.06rem, 1rem + 0.3vw, 1.18rem); border-bottom: 1px solid var(--cor-linha); padding-block: 0.85rem; }
+.impacto .sinais li:first-child { border-top: 1px solid var(--cor-linha); }
+.impacto .sinais li::before { top: 1.6rem; width: 0.75rem; height: 3px; border-radius: 0; background: var(--cor-destaque); }
+.impacto .citacao__trecho { border-left-color: var(--cor-destaque); }
+.impacto .citacao__trecho p { color: var(--cor-texto); }
+.impacto .citacao__fonte { color: var(--cor-texto-suave); }
+.citacao__fonte a { color: var(--cor-marca); text-decoration-thickness: 1px; }
+.citacao__fonte a:hover { color: var(--cor-marca-forte); }
+.impacto__painel {
+  order: 4; margin-top: 1rem; padding: clamp(1.5rem, 4vw, 2.25rem); border-radius: var(--raio-destaque); color: var(--cor-sobre-escuro);
+  background:
+    radial-gradient(70% 80% at 100% 0%, var(--cor-brilho), var(--cor-brilho-fim) 70%),
+    linear-gradient(160deg, var(--cor-escuro-claro) 0%, var(--cor-escuro) 60%, var(--cor-escuro-fundo) 130%);
+  background-color: var(--cor-escuro);
+  box-shadow: 0 1px 2px var(--sombra-fina), 0 22px 40px -26px var(--sombra-funda);
+  --detalhe: var(--cor-sol);
+}
+.impacto__painel :focus-visible { outline-color: var(--cor-sol); }
+.impacto__painel .impacto__fecho { order: 0; margin: 0; max-width: 40ch; color: var(--cor-sobre-escuro); font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); line-height: 1.45; }
+.impacto__painel .impacto__fecho strong { font-weight: 650; }
+.impacto__painel .chamada { margin-top: 1.5rem; }
+@media (min-width: 60rem) { .impacto__painel { margin-top: 2rem; } }
+
+/* Serviços: fundo branco, seis cartões iguais (ícone, título, texto e a linha "Entrega" alinhada na base). */
+.servicos { background: var(--cor-superficie); border-top: 1px solid var(--cor-linha); }
+.cartao { display: flex; flex-direction: column; background: var(--cor-fundo); }
+.cartao:hover { transform: translateY(-2px); }
+.cartao__icone { margin-bottom: 1rem; }
+.cartao__titulo { margin: 0 0 0.5rem; font-size: 1.15rem; }
+.cartao p:not(.cartao__entrega) { margin-bottom: 1rem; }
+.cartao .cartao__entrega { margin-top: auto; padding-top: 0.9rem; border-top: 1px solid var(--cor-linha); color: var(--cor-texto); font-size: 0.92rem; line-height: 1.5; }
+.cartao .cartao__entrega strong { display: block; margin-bottom: 0.15rem; color: var(--cor-destaque); font-size: 0.85rem; letter-spacing: 0.02em; }
+@media (min-width: 64rem) { .cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } .cartao { padding: 1.5rem; } }
+
+/* Fluxogramas: a faixa ameixa (usa o degradê e a textura de .secao--escura). */
+.exemplo { border-top: 0; --detalhe: var(--cor-sol); }
+.exemplo :focus-visible { outline-color: var(--cor-sol); }
+.exemplo h2 { color: var(--cor-sobre-escuro); }
+.exemplo .exemplo__cabeca p:last-child { color: var(--cor-sobre-escuro-suave); }
+.exemplo .etiqueta { border-color: var(--cor-sol); color: var(--cor-sol); }
+.entregas { width: 100%; max-width: 62rem; margin: 2.25rem 0 0; border-collapse: collapse; text-align: left; }
+.entregas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.entregas tbody, .entregas tr, .entregas th, .entregas td { display: block; }
+.entregas tr { padding: 1rem 0; border-top: 1px solid var(--cor-linha-escura); }
+.entregas tr:last-child { border-bottom: 1px solid var(--cor-linha-escura); }
+.entregas th { margin-bottom: 0.3rem; color: var(--cor-sobre-escuro); font-family: var(--fonte-titulo); font-size: 1.05rem; text-align: left; }
+.entregas td { color: var(--cor-sobre-escuro-suave); }
+@media (min-width: 48rem) {
+  .entregas { display: table; }
+  .entregas thead { display: table-header-group; position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+  .entregas tbody { display: table-row-group; }
+  .entregas tr { display: table-row; }
+  .entregas th, .entregas td { display: table-cell; padding: 1rem 2rem 1rem 0; vertical-align: top; border-bottom: 1px solid var(--cor-linha-escura); }
+  .entregas thead th { padding-block: 0 0.6rem; color: var(--cor-sol); font-family: var(--fonte-texto); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em; }
+  .entregas th[scope="row"] { width: 19rem; margin: 0; }
+}
+.exemplo .exemplo__nota { max-width: 62rem; margin: 1.25rem 0 0; color: var(--cor-sobre-escuro-suave); font-size: 0.95rem; font-style: italic; text-align: left; }
+/* Painel dos desenhos: um degrau mais claro que a faixa, com fio claro. */
+.exemplo .exemplo__painel { margin-top: 2.5rem; padding: clamp(1rem, 3vw, 2.25rem); background: color-mix(in srgb, var(--cor-escuro-2) 70%, transparent); box-shadow: inset 0 0 0 1px var(--cor-linha-escura); }
+.quadro { margin: 0; }
+.quadro + .quadro { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--cor-linha-escura); }
+.quadro__titulo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; margin-bottom: 1rem; color: var(--cor-sobre-escuro); font-family: var(--fonte-titulo); font-size: 1.05rem; font-weight: 700; }
+.quadro__selo { color: var(--cor-sobre-escuro-suave); font-family: var(--fonte-texto); font-size: 0.8125rem; font-weight: 400; }
+/* O processo atual fica apagado: caixas vazadas, espera e retornos tracejados. O aprovado é o nítido. */
+.quadro--atual .f-tarefa { fill: transparent; }
+.quadro--atual .fluxo { opacity: 0.88; }
+.f-tarefa--espera { stroke-dasharray: 6 4; }
+.f-retorno { fill: none; stroke: var(--cor-sobre-escuro-suave); stroke-width: 1.75; stroke-dasharray: 5 5; }
+.exemplo .chamada { margin-top: 2.5rem; }
+/* Os dois desenhos se montam em sequência: primeiro o atual, depois o aprovado. Os passos andam na metade do
+   intervalo para o conjunto terminar em menos de 5 s (WCAG 2.2.2: sem precisar de botão de pausa). */
+.quadro--aprovado { --base: 2.1s; }
+@media (prefers-reduced-motion: no-preference) {
+  .exemplo--rodando .quadro .x { animation-delay: calc(var(--t, 0s) * 0.5 + var(--base, 0s)); }
+  .exemplo--rodando .quadro .f-ponta.x { animation-delay: calc(var(--t, 0s) * 0.5 + var(--base, 0s) + 0.4s); }
+}
+
+/* Sobre: foto 4:5 com o raio de cartão, ao lado do texto. */
+.sobre__foto { box-shadow: 0 1px 2px var(--sombra-fina), 0 22px 44px -22px var(--sombra-funda); }
+@media (min-width: 48rem) {
+  .sobre__grade--foto { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); align-items: center; }
+  .sobre__grade--foto h2 { align-self: end; }
+}
+
+/* Fechamento e rodapé: o degradê do fechamento termina exatamente na cor do rodapé (ameixa mais escura). */
+.final {
+  background:
+    radial-gradient(60% 70% at 0% 0%, var(--cor-brilho), var(--cor-brilho-fim) 70%),
+    linear-gradient(180deg, var(--cor-escuro-claro) 0%, var(--cor-escuro) 45%, var(--cor-escuro-fundo) 100%);
+  background-color: var(--cor-escuro-fundo);
+}
+.rodape { background: var(--cor-escuro-fundo); padding-top: 1rem; }
+.sobre__corpo p + p { font-size: 1.0625rem; }
+@media (min-width: 48rem) {
+  /* Título e texto formam um bloco centrado na altura da foto. */
+  .sobre__grade--foto { grid-template-rows: 1fr auto auto 1fr; row-gap: 1.25rem; }
+  .sobre__grade--foto .sobre__foto { grid-row: 1 / -1; }
+  .sobre__grade--foto h2 { grid-row: 2; align-self: auto; }
+  .sobre__grade--foto .sobre__corpo { grid-row: 3; }
+}
+
+/* Título longo do texto aprovado: corpo menor e medida maior que a do título anterior, para o botão caber na primeira tela. */
+.topo h1 { max-width: 19ch; font-size: clamp(1.95rem, 1.2rem + 2.4vw, 3rem); line-height: 1.12; }
+@media (min-width: 60rem) {
+  .topo { padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem); }
+  .topo__grade { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3.5rem; }
+  .topo__sub { margin-top: 1.25rem; font-size: 1.0625rem; }
+  .topo .acoes { margin-top: 1.5rem; }
+  .topo .barra::after { margin-top: 0.75rem; }
+}
+@media (min-width: 72rem) { .topo__sub { font-size: 1.125rem; } }

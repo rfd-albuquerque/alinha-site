@@ -3,7 +3,7 @@
 // Antes, em outro terminal: node scripts/servir.mjs 8080
 // Uso: node scripts/verificar-animacoes.mjs [url-base] [pasta-capturas]
 // Cobre: topo em ciclo (pausa pelo botão, por aba oculta e fora da tela), linha do método (CSS nativo e reserva),
-// exemplo montado uma vez e "Ver de novo", movimento reduzido, teclado e ausência de erros no console.
+// fluxogramas montados em sequência e "Rever as entregas", quebra do H1, emenda com o rodapé, movimento reduzido, teclado e ausência de erros no console.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -145,13 +145,13 @@ try {
     await a.fechar();
   }
 
-  // ---------- 3) Exemplo de fluxo ----------
+  // ---------- 3) Fluxogramas (processo atual e aprovado) ----------
   for (const [nome, cfg] of [['horizontal (1440 px)', { largura: 1440 }], ['vertical (390 px)', { largura: 390, altura: 844, movel: true }]]) {
     const a = await aba(cfg);
     const tipo = cfg.largura >= 1152 ? 'horizontal' : 'vertical';
     const painel = '.exemplo__painel';
     confere(await a.av(`document.querySelector('${painel}').classList.contains('exemplo--armado')`), `exemplo ${nome}: armado antes de entrar na tela`);
-    confere(await a.av(`document.querySelector('.exemplo__repetir').hidden`), `exemplo ${nome}: botão Ver de novo oculto antes de montar`);
+    confere(await a.av(`document.querySelector('.exemplo__repetir').hidden`), `exemplo ${nome}: botão Rever as entregas oculto antes de montar`);
     const completo = `[...document.querySelectorAll('.fluxo--${tipo} .x')].every((e) => getComputedStyle(e).opacity === '1')`;
     confere(!(await a.av(completo)), `exemplo ${nome}: antes de entrar na tela os elementos estão ocultos`);
     const y = await a.topoDe(painel);
@@ -162,15 +162,17 @@ try {
     const total = await a.av(`document.querySelectorAll('.fluxo--${tipo} .x').length`);
     confere(meio > 0 && meio < total, `exemplo ${nome}: a 1 s a montagem está em andamento`, `${meio} de ${total} elementos`);
     await a.foto(`exemplo-${tipo}-montando.png`);
+    const duracao = await a.av(`Math.max(...document.querySelector('${painel}').getAnimations({ subtree: true }).map((an) => an.effect.getComputedTiming().endTime))`);
+    confere(duracao <= 5000, `exemplo ${nome}: a montagem inteira termina em até 5 s (WCAG 2.2.2)`, `${Math.round(duracao)} ms`);
     await esperar(7200);
     confere(await a.av(completo), `exemplo ${nome}: em até 8 s todos os elementos ficam visíveis`);
     confere(await a.av(`[...document.querySelectorAll('.fluxo--${tipo} .f-ligacao')].every((e) => getComputedStyle(e).strokeDashoffset === '0px' || getComputedStyle(e).strokeDashoffset === '0')`), `exemplo ${nome}: todas as linhas totalmente traçadas`);
-    confere(await a.av(`!document.querySelector('.exemplo__repetir').hidden`), `exemplo ${nome}: botão Ver de novo aparece`);
+    confere(await a.av(`!document.querySelector('.exemplo__repetir').hidden`), `exemplo ${nome}: botão Rever as entregas aparece`);
     await a.foto(`exemplo-${tipo}-completo.png`);
     await a.av(`document.querySelector('.exemplo__repetir').click()`);
     await esperar(500);
     const recomeco = await a.av(`[...document.querySelectorAll('.fluxo--${tipo} .x')].filter((e) => getComputedStyle(e).opacity === '1').length`);
-    confere(recomeco < total, `exemplo ${nome}: Ver de novo repete a montagem`, `${recomeco} de ${total} aos 0,5 s`);
+    confere(recomeco < total, `exemplo ${nome}: Rever as entregas repete a montagem`, `${recomeco} de ${total} aos 0,5 s`);
     await esperar(7200);
     confere(await a.av(completo), `exemplo ${nome}: depois de repetir, tudo visível de novo`);
     confere(a.console_.length === 0, `exemplo ${nome}: sem erros no console`, a.console_.join(' | '));
@@ -187,7 +189,7 @@ try {
     const escala = await a.av(`new DOMMatrix(getComputedStyle(document.querySelector('.fase--4')).transform === 'none' ? 'none' : 'none').a`);
     confere(await a.av(`getComputedStyle(document.querySelector('.fase--4'), '::before').backgroundColor !== 'rgba(0, 0, 0, 0)'`), 'reduzido: trilho em cor cheia', String(escala));
     confere(await a.av(`!document.querySelector('.exemplo__painel').className.includes('exemplo--')`), 'reduzido: exemplo sem classes de animação');
-    confere(await a.av(`[...document.querySelectorAll('.fluxo--horizontal .x')].every((e) => getComputedStyle(e).opacity === '1') && document.querySelector('.exemplo__repetir').hidden`), 'reduzido: exemplo completo, sem botão Ver de novo');
+    confere(await a.av(`[...document.querySelectorAll('.fluxo--horizontal .x')].every((e) => getComputedStyle(e).opacity === '1') && document.querySelector('.exemplo__repetir').hidden`), 'reduzido: exemplo completo, sem botão Rever as entregas');
     // Ligar o movimento depois: as animações assumem sem recarregar.
     await a.s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
     await esperar(600);
@@ -225,7 +227,8 @@ try {
     const tudoZero = await a.av(`[...document.querySelectorAll('.fase__progresso')].map((e) => { const m = getComputedStyle(e).transform; return m === 'none' ? 1 : new DOMMatrix(m).d; })`);
     // Telas altas (1920 x 1080): a seção cabe inteira na janela e a linha já chega completa ao topo; não há o que recuar.
     // Nas demais, a linha da última fase tem de ter recuado.
-    const recuou = tudoZero[tudoZero.length - 1] < 0.1;
+    // Em janela alta parte da última fase já fica acima da linha de leitura (60% da tela): basta ter recuado de verdade.
+    const recuou = tudoZero[tudoZero.length - 1] < 0.5;
     const completaPorqueCabe = tudoZero.every((n) => n > 0.9) && await a.av(`document.querySelector('#metodo').getBoundingClientRect().height + 120 <= innerHeight`);
     confere(recuou || completaPorqueCabe, `${rot}: rolagem rápida e de volta: a linha da última fase recua (ou já está completa, se a seção cabe na janela)`, tudoZero.map((n) => n.toFixed(2)).join(' / '));
     confere(progresso.length === 4, `${rot}: quatro trechos de progresso`, progresso.map((n) => n.toFixed(2)).join(' / '));
@@ -235,7 +238,7 @@ try {
     await esperar(7800);
     const visivel = largura >= 1152 ? 'horizontal' : 'vertical';
     confere(await a.av(`[...document.querySelectorAll('.fluxo--${visivel} .x')].every((e) => getComputedStyle(e).opacity === '1')`), `${rot}: exemplo completo (${visivel})`);
-    confere(await a.av(`getComputedStyle(document.querySelector('.fluxo--${visivel === 'horizontal' ? 'vertical' : 'horizontal'}')).display === 'none'`), `${rot}: só um desenho no leitor de tela`);
+    confere(await a.av(`[...document.querySelectorAll('.fluxo--${visivel === 'horizontal' ? 'vertical' : 'horizontal'}')].every((e) => getComputedStyle(e).display === 'none')`), `${rot}: uma versão de cada desenho no leitor de tela`);
     // Teclado: Tab por toda a página, cada foco com contorno visível e dentro da tela.
     await a.rolar(0);
     await a.av(`document.activeElement && document.activeElement.blur(); scrollTo(0, 0)`);
@@ -255,13 +258,27 @@ try {
     confere(rod.href && rod.icone && Number(rod.negrito) >= 700 && rod.alvoW >= 24 && rod.alvoP >= 24 && rod.sublinhado === 'none' && rod.raio === '6px', `${rot}: rodapé com link wa.me, glifo carregado, número em negrito e botão de privacidade de 6 px`, JSON.stringify(rod));
     confere(rod.slogan.startsWith('rgb(242, 183, 49) 700 normal'), `${rot}: slogan em Sol, negrito, sem itálico`, rod.slogan);
     // Item 0: nenhuma linha do desenho visível cruza um rótulo de raia.
-    const raias = await a.av(`(() => { const svg = document.querySelector('.fluxo--${largura >= 1152 ? 'horizontal' : 'vertical'}'); const out = []; const caixa = (e) => e.getBoundingClientRect(); for (const t of svg.querySelectorAll('.f-raia-nome')) { const b = caixa(t); for (const l of svg.querySelectorAll('.f-ligacao')) { const c = caixa(l); if (c.right > b.left && c.left < b.right && c.bottom > b.top && c.top < b.bottom) { const pts = []; const len = l.getTotalLength(); for (let i = 0; i <= len; i += 2) { const p = l.getPointAtLength(i); const m = svg.getScreenCTM(); pts.push({ x: p.x * m.a + m.e, y: p.y * m.d + m.f }); } if (pts.some((p) => p.x > b.left && p.x < b.right && p.y > b.top && p.y < b.bottom)) out.push(t.textContent); } } } return out; })()`);
+    const raias = await a.av(`(() => { const svg = document.querySelector('.quadro--aprovado .fluxo--${largura >= 1152 ? 'horizontal' : 'vertical'}'); const out = []; const caixa = (e) => e.getBoundingClientRect(); for (const t of svg.querySelectorAll('.f-raia-nome')) { const b = caixa(t); for (const l of svg.querySelectorAll('.f-ligacao')) { const c = caixa(l); if (c.right > b.left && c.left < b.right && c.bottom > b.top && c.top < b.bottom) { const pts = []; const len = l.getTotalLength(); for (let i = 0; i <= len; i += 2) { const p = l.getPointAtLength(i); const m = svg.getScreenCTM(); pts.push({ x: p.x * m.a + m.e, y: p.y * m.d + m.f }); } if (pts.some((p) => p.x > b.left && p.x < b.right && p.y > b.top && p.y < b.bottom)) out.push(t.textContent); } } } return out; })()`);
     confere(raias.length === 0, `${rot}: nenhuma linha atravessa o rótulo das raias`, raias.join(', '));
-    // Faixa do copyright de largura total e sem linha divisória. (A seção Impacto e os pilares saíram na reestruturação CRO de 02/12/2026.)
-    const imp = await a.av(`(() => { const faixa = document.querySelector('.rodape__faixa').getBoundingClientRect(); return { semImpacto: !document.querySelector('#impacto') && !document.querySelector('.templo__pilar'), faixaLarg: Math.round(faixa.width), vw: document.documentElement.clientWidth, borda: getComputedStyle(document.querySelector('.rodape__direitos')).borderTopStyle }; })()`);
-    confere(imp.semImpacto, `${rot}: sem a seção Impacto e sem os pilares (removidos na reestruturação CRO)`);
-    confere(imp.faixaLarg === imp.vw && imp.borda === 'none', `${rot}: faixa do copyright de largura total, sem linha divisória`);
-    confere(imp.faixaLarg === imp.vw && imp.borda === 'none', `${rot}: faixa do copyright de largura total, sem linha divisória`);
+    // Impacto: citação com link seguro. Rodapé: uma cor só, sem faixa nem linha, igual ao fim do degradê do fechamento.
+    const fim = await a.av(`(() => { const f = document.querySelector('.rodape'); const x = document.querySelector('.rodape__faixa'); const c = document.querySelector('.final'); const l = document.querySelector('#impacto .citacao__fonte a'); const d = getComputedStyle(document.querySelector('.rodape__direitos')); return { rodape: getComputedStyle(f).backgroundColor, faixa: getComputedStyle(x).backgroundColor, linha: getComputedStyle(c).borderBottomWidth + ' ' + getComputedStyle(f).borderTopWidth + ' ' + d.borderTopStyle, vao: Math.round(f.getBoundingClientRect().top - c.getBoundingClientRect().bottom), degrade: getComputedStyle(c).backgroundImage.includes('rgb(26, 16, 36) 100%'), link: l.target === '_blank' && l.rel === 'noopener noreferrer' }; })()`);
+    confere(fim.rodape === 'rgb(26, 16, 36)' && fim.faixa === 'rgba(0, 0, 0, 0)' && fim.linha === '0px 0px none' && fim.vao === 0 && fim.degrade, `${rot}: rodapé inteiro na ameixa mais escura, emendado ao fechamento sem linha nem faixa`, JSON.stringify(fim));
+    confere(fim.link, `${rot}: link da matéria abre em nova aba com noopener noreferrer`);
+    // Foco visível no link da matéria (fundo claro): contraste de 3:1 do contorno com o fundo. Espera tracejada. Ordem do texto aprovado.
+    const rev = await a.av(`(() => { const l = document.querySelector('#impacto .citacao__fonte a'); l.focus({ focusVisible: true }); const cor = (c) => c.match(/[0-9.]+/g).slice(0, 3).map(Number); const lum = (c) => { const [r, g, b] = cor(c).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }; const x = lum(getComputedStyle(l).outlineColor), y = lum(getComputedStyle(document.querySelector('#impacto')).backgroundColor); l.blur(); const topo = (q) => document.querySelector(q).getBoundingClientRect().top; return { razao: (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05), traco: [...document.querySelectorAll('.quadro--atual .f-tarefa--espera')].map((e) => getComputedStyle(e).strokeDasharray), ordem: topo('#impacto-titulo') < topo('#impacto .citacao') && (innerWidth >= 960 || topo('#impacto .citacao') < topo('#impacto .sinais')) }; })()`);
+    confere(rev.razao >= 3, `${rot}: contorno de foco do link da matéria com 3:1 sobre o fundo`, rev.razao.toFixed(2));
+    confere(rev.traco.length >= 2 && rev.traco.every((t) => t !== 'none'), `${rot}: a espera do processo atual fica tracejada`, JSON.stringify(rev.traco));
+    confere(rev.ordem, `${rot}: título, citação e itens na ordem do texto aprovado`);
+    // H1 longo: dentro da coluna, sem palavra sozinha na última linha e com um número de linhas razoável.
+    const h1 = await a.av(`(() => { const h = document.querySelector('#topo-titulo'); const linhas = new Map(); const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { for (const m of n.textContent.matchAll(/\\S+/g)) { const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); const y = Math.round(r.getBoundingClientRect().top / 8); if (!linhas.has(y)) linhas.set(y, []); linhas.get(y).push(m[0]); } } return { linhas: [...linhas.values()].map((v) => v.join(' ')), cabe: h.scrollWidth <= h.clientWidth + 1, px: getComputedStyle(h).fontSize, botaoNaPrimeiraTela: Math.round(document.querySelector('[data-origem="topo"]').getBoundingClientRect().bottom + scrollY) }; })()`);
+    const ultimaLinha = h1.linhas[h1.linhas.length - 1].split(' ').length;
+    confere(h1.cabe && ultimaLinha >= 2 && h1.linhas.length <= 6, `${rot}: H1 em ${h1.linhas.length} linhas de ${h1.px}, sem palavra órfã`, h1.linhas.join(' | '));
+    confere(h1.botaoNaPrimeiraTela <= altura, `${rot}: o botão do topo cabe na primeira tela`, `termina em ${h1.botaoNaPrimeiraTela} px, janela de ${altura} px`);
+    await a.rolar(0);
+    await a.foto(`topo-${largura}.png`);
+    await a.rolar(await a.av(`document.documentElement.scrollHeight`));
+    await esperar(600);
+    await a.foto(`rodape-${largura}.png`);
     // Perguntas: Enter abre e fecha.
     const abertasAntes = await a.av(`document.querySelectorAll('.pergunta[open]').length`);
     await a.av(`document.querySelector('.pergunta:not([open]) summary').focus()`);

@@ -3,11 +3,11 @@
       <div class="rodape__marca">
         <img class="rodape__logo" src="/img/marca/alinha-horizontal-escuro.svg" alt="{{site.nome_completo}}" width="224" height="64" loading="lazy">
         <p class="rodape__slogan">{{site.slogan}}</p>
-        <p>{{site.cidade}}-{{site.uf}}</p>
+        <p>{{t.rodape.local}}</p>
       </div>
       <ul class="rodape__dados">
         {{! Ícone: glifo oficial do WhatsApp (Meta, Brand Resource Center, versão digital RGB branca), sem alteração. Mensagem: a do botão do topo. }}
-        <li><a class="rodape__whatsapp" href="{{wa.topo}}" data-origem="rodape" aria-label="{{t.rodape.whatsapp}}: {{telefone_exibicao}}"><img class="rodape__whatsapp-icone" src="/img/whatsapp.svg" alt="" width="20" height="20" loading="lazy"><strong>{{telefone_exibicao}}</strong></a></li>
+        <li><a class="rodape__whatsapp" href="{{wa.topo}}" data-origem="rodape" aria-label="{{t.rodape.whatsapp}}: {{telefone_exibicao}}"><img class="rodape__whatsapp-icone" src="/img/whatsapp.svg" alt="" width="20" height="20" loading="lazy"><span>{{t.rodape.whatsapp}}</span> <strong>{{telefone_exibicao}}</strong></a></li>
         {{#se site.email}}<li><a href="mailto:{{site.email}}">{{site.email}}</a></li>{{/se}}
         {{#se site.razao_social}}<li>{{site.razao_social}}</li>{{/se}}
         {{#se site.cnpj}}<li>CNPJ {{site.cnpj}}</li>{{/se}}

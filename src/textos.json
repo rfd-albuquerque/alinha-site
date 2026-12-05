@@ -1,6 +1,6 @@
 {
-  "_leia_me": "Textos da página (fonte oficial: conteudo/textos-revisados-2026-12-01.md, reestruturados em 02/12/2026 conforme docs/auditoria-cro.md). Depois de alterar, rode: node scripts/gerar.mjs.",
-  "titulo_pagina": "Consultoria em gestão de processos e sistemas sob medida",
+  "_leia_me": "Textos da página. Fonte única: conteudo/Alinha-Texto-Aprovado-do-Site.md (05/12/2026), usada literalmente. Confira com node scripts/conferir-texto.mjs e regenere com node scripts/gerar.mjs.",
+  "titulo_pagina": "Alinha Processos e Sistemas | Consultoria em Caruaru-PE",
   "menu": [
     {
       "rotulo": "Serviços",
@@ -21,20 +21,20 @@
   ],
   "menu_contato": "Contato",
   "topo": {
-    "titulo": "Quem desenha o processo da sua empresa também entrega o sistema que o executa.",
-    "titulo_destaques": ["processo", "sistema que o executa"],
-    "_hero_alternativo_ab": {
-      "titulo": "Sua empresa funciona mesmo quando a pessoa-chave não está.",
-      "subtitulo": "Organizo os processos, documento as rotinas, treino sua equipe e entrego o sistema que mantém tudo funcionando.",
-      "botao": "Quero organizar a minha operação",
-      "nota": "Variação B para teste A/B futuro (docs/auditoria-cro.md, seção 7.1). Não aparece na página. Usa o argumento 'sem depender do dono/pessoa-chave', que o CLAUDE.md pede para revisar."
-    },
-    "subtitulo": "Mapeio os processos, escrevo os procedimentos, treino a equipe e desenvolvo o sistema sob medida. A empresa deixa de depender de papel, planilha e da memória das pessoas.",
-    "botao": "Conversar sobre a minha empresa",
+    "titulo": "Se você desligar o celular por um dia inteiro, o que fica parado na sua empresa?",
+    "titulo_destaques": [
+      "o que fica parado"
+    ],
+    "paragrafos": [
+      "Sem processos claros, você acaba trabalhando como funcionário da própria empresa. As decisões de rotina tomam sua agenda, a equipe perde tempo esperando e você deixa dinheiro na mesa.",
+      "Eu ajudo sua equipe a assumir a rotina com autonomia. Você acompanha as entregas, sabe o que precisa da sua atenção e recupera tempo para dirigir o negócio como sempre quis."
+    ],
+    "botao": "Agende um diagnóstico gratuito",
+    "legenda": "Do papel ao sistema",
     "desenho_rotulo": "Do papel ao sistema: anotações de trabalho se transformam em um fluxo organizado e, em seguida, na interface de um sistema.",
     "animacao_pausar": "Pausar animação",
     "animacao_retomar": "Retomar animação",
-    "botao_fixo": "Falar com o Rafael"
+    "botao_fixo": "Agende um diagnóstico gratuito"
   },
   "logos": {
     "titulo": "Algumas empresas que confiam no meu trabalho",
@@ -42,15 +42,8 @@
     "pausar": "Pausar",
     "continuar": "Retomar"
   },
-  "problema": {
-    "titulo": "Quando os processos não são claros, a empresa perde tempo, controle e eficiência.",
-    "sinais": [
-      "Atividades importantes dependem de pessoas específicas.",
-      "Falhas se repetem e o retrabalho consome tempo da equipe.",
-      "Novos colaboradores têm dificuldade para aprender suas funções.",
-      "A direção tem pouca visibilidade sobre o que acontece na operação.",
-      "Informações ficam dispersas entre papéis, planilhas e sistemas."
-    ],
+  "impacto": {
+    "titulo": "Quando a sua resposta vira uma etapa do processo",
     "citacao": {
       "trecho": "um custo silencioso que raramente aparece nos relatórios financeiros",
       "autor": "Paulo Rogério Magri",
@@ -58,157 +51,178 @@
       "data": "15/09/2026",
       "data_iso": "2026-09-15",
       "materia": "O custo invisível da falta de processos: quanto sua empresa perde sem perceber?",
-      "rotulo_fonte": "Fonte:",
-      "_nota": "Fonte só em texto, sem link (decisão de 02/12/2026). Citação e uso do nome do veículo seguem na revisão do advogado (CLAUDE.md). Trecho copiado exatamente como publicado; máximo de 20 palavras."
+      "url": "https://abes.org.br/o-custo-invisivel-da-falta-de-processos-quanto-sua-empresa-perde-sem-perceber/",
+      "nova_aba": "(abre em nova aba)",
+      "_nota": "Trecho copiado exatamente como publicado; máximo de 20 palavras. Citação e nome do veículo seguem na revisão do advogado (CLAUDE.md)."
     },
-    "fecho": "A organização começa quando as responsabilidades são claras, as informações estão acessíveis e a equipe sabe como executar cada atividade.",
-    "botao": "Reconheço isso na minha empresa",
-    "apoio": "Conte em poucas linhas o que acontece na sua operação."
+    "itens": [
+      "As aprovações concentradas na direção prolongam os prazos de entrega.",
+      "A falta de responsáveis definidos dificulta resolver pendências entre os setores.",
+      "Critérios diferentes para executar o mesmo trabalho aumentam o retrabalho e comprometem a qualidade.",
+      "O conhecimento concentrado em poucas pessoas limita o que você consegue delegar.",
+      "Informações dispersas dificultam saber o que foi concluído, o que está atrasado e quem precisa agir."
+    ],
+    "fecho": "Sem processos definidos, sua empresa deixa dinheiro na mesa. As horas de espera e de retrabalho entram no custo da operação. Você gasta mais para entregar o que já vendeu, e sobra menos margem para a empresa.",
+    "botao": "Agende um diagnóstico gratuito",
+    "apoio": "Conte qual parte da operação mais depende de você hoje."
   },
   "servicos": {
-    "titulo": "O que eu entrego",
-    "introducao": "Quem desenha o processo também desenvolve o sistema: os fluxos orientam o trabalho, os POPs já explicam como usar o sistema e a equipe é treinada para aplicar tudo.",
-    "rotulo_resolve": "Resolve:",
+    "titulo": "O que eu faço pela sua empresa",
+    "introducao": "Desenho os processos com a sua equipe e, quando o trabalho pede tecnologia, também desenvolvo o sistema completo. O fluxo aprovado pela direção orienta os procedimentos, os manuais, o treinamento e as telas que a equipe usa no dia a dia.",
+    "rotulo_entrega": "Entrega",
     "itens": [
       {
         "icone": "fluxo",
         "titulo": "Mapeamento de processos e fluxos BPMN",
-        "texto": "Mapeio a operação atual, identifico gargalos e desenho os fluxos, com validação da direção.",
-        "resolve": "Falhas que se repetem, retrabalho e pouca visibilidade da direção sobre a operação.",
-        "destaque": true
+        "texto": "Você enxerga o processo inteiro, do início à entrega. A direção consegue identificar onde o trabalho trava e decidir quais mudanças têm prioridade.",
+        "entrega": "Fluxograma do processo atual e fluxograma aprovado para implantação, com etapas, responsáveis e critérios de decisão."
       },
       {
         "icone": "sistema",
         "titulo": "Sistemas e automações sob medida",
-        "texto": "Desenvolvo ferramentas alinhadas aos processos para centralizar informações e automatizar rotinas.",
-        "resolve": "Informações dispersas entre papéis, planilhas e sistemas.",
-        "destaque": true
+        "texto": "Sua equipe trabalha com informações reunidas em um só lugar. Você acompanha o andamento do trabalho e identifica as pendências que exigem atenção.",
+        "entrega": "Sistema desenvolvido e implantado de acordo com o fluxo aprovado, com os registros, as telas de acompanhamento e as automações definidos no projeto."
       },
       {
         "icone": "documento",
         "titulo": "POPs e manuais de trabalho",
-        "texto": "Documento procedimentos e responsabilidades para a equipe executar com clareza.",
-        "resolve": "Atividades importantes que dependem de pessoas específicas.",
-        "destaque": false
+        "texto": "O conhecimento de quem executa as tarefas fica registrado na empresa. A equipe ganha uma referência comum para fazer o trabalho e conferir a qualidade da entrega.",
+        "entrega": "Procedimentos operacionais padrão (POPs) e manuais de consulta com o passo a passo, as responsabilidades e os critérios de conferência das rotinas documentadas."
       },
       {
         "icone": "pessoas",
         "titulo": "Treinamento de equipes e líderes",
-        "texto": "Preparo quem executa e quem lidera para aplicar os processos e usar as ferramentas.",
-        "resolve": "Novos colaboradores com dificuldade para aprender suas funções.",
-        "destaque": false
+        "texto": "A equipe aprende a executar os processos implantados. Os líderes ficam preparados para acompanhar o trabalho, orientar as pessoas e manter o padrão depois da consultoria.",
+        "entrega": "Treinamento da equipe nos procedimentos e nas ferramentas do projeto, com orientação específica aos líderes responsáveis por cada rotina."
       },
       {
         "icone": "regimento",
         "titulo": "Regimentos e minutas",
-        "texto": "Estruturo regimentos internos e minutas-base. O conteúdo jurídico passa por revisão de advogado e não substitui assessoria jurídica.",
-        "resolve": "Regras e responsabilidades que ninguém formalizou.",
-        "destaque": false
+        "texto": "As regras internas ficam acessíveis a quem precisa aplicá-las. Cada líder conhece os limites da sua autoridade e sabe quais decisões cabem à direção.",
+        "entrega": "Regimentos internos com regras e responsabilidades definidas e minutas preparadas para revisão de um advogado."
       },
       {
         "icone": "bussola",
         "titulo": "Missão, visão e valores",
-        "texto": "Construo com a direção os fundamentos da identidade da empresa, quando ela ainda não os tem.",
-        "resolve": "Equipe sem um rumo comum a seguir.",
-        "destaque": false
+        "texto": "A direção e os líderes passam a ter uma referência comum para definir prioridades e comunicar o rumo da empresa.",
+        "entrega": "Documento de missão, visão e valores construído com a direção, com o propósito da empresa, seus objetivos de longo prazo e os princípios que orientam suas decisões."
       }
     ]
   },
-  "exemplo": {
-    "titulo": "Veja como um processo ganha forma",
-    "etiqueta": "Exemplo de fluxo BPMN",
-    "introducao": "Na admissão de um novo colaborador, o fluxo mostra quem faz o quê, em que ordem, onde há decisões e em que momento o sistema entra.",
-    "nota": "Fluxo ilustrativo criado para demonstrar o método. Não representa um processo real.",
-    "desenho_titulo": "Exemplo de fluxo de admissão de um novo colaborador",
-    "desenho_descricao": "O fluxo começa com a contratação aprovada. O RH recebe os documentos e verifica se estão completos. Se faltarem documentos, solicita os itens pendentes e retorna à etapa de recebimento. Quando a documentação está completa, o RH cadastra o colaborador no sistema. O gestor da área prepara o posto de trabalho e os acessos, depois treina o colaborador na função. O fluxo termina quando o colaborador está pronto para iniciar suas atividades.",
-    "repetir": "Ver de novo",
-    "repetir_rotulo": "Ver de novo a montagem do fluxo",
-    "botao": "Ver como ficaria na minha empresa",
-    "apoio": "Descreva um processo da sua empresa e conversamos sobre por onde começar."
+  "fluxogramas": {
+    "rotulo": "Mapeamento em BPMN",
+    "titulo": "Os fluxogramas que ficam com a sua empresa",
+    "introducao": "No projeto de mapeamento, você recebe dois documentos do seu próprio processo. Com os dois em mãos, a direção consegue ver o que muda na execução do trabalho, quais responsabilidades passam para a equipe e quais decisões continuam sob seu controle.",
+    "tabela": {
+      "cabecalho": [
+        "Entrega",
+        "O que fica documentado"
+      ],
+      "linhas": [
+        {
+          "entrega": "Fluxograma do processo atual",
+          "descricao": "Como o trabalho acontece hoje, em que ordem as atividades são executadas, quais setores participam e onde estão as esperas e os retornos para correção."
+        },
+        {
+          "entrega": "Fluxograma aprovado para implantação",
+          "descricao": "A sequência definida com a direção, o responsável por cada etapa, os critérios de decisão e o que cada setor precisa entregar ao seguinte."
+        }
+      ]
+    },
+    "nota": "O fluxograma aprovado serve de referência para os procedimentos, o treinamento e as ferramentas previstos no projeto.",
+    "ilustrativo": "Exemplo ilustrativo",
+    "atual_titulo": "Fluxograma do processo atual: admissão de um colaborador (exemplo ilustrativo)",
+    "atual_descricao": "Depois da contratação aprovada, alguém pede os documentos e o processo espera a direção. Se o que chegou não está completo, volta para correção. Quando está, os dados são anotados em uma planilha, quem puder é avisado para preparar o posto e o colaborador começa.",
+    "aprovado_titulo": "Fluxograma aprovado para implantação: admissão de um colaborador (exemplo ilustrativo)",
+    "aprovado_descricao": "O fluxo começa com a contratação aprovada. O RH recebe os documentos e verifica se estão completos. Se faltarem documentos, solicita os itens pendentes e retorna à etapa de recebimento. Quando a documentação está completa, o RH cadastra o colaborador no sistema. O gestor da área prepara o posto de trabalho e os acessos, depois treina o colaborador na função. O fluxo termina quando o colaborador está pronto para iniciar suas atividades.",
+    "repetir": "Rever as entregas",
+    "botao": "Agende um diagnóstico gratuito",
+    "apoio": "Converse comigo sobre o processo que você precisa organizar."
   },
   "metodo": {
-    "titulo": "Como funciona",
-    "introducao": "Quatro fases, com acompanhamento e validação da direção em cada uma.",
+    "titulo": "Como conduzo o trabalho",
+    "introducao": "Você acompanha os prazos, as pendências e as entregas em um painel do projeto. A direção participa das quatro fases e aprova as mudanças antes da implantação.",
     "fases": [
       {
         "nome": "Diagnóstico",
-        "texto": "Reunião com a direção, painel para acompanhar as entregas, entrevistas com quem a direção indicar e apresentação da operação atual desenhada em fluxos."
+        "texto": "Faço reuniões com a direção e com quem executa as tarefas. Apresento o mapa do processo atual e os pontos de espera, retrabalho e indefinição de responsabilidades identificados com a equipe."
       },
       {
         "nome": "Direção",
-        "texto": "Definimos com a direção as mudanças prioritárias e onde sistemas e automações entram."
+        "texto": "Defino com a direção o que mudar primeiro. Ao final dessa fase, ficam estabelecidas as prioridades, as decisões que a equipe pode assumir e as etapas que precisam de tecnologia."
       },
       {
         "nome": "Desenho",
-        "texto": "Desenho a operação futura, com responsabilidades e ferramentas previstas. Só segue para a implantação com a aprovação da direção."
+        "texto": "Entrego o desenho da nova rotina, com responsáveis, critérios de decisão e ferramentas. A direção revisa o fluxo e aprova a versão que será implantada."
       },
       {
         "nome": "Implantação",
-        "texto": "Entrego POPs, regimentos e minutas, o sistema pronto e o treinamento de equipes e líderes."
+        "texto": "Entrego os procedimentos e manuais previstos, coloco as ferramentas em uso e treino os líderes e a equipe para conduzir a rotina aprovada."
       }
     ]
   },
   "sobre": {
-    "titulo": "Sobre o Rafael",
-    "foto_alt": "Rafael Albuquerque",
+    "titulo": "Sobre mim",
+    "foto_alt": "Retrato de Rafael Albuquerque, de óculos, barba e camiseta vinho, de braços cruzados",
     "paragrafos": [
-      "Sou Rafael Albuquerque, consultor empresarial e gestor de processos em Caruaru-PE. Atendo empresas de qualquer porte.",
-      "Meu trabalho junta o que costuma ficar separado: desenhar o processo e desenvolver o sistema que o executa. Os POPs já explicam como usar o sistema, e a empresa deixa de depender de papel, planilha e da memória das pessoas."
+      "Me chamo Rafael Albuquerque. Sou consultor empresarial há mais de 7 anos e gestor de processos em Caruaru, Pernambuco. Na Alinha, acompanho cada projeto desde a primeira conversa com a direção até o treinamento dos líderes e da equipe.",
+      "Faço questão de que o conhecimento construído no projeto fique na empresa. Por isso, documento o trabalho e preparo os líderes para conduzir e ensinar as rotinas. A direção ganha segurança para delegar, e a equipe tem uma referência que continua disponível depois da consultoria."
     ]
   },
   "perguntas": {
-    "titulo": "Primeira conversa e perguntas frequentes",
+    "titulo": "Diagnóstico gratuito e dúvidas frequentes",
     "itens": [
       {
-        "pergunta": "O que acontece na primeira conversa?",
-        "resposta": "Não é preciso ter nada documentado: o diagnóstico parte de como a empresa trabalha hoje.",
+        "pergunta": "Como funciona o diagnóstico gratuito?",
+        "resposta": "A conversa começa pela dificuldade que mais exige sua atenção hoje. Fluxos e manuais que a empresa já utiliza também podem ajudar.",
         "passos": [
-          "Você conta, pelo WhatsApp, o momento e os desafios da empresa.",
-          "Fazemos a reunião inicial com o proprietário, a direção ou quem decide: o momento atual, os dados e aonde a empresa quer chegar.",
-          "Dessa reunião sai o ponto de partida do trabalho."
+          "Pelo WhatsApp, você conta brevemente o que quer resolver e combinamos um horário.",
+          "Na reunião, converso com você ou com quem decide as prioridades da empresa para entender a dificuldade e seu impacto no negócio.",
+          "Você recebe uma primeira orientação sobre o que organizar e por onde começar. Se quiser avançar, preparo uma proposta com as entregas da consultoria."
         ],
         "aberta": true
       },
       {
-        "pergunta": "Quanto custa?",
-        "resposta": "O investimento depende do tamanho da operação e do que será entregue: mapeamento, POPs, treinamento, sistema. Por isso não há tabela de preços. Valores e condições são combinados diretamente comigo, depois que eu entender a necessidade da empresa.",
+        "pergunta": "Quanto custa a consultoria?",
+        "resposta": "O diagnóstico inicial é gratuito. O valor do projeto depende dos processos envolvidos e das entregas necessárias. Antes de decidir, você recebe uma proposta com o que será feito, o preço e as condições.",
         "passos": [],
         "aberta": false
       },
       {
         "pergunta": "Quanto tempo leva?",
-        "resposta": "O prazo varia com o porte da empresa e com o que será implantado. Ele é combinado com a direção, junto com as entregas, que ficam visíveis no painel de acompanhamento.",
+        "resposta": "Defino o cronograma com a direção depois de conhecer as rotinas e as mudanças previstas. Durante o projeto, você consulta os prazos e as próximas entregas no painel de acompanhamento.",
         "passos": [],
         "aberta": false
       },
       {
-        "pergunta": "E se eu não quiser seguir adiante?",
-        "resposta": "O trabalho avança em fases validadas pela direção: o desenho da operação futura só vai para a implantação depois da sua aprovação. As condições comerciais são tratadas diretamente comigo.",
+        "pergunta": "E se eu decidir não seguir adiante?",
+        "resposta": "Depois do diagnóstico gratuito, você decide se quer contratar a consultoria. Para projetos já iniciados, valem as condições de interrupção combinadas na contratação.",
         "passos": [],
         "aberta": false
       },
       {
-        "pergunta": "Vocês atendem empresas do meu porte?",
-        "resposta": "Atendo empresas de qualquer porte. O que muda é o tamanho do trabalho: o diagnóstico mostra por onde começar.",
+        "pergunta": "Você atende empresas do meu porte?",
+        "resposta": "Sim. Atendo empresas de todos os portes. O tamanho do projeto depende dos processos que precisam ser organizados e dos setores envolvidos.",
         "passos": [],
         "aberta": false
       }
     ]
   },
   "final": {
-    "titulo": "Vamos conversar sobre a organização da sua empresa?",
-    "texto": "Conte quais são os desafios da sua operação. A partir da conversa, definimos o ponto de partida.",
-    "botao": "Marcar a primeira conversa",
-    "apoio": "Reunião inicial com a direção da empresa.",
-    "formulario_titulo": "Prefere escrever antes? Prepare sua mensagem",
+    "titulo": "Descubra o que sua equipe já pode assumir",
+    "texto": "No diagnóstico gratuito, vamos identificar quais decisões de rotina ainda dependem de você. Você sai da conversa sabendo o que organizar primeiro para delegar com segurança e recuperar tempo na sua agenda.",
+    "botao": "Agende um diagnóstico gratuito",
+    "apoio": "Agendamento pelo WhatsApp. A conversa inicial é com quem decide as prioridades da empresa.",
+    "formulario_titulo": "Prepare sua mensagem para o WhatsApp",
     "campo_nome": "Seu nome",
     "campo_empresa": "Nome da empresa",
     "campo_necessidade": "O que você gostaria de melhorar?",
-    "dica_necessidade": "Por exemplo: organizar compras, padronizar a admissão ou automatizar rotinas.",
-    "botao_formulario": "Abrir no WhatsApp",
+    "dica_necessidade": "Uma frase basta. Conte qual parte do trabalho mais exige sua atenção hoje.",
+    "botao_formulario": "Abrir mensagem no WhatsApp",
     "erro_obrigatorio": "Preencha este campo para continuar."
   },
   "rodape": {
+    "local": "Caruaru–PE",
     "privacidade": "Aviso de privacidade",
     "whatsapp": "WhatsApp"
   },
@@ -223,12 +237,10 @@
     "voltar": "Voltar à página inicial"
   },
   "_confirmar": [
-    "Primeira conversa: formato, duração e se é gratuita (hoje o texto não promete nada além da reunião inicial com a direção).",
-    "Investimento: forma de cobrança e faixas, se o Rafael quiser publicar (hoje: 'combinado diretamente comigo').",
-    "Prazo típico de um projeto (hoje: 'varia com o porte e o que será implantado').",
-    "Compromisso/saída: condições contratuais e o que acontece se a empresa não quiser avançar (hoje: só a validação por fase, que já estava no método).",
-    "Sobre: formação, tempo de atuação, setores e sistemas entregues. Hoje só há fatos do CLAUDE.md e dos logos autorizados.",
-    "Sobre: foto profissional tratada (retrato 4:5, mínimo 800 x 1000 px, webp), em produção pelo Rafael; ao chegar, preencher sobre.foto no config.json.",
-    "'Já trabalhei com' + 4 empresas: confirmar que a autorização dos logos cobre a citação do nome no texto."
+    "Aviso de privacidade: validação definitiva pelo advogado.",
+    "Citação da ABES e nome do veículo: revisão do advogado.",
+    "Minutas: o texto aprovado não diz que não substituem assessoria jurídica (CLAUDE.md pede deixar claro).",
+    "Sobre: 'há mais de 7 anos' informado pelo Rafael no texto aprovado.",
+    "Depoimentos e cases reais, quando houver autorização."
   ]
 }

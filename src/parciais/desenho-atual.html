@@ -1,0 +1,44 @@
+<svg class="fluxo fluxo--vertical" viewBox="0 0 360 600" role="img" aria-labelledby="atual-v-titulo atual-v-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="atual-v-titulo">{{t.fluxogramas.atual_titulo}}</title>
+<desc id="atual-v-desc">{{t.fluxogramas.atual_descricao}}</desc>
+<g class="x x1"><circle class="f-evento" cx="112" cy="26" r="14"/><text class="f-rotulo" x="138" y="31">Contratação aprovada</text></g>
+<path class="f-ligacao x x2" pathLength="1" d="M112 40V70"/><path class="f-ponta x x2" d="M112 70l-5.5 -11h11z"/>
+<g class="x x2"><rect class="f-tarefa" rx="8" x="24" y="70" width="176" height="50"/><text class="f-texto" x="112" y="100">Pedir os documentos</text></g>
+<path class="f-ligacao x x3" pathLength="1" d="M112 120V160"/><path class="f-ponta x x3" d="M112 160l-5.5 -11h11z"/>
+<g class="x x3"><rect class="f-tarefa f-tarefa--espera" rx="8" x="24" y="160" width="176" height="50"/><text class="f-texto" x="112" y="190">Esperar a direção</text></g>
+<path class="f-ligacao x x4" pathLength="1" d="M112 210V254"/><path class="f-ponta x x4" d="M112 254l-5.5 -11h11z"/>
+<g class="x x5"><path class="f-decisao" d="M112 254 138 280 112 306 86 280z"/><text class="f-rotulo f-rotulo--fim" x="80" y="285">Completo?</text></g>
+<path class="f-ligacao x x6" pathLength="1" d="M138 280H196"/><path class="f-ponta x x6" d="M196 280l-11 -5.5v11z"/>
+<g class="x x6"><text class="f-rotulo" x="148" y="272">Não</text></g>
+<g class="x x7"><rect class="f-tarefa" rx="8" x="196" y="255" width="152" height="50"/><text class="f-texto"><tspan x="272" y="276">Corrigir e</tspan><tspan x="272" y="294">reenviar</tspan></text></g>
+<path class="f-retorno x x8" d="M272 255V95H206"/><path class="f-ponta x x8" d="M200 95l11 -5.5v11z"/>
+<path class="f-ligacao x x8" pathLength="1" d="M112 306V350"/><path class="f-ponta x x8" d="M112 350l-5.5 -11h11z"/>
+<g class="x x8"><text class="f-rotulo" x="120" y="332">Sim</text></g>
+<g class="x x9"><rect class="f-tarefa" rx="8" x="24" y="350" width="176" height="50"/><text class="f-texto" x="112" y="380">Anotar na planilha</text></g>
+<path class="f-ligacao x x10" pathLength="1" d="M112 400V440"/><path class="f-ponta x x10" d="M112 440l-5.5 -11h11z"/>
+<g class="x x10"><rect class="f-tarefa" rx="8" x="24" y="440" width="176" height="50"/><text class="f-texto"><tspan x="112" y="461">Avisar quem puder</tspan><tspan x="112" y="479">preparar o posto</tspan></text></g>
+<path class="f-ligacao x x11" pathLength="1" d="M112 490V548"/><path class="f-ponta x x11" d="M112 548l-5.5 -11h11z"/>
+<g class="x x12"><circle class="f-evento f-evento--fim" cx="112" cy="562" r="14"/><text class="f-rotulo"><tspan x="138" y="558">Colaborador</tspan><tspan x="138" y="575">começa</tspan></text></g>
+</svg>
+<svg class="fluxo fluxo--horizontal" viewBox="0 0 1080 210" role="img" aria-labelledby="atual-h-titulo atual-h-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="atual-h-titulo">{{t.fluxogramas.atual_titulo}}</title>
+<desc id="atual-h-desc">{{t.fluxogramas.atual_descricao}}</desc>
+<g class="x x1"><circle class="f-evento" cx="40" cy="55" r="14"/><text class="f-rotulo f-rotulo--centro"><tspan x="50" y="93">Contratação</tspan><tspan x="50" y="110">aprovada</tspan></text></g>
+<path class="f-ligacao x x2" pathLength="1" d="M54 55H110"/><path class="f-ponta x x2" d="M110 55l-11 -5.5v11z"/>
+<g class="x x2"><rect class="f-tarefa" rx="8" x="110" y="30" width="160" height="50"/><text class="f-texto" x="190" y="60">Pedir os documentos</text></g>
+<path class="f-ligacao x x3" pathLength="1" d="M270 55H318"/><path class="f-ponta x x3" d="M318 55l-11 -5.5v11z"/>
+<g class="x x3"><rect class="f-tarefa f-tarefa--espera" rx="8" x="318" y="30" width="160" height="50"/><text class="f-texto" x="398" y="60">Esperar a direção</text></g>
+<path class="f-ligacao x x4" pathLength="1" d="M478 55H524"/><path class="f-ponta x x4" d="M524 55l-11 -5.5v11z"/>
+<g class="x x5"><path class="f-decisao" d="M550 29 576 55 550 81 524 55z"/><text class="f-rotulo f-rotulo--centro" x="550" y="18">Completo?</text></g>
+<path class="f-ligacao x x6" pathLength="1" d="M550 81V140"/><path class="f-ponta x x6" d="M550 140l-5.5 -11h11z"/>
+<g class="x x6"><text class="f-rotulo" x="558" y="112">Não</text></g>
+<g class="x x7"><rect class="f-tarefa" rx="8" x="470" y="140" width="160" height="50"/><text class="f-texto" x="550" y="170">Corrigir e reenviar</text></g>
+<path class="f-retorno x x8" d="M470 165H190V90"/><path class="f-ponta x x8" d="M190 80l-5.5 11h11z"/>
+<path class="f-ligacao x x8" pathLength="1" d="M576 55H636"/><path class="f-ponta x x8" d="M636 55l-11 -5.5v11z"/>
+<g class="x x8"><text class="f-rotulo" x="588" y="46">Sim</text></g>
+<g class="x x9"><rect class="f-tarefa" rx="8" x="636" y="30" width="160" height="50"/><text class="f-texto" x="716" y="60">Anotar na planilha</text></g>
+<path class="f-ligacao x x10" pathLength="1" d="M796 55H838"/><path class="f-ponta x x10" d="M838 55l-11 -5.5v11z"/>
+<g class="x x10"><rect class="f-tarefa" rx="8" x="838" y="30" width="164" height="50"/><text class="f-texto"><tspan x="920" y="51">Avisar quem puder</tspan><tspan x="920" y="69">preparar o posto</tspan></text></g>
+<path class="f-ligacao x x11" pathLength="1" d="M1002 55H1036"/><path class="f-ponta x x11" d="M1036 55l-11 -5.5v11z"/>
+<g class="x x12"><circle class="f-evento f-evento--fim" cx="1050" cy="55" r="14"/><text class="f-rotulo f-rotulo--fim"><tspan x="1068" y="100">Colaborador</tspan><tspan x="1068" y="117">começa</tspan></text></g>
+</svg>

@@ -124,7 +124,7 @@ try {
       document.addEventListener('securitypolicyviolation', (e) => window.__violacoes.push(e.violatedDirective + ' ' + e.blockedURI));` });
     await aba.abrir(`${BASE}/`);
     // Rola até o fim e volta, para carregar o que é preguiçoso (logo do rodapé).
-    await aba.avaliar(`(async () => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, document.body.scrollHeight); await new Promise(r => setTimeout(r, 700)); scrollTo(0, 0); await new Promise(r => setTimeout(r, 300)); document.documentElement.style.scrollBehavior = ''; })()`);
+    await aba.avaliar(`(async () => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, document.body.scrollHeight); await new Promise(r => setTimeout(r, 700)); document.querySelector('.sobre__foto').scrollIntoView(); await new Promise(r => setTimeout(r, 900)); scrollTo(0, 0); await new Promise(r => setTimeout(r, 300)); document.documentElement.style.scrollBehavior = ''; })()`);
     const medidas = await aba.avaliar(`({
       cls: Number(window.__cls.toFixed(4)),
       violacoesCsp: window.__violacoes,
@@ -141,9 +141,10 @@ try {
       h1: document.querySelectorAll('h1').length,
       secoes: [...document.querySelectorAll('main > section')].map(s => s.id),
       alvosPequenos: [...document.querySelectorAll('a, button, summary, input, textarea')]
-        .filter(e => e.offsetParent !== null && !e.closest('p:not(.acoes):not(.texto-legal__voltar)'))
+        .filter(e => e.offsetParent !== null && !e.closest('p:not(.acoes):not(.texto-legal__voltar), figcaption'))
         .map(e => { const r = e.getBoundingClientRect(); return { t: (e.textContent || e.id).trim().slice(0, 30), a: Math.round(r.height), l: Math.round(r.width) }; })
         .filter(x => x.a < 44 || x.l < 44),
+      foto: (() => { const i = document.querySelector('.sobre__foto'); return { ok: i.complete && i.naturalWidth > 0, src: i.currentSrc.split('/').pop() }; })(),
       primeiraTela: (() => { const b = document.querySelector('[data-origem="topo"]').getBoundingClientRect(); return b.bottom <= window.innerHeight; })()
     })`);
     await aba.capturar(`pagina-${largura}.png`);
@@ -247,7 +248,7 @@ try {
       resultado.links.internos[h] = r.status;
     }
     resultado.links.whatsapp = links.filter((h) => h.startsWith('https://wa.me/')).map((h) => new URL(h).searchParams.get('text'));
-    for (const pagina of ['/privacidade', '/404', '/nao-existe', '/privacidade.html', '/config.json', '/sitemap.xml', '/robots.txt', '/og.png', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/fontes/montserrat-latin-400-700.woff', '/img/marca/fundo-fluxo.svg', '/img/whatsapp.svg']) {
+    for (const pagina of ['/privacidade', '/404', '/nao-existe', '/privacidade.html', '/config.json', '/sitemap.xml', '/robots.txt', '/og.png', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/fontes/montserrat-latin-400-700.woff', '/img/marca/fundo-fluxo.svg', '/img/whatsapp.svg', '/img/foto-rafael-480.webp', '/img/foto-rafael-800.webp']) {
       const r = await fetch(BASE + pagina, { redirect: 'manual' });
       resultado.links.internos[pagina] = r.status + (r.headers.get('location') ? ' -> ' + r.headers.get('location') : '');
     }
@@ -299,7 +300,7 @@ try {
     const caixa = await aba.avaliar(`(() => { const r = document.getElementById('logos').getBoundingClientRect(); return { y: Math.round(r.top + scrollY), h: Math.round(r.height) }; })()`);
     const { data } = await aba.s('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: caixa.y, width: largura, height: caixa.h, scale: 1 } });
     writeFileSync(join(CAPTURAS, `faixa-${largura}.png`), Buffer.from(data, 'base64'));
-    const exemplo = await aba.avaliar(`[...document.querySelectorAll('#exemplo svg.fluxo')].map(s => s.classList[1] + ':' + getComputedStyle(s).display)`);
+    const exemplo = await aba.avaliar(`[...document.querySelectorAll('#fluxogramas svg.fluxo')].map(s => s.classList[1] + ':' + getComputedStyle(s).display)`);
     resultado.faixa[largura] = { naoCarregadas, logosNaTela, pxPorSegundo: Math.round(Math.abs(b.x - a.x)), ...b, exemplo };
     await aba.fechar();
   }
@@ -374,6 +375,7 @@ for (const [largura, m] of Object.entries(resultado.larguras)) {
   alerta(m.alvosPequenos.length === 0, `${r}: alvos de toque menores que 44 px: ${m.alvosPequenos.map((x) => x.t).join(', ')}`);
   alerta(m.primeiraTela, `${r}: o botão do topo não cabe na primeira tela`);
   alerta(m.logos.every((l) => l.ok), `${r}: logo da marca não carregou`);
+  alerta(m.foto.ok, `${r}: a foto do Sobre não carregou`);
 }
 const f = resultado.formulario;
 alerta(f.vazio?.erros?.length === 3 && f.vazio.invalidos.length === 3, 'formulário vazio não mostrou os três erros');
@@ -391,7 +393,7 @@ const esperadoStatus = { '/nao-existe': '404', '/privacidade.html': '308 -> /pri
 for (const [caminho, status] of Object.entries(l.internos)) alerta(status === (esperadoStatus[caminho] || '200'), `link interno ${caminho}: ${status}`);
 const mensagens = new Set(Object.entries(CONFIG.mensagens).filter(([k]) => k !== 'formulario').map(([, v]) => v));
 alerta(l.whatsapp.length >= 5 && l.whatsapp.every((m) => mensagens.has(m)), 'algum botão do WhatsApp não usa uma mensagem do config.json');
-for (const [k, m] of ['topo', 'problema', 'exemplo', 'final', 'fixo'].map((k) => [k, CONFIG.mensagens[k]])) alerta(l.whatsapp.includes(m), `nenhum link do WhatsApp com a mensagem "${k}"`);
+for (const [k, m] of ['topo', 'impacto', 'fluxogramas', 'final', 'fixo'].map((k) => [k, CONFIG.mensagens[k]])) alerta(l.whatsapp.includes(m), `nenhum link do WhatsApp com a mensagem "${k}"`);
 alerta(l.consolePrivacidade.length === 0, 'privacidade: mensagens no console');
 for (const [nome, o] of Object.entries(resultado.outrasPaginas)) alerta(!o.estouroLateral && o.externas.length === 0 && o.console.length === 0 && o.fonte, `${nome}: estouro, requisição externa, console ou fonte`);
 // Faixa de logos: estática por decisão da v2 (4 logos, fileira centrada, sem movimento e sem botão de pausa).
