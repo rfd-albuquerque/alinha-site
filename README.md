@@ -17,7 +17,8 @@ Site estático: HTML, CSS e JavaScript simples, sem frameworks, sem dependência
 | `js/faixa.js` | Botão Pausar/Retomar da faixa de logos (a animação é só CSS) |
 | `js/desenho-topo.js` | Liga o ciclo do desenho do topo e o pausa (botão, fora da tela, aba oculta). Sem ele, ou com menos movimento, o desenho fica parado no estado final |
 | `js/linha-tempo.js` | Liga a linha do método ("Como conduzo o trabalho") à rolagem. Em navegadores com `animation-timeline` o trabalho é do CSS; nos outros usa IntersectionObserver |
-| `js/exemplo.js` | Monta os dois fluxogramas uma vez, ao entrar na tela (menos de 5 s), e atende o botão "Rever as entregas" |
+| `js/painel.js` | Painel do projeto na seção Método: move um cartão por vez no quadro (menos de 5 s), uma vez, ao entrar na tela. Sem ele, ou com menos movimento, o quadro fica no estado final |
+| `js/leitor.js` | Leitor da matéria da ABES num diálogo sobre a página: abre pelo botão do cartão, fecha por "Fechar" ou Esc, devolve o foco e a posição da página |
 | `img/clientes/` | Logos de clientes autorizados, gerados fora deste repositório |
 | `fontes/` | Montserrat (400 a 700, WOFF) e a licença SIL OFL 1.1 |
 | `img/whatsapp.svg` | Glifo oficial do WhatsApp (Meta, Brand Resource Center, versão digital RGB branca), sem alteração. Não redesenhe nem gire |
@@ -35,16 +36,23 @@ Requisito: Node.js 18 ou superior (nada para instalar com npm).
 ```powershell
 node scripts/gerar.mjs              # regenera as páginas depois de mudar config.json, textos ou modelos
 node --test scripts/gerar.test.mjs scripts/animacoes.test.mjs  # testes (links do WhatsApp, seções ocultas, escape de HTML, animações etc.)
-node scripts/conferir-texto.mjs     # confere se o texto aprovado (../conteudo/) está literal em index.html
+node scripts/conferir-texto.mjs     # confere se o texto revisado (../conteudo/Alinha-Texto-Revisado-do-Site.md) está literal em index.html, com os negritos
 node scripts/contraste.mjs          # confere o contraste AA das cores de marca.css
 node scripts/gerar-og.mjs           # SOBRESCREVE og.png (usa o Chrome ou o Edge do computador); confira antes de commitar
 node scripts/servir.mjs 8080        # abre o site em http://127.0.0.1:8080, com os cabeçalhos do _headers e compressão (como o Cloudflare)
 node scripts/verificar-navegador.mjs http://127.0.0.1:8080 capturas  # capturas e testes no navegador (com o servidor ligado)
-node scripts/verificar-animacoes.mjs http://127.0.0.1:8080 capturas     # as três animações, seis larguras, teclado e menos movimento
+node scripts/verificar-animacoes.mjs http://127.0.0.1:8080 capturas     # topo, linha do método e painel do projeto; seis larguras, teclado e menos movimento
 node scripts/gerar-fundos.mjs       # regenera as máscaras dos fundos BPMN em img/marca/
 ```
 
 Antes de cada commit: `node scripts/gerar.mjs` e `node --test scripts/gerar.test.mjs scripts/animacoes.test.mjs` (passe os arquivos; o Node 24 não aceita a pasta). O teste falha se as páginas gravadas estiverem desatualizadas.
+
+### Leitor da matéria (modo resumo ou íntegra)
+
+`src/textos.json` → `impacto.leitor.modo`:
+
+- `"resumo"` (atual): o leitor mostra o aviso, a citação e o "Resumo da Alinha", tudo local, sem requisição externa. Motivo: a ABES responde com `X-Frame-Options: SAMEORIGIN` na matéria e no `/embed/` (conferido em 06/12/2026), e os navegadores recusam a página dentro de um quadro.
+- `"integra"`: o leitor cria um iframe com `sandbox` (sem navegação da página principal nem abas novas) só ao ser aberto. O gerador recusa esse modo se o `_headers` não tiver `frame-src https://abes.org.br` na CSP. Só faz sentido se a ABES liberar a exibição em quadro.
 
 ### Liberar a indexação nos buscadores
 
