@@ -2,11 +2,13 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { color-scheme: light; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5.5rem; overflow-x: clip; }
+/* Tema claro permanente (revisão 11): sem paleta escura, sem seletor de tema; o navegador não escurece a página. */
+:root { color-scheme: only light; }
+html { background-color: var(--cor-superficie); color: var(--cor-texto); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5.5rem; overflow-x: clip; }
 body {
   margin: 0;
   overflow-x: clip; /* clip, não hidden: não cria contêiner de rolagem e não quebra o cabeçalho sticky */
-  background: var(--cor-fundo);
+  background: var(--cor-superficie);
   color: var(--cor-texto);
   font-family: var(--fonte-texto);
   font-size: 1.0625rem;
@@ -120,8 +122,6 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   padding: clamp(0.75rem, 3.5vw, 1.5rem); border-radius: var(--raio-destaque); background: var(--cor-superficie-suave);
   box-shadow: 0 1px 2px var(--sombra-fina), 0 22px 44px -22px var(--sombra-funda);
 }
-.topo__legenda { margin: 1rem 0 0; font-family: var(--fonte-titulo); font-size: 1rem; font-weight: 700; letter-spacing: 0.01em; color: var(--cor-marca); }
-.topo__legenda::before { content: ""; display: inline-block; width: 2.5rem; height: 3px; margin: 0 0.75rem 0.3em 0; background: var(--cor-destaque); }
 @media (min-width: 60rem) {
   .topo { display: grid; align-content: center; min-height: min(calc(100svh - 5.75rem), 56rem); }
   .topo__grade { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 4rem; }
@@ -307,7 +307,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   content: ""; position: absolute; left: 0.1rem; top: 1.4rem;
   width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--cor-sol);
 }
-.impacto .citacao { order: 2; margin: 0; }
+.impacto .materia { order: 2; margin: 0; }
 .impacto__fecho {
   order: 4; margin: 0.75rem 0 0; max-width: 32ch;
   color: var(--cor-sol); font-family: var(--fonte-titulo); font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem); font-weight: 700; line-height: 1.35;
@@ -317,7 +317,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   .impacto__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5rem; align-items: start; }
   .impacto__lado { display: block; position: sticky; top: 7.5rem; }
   .impacto__corpo { display: block; }
-  .impacto .citacao { margin-top: 2.5rem; }
+  .impacto .materia { margin-top: 2.5rem; }
   .impacto__fecho { margin-top: 2.25rem; margin-bottom: 1.75rem; }
 }
 
@@ -390,43 +390,9 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   .fase__titulo { padding-right: 1.5rem; font-size: 1.25rem; overflow-wrap: normal; word-break: normal; hyphens: none; }
 }
 
-/* Exemplo de fluxo */
-/* Fluxogramas: o fundo vem de .secao--escura (faixa ameixa, missão 10). */
+/* Metodologia BPMN: o fundo vem de .secao--escura (faixa ameixa, missão 10). */
 .exemplo__cabeca { max-width: 44rem; }
 .exemplo__cabeca p:last-child { color: var(--cor-texto-suave); font-size: 1.15rem; }
-.etiqueta {
-  display: inline-block; margin-bottom: 1rem; padding: 0.2rem 0.65rem;
-  border: 1.5px solid var(--cor-destaque); border-radius: var(--raio-botao-pequeno); color: var(--cor-destaque);
-  font-size: 0.9rem; font-weight: 700; line-height: 1.4;
-}
-.exemplo__painel { margin: 2.25rem 0 0; padding: clamp(0.75rem, 3vw, 2rem); border-radius: var(--raio-destaque); background: var(--cor-marca); }
-.exemplo__nota { margin-top: 1rem; color: var(--cor-sobre-escuro-suave); font-size: 0.9rem; font-style: italic; text-align: center; }
-/* Só um desenho existe para leitores de tela: o outro fica com display: none. */
-.fluxo { width: 100%; height: auto; }
-.fluxo--vertical { max-width: 26rem; margin-inline: auto; }
-.fluxo--horizontal { display: none; }
-@media (min-width: 72rem) {
-  .fluxo--vertical { display: none; }
-  .fluxo--horizontal { display: block; }
-}
-.f-raia { fill: none; stroke: var(--cor-sobre-escuro-suave); stroke-width: 1.5; stroke-opacity: 0.4; }
-.f-raia-divisa { fill: none; stroke: var(--cor-sobre-escuro-suave); stroke-width: 1.5; stroke-opacity: 0.4; }
-.f-raia-nome { fill: var(--cor-sobre-escuro-suave); font-family: var(--fonte-titulo); font-size: 14px; font-weight: 700; }
-.f-raia-nome--centro { text-anchor: middle; }
-.f-raia-nome--fim { text-anchor: end; }
-.f-tarefa { fill: var(--cor-escuro-2); stroke: var(--cor-sobre-escuro-suave); stroke-width: 1.5; }
-.f-tarefa--sistema { fill: var(--cor-sol); stroke: var(--cor-sol); }
-.f-texto { fill: var(--cor-sobre-escuro); font-family: var(--fonte-texto); font-size: 14px; font-weight: 600; text-anchor: middle; }
-.f-texto--sistema { fill: var(--cor-marca); font-weight: 700; }
-.f-rotulo { fill: var(--cor-sobre-escuro-suave); font-family: var(--fonte-texto); font-size: 13px; }
-.f-rotulo--centro { text-anchor: middle; }
-.f-rotulo--fim { text-anchor: end; }
-.f-ligacao { fill: none; stroke: var(--cor-sobre-escuro-suave); stroke-width: 1.75; }
-.f-evento { fill: var(--cor-marca); stroke: var(--cor-sobre-escuro); stroke-width: 2; }
-.f-evento--fim { stroke-width: 5; }
-.f-decisao { fill: var(--cor-escuro-2); stroke: var(--cor-sobre-escuro); stroke-width: 2; }
-.fluxo--vertical .f-texto { font-size: 15px; }
-.fluxo--vertical .f-rotulo { font-size: 14px; }
 
 /* Sobre: mesma grade de Método e Perguntas (título à esquerda, texto à direita). Com foto (config sobre.foto),
    a foto 4:5 ocupa a coluna da esquerda e título e texto ficam à direita. */
@@ -643,10 +609,10 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 
 /* ---------- Animações (missão 06) ----------
    Todas só existem com JavaScript e com movimento permitido: os js põem as classes (desenho--vivo,
-   linha-tempo--viva, exemplo--armado). Sem eles, ou com prefers-reduced-motion, tudo fica no estado final. */
+   linha-tempo--viva, monitor--armado). Sem eles, ou com prefers-reduced-motion, tudo fica no estado final. */
 
-/* Controles discretos (WCAG 2.2.2): Pausar animação e Rever as entregas */
-.desenho__pausa, .exemplo__repetir {
+/* Controle discreto (WCAG 2.2.2): Pausar animação do topo */
+.desenho__pausa {
   display: block; min-height: 2.75rem; min-width: 2.75rem; padding: 0.25rem 0.85rem;
   border: 1px solid color-mix(in srgb, var(--cor-texto-suave) 45%, var(--cor-linha)); border-radius: var(--raio-botao-pequeno); background: transparent;
   color: var(--cor-texto-suave); font: inherit; font-size: 0.8125rem; font-weight: 400; cursor: pointer;
@@ -654,13 +620,10 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 }
 .desenho__pausa { margin: 0.75rem 0 0 auto; }
 .desenho__pausa:hover { border-color: var(--cor-texto-suave); color: var(--cor-texto); }
-.desenho__pausa:active, .exemplo__repetir:active { transform: scale(0.98); }
-.desenho__pausa[hidden], .exemplo__repetir[hidden] { display: none; }
-.exemplo__repetir { margin: 0.75rem auto 0; border-color: var(--cor-linha-escura); color: var(--cor-sobre-escuro-suave); }
-.exemplo__repetir:hover { border-color: var(--cor-sobre-escuro-suave); color: var(--cor-sobre-escuro); }
-.exemplo__painel :focus-visible { outline-color: var(--cor-sol); }
+.desenho__pausa:active { transform: scale(0.98); }
+.desenho__pausa[hidden] { display: none; }
 /* Em tela de toque os controles de pausa e repetição chegam a 44 px de altura; o desenho discreto não muda. */
-@media (pointer: coarse) { .logos__pausa, .desenho__pausa, .exemplo__repetir { min-height: 2.75rem; padding-inline: 1rem; } }
+@media (pointer: coarse) { .logos__pausa, .desenho__pausa { min-height: 2.75rem; padding-inline: 1rem; } }
 
 /* 1) Topo em ciclo de 12 s: papel parado; o fluxo se monta (0 a 45%), o sistema surge,
    tudo fica parado até 90% (5,4 s) e some suavemente até 100%, que é igual ao início (sem salto). */
@@ -721,22 +684,6 @@ body:has(> .texto-legal) > .rodape { flex: none; }
   }
 }
 
-/* 3) Fluxogramas: montam uma vez quando entram na tela (tempos no bloco da missão 10); "Rever as entregas" repete. */
-.f-ponta { fill: var(--cor-sobre-escuro-suave); }
-.x-destaque { transform-box: fill-box; transform-origin: center; }
-.x1 { --t: 0s; } .x2 { --t: 0.35s; } .x3 { --t: 0.7s; } .x4 { --t: 0.9s; } .x5 { --t: 1.2s; } .x6 { --t: 1.6s; }
-.x7 { --t: 2s; } .x8 { --t: 2.3s; } .x9 { --t: 2.65s; } .x10 { --t: 3.05s; } .x11 { --t: 3.35s; } .x12 { --t: 3.7s; }
-@media (prefers-reduced-motion: no-preference) {
-  .exemplo--armado .x { opacity: 0.16; }
-  .exemplo--armado .f-ligacao.x { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .exemplo--rodando .x { animation: x-surgir 0.45s ease-out var(--t, 0s) both; }
-  .exemplo--rodando .f-ligacao.x { animation-name: x-tracar; animation-duration: 0.5s; animation-timing-function: ease-in-out; }
-  .exemplo--rodando .f-ponta.x { animation-name: x-surgir; animation-duration: 0.2s; animation-delay: calc(var(--t, 0s) + 0.4s); }
-  .exemplo--rodando .x-destaque { animation-name: x-destacar; animation-duration: 0.7s; }
-}
-@keyframes x-surgir { from { opacity: 0.16; } to { opacity: 1; } }
-@keyframes x-tracar { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
-@keyframes x-destacar { 0% { opacity: 0; transform: scale(0.94); } 60% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: scale(1); } }
 
 /* ---------- Reestruturação CRO (02/12/2026) ---------- */
 /* Linha de apoio sob os botões (o que acontece depois do clique) e bloco de chamada no meio da página. */
@@ -747,24 +694,17 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 @media (max-width: 30rem) { .chamada .botao { width: 100%; } }
 .exemplo .chamada { align-items: center; text-align: center; }
 
-/* Faixa de logos: a assinatura fica sob o título. */
-.logos__identificacao { min-width: 0; }
-.logos__assinatura { margin: 0.2rem 0 0; color: var(--cor-texto-suave); font-size: 0.95rem; }
 
 /* Impacto: citação curta com a fonte e o link da matéria. */
-.citacao { margin: 2rem 0 0; }
 .citacao__trecho { margin: 0; padding-left: 1rem; border-left: 3px solid var(--cor-destaque); }
 .citacao__trecho p { max-width: none; margin: 0; color: var(--cor-texto); font-family: var(--fonte-titulo); font-size: clamp(1.08rem, 1rem + 0.4vw, 1.25rem); font-weight: 600; line-height: 1.4; }
 .citacao__trecho p::before { content: "\201C"; }
 .citacao__trecho p::after { content: "\201D"; }
-.citacao__fonte { margin: 0.7rem 0 0 1.25rem; max-width: 46ch; color: var(--cor-texto-suave); font-size: 0.9rem; }
 
 /* Serviços: cabeça com a frase do diferencial e a dor que cada serviço resolve. */
 .servicos__cabeca { max-width: 46rem; margin-bottom: 2rem; }
 .servicos__cabeca h2 { margin-bottom: 0.9rem; }
 .servicos__intro { margin: 0; color: var(--cor-texto-suave); font-size: 1.15rem; }
-.cartao .cartao__entrega { margin: 0.9rem 0 0; padding-top: 0.8rem; border-top: 1px solid var(--cor-linha); color: var(--cor-texto); font-size: 0.92rem; line-height: 1.45; }
-.cartao .cartao__entrega strong { color: var(--cor-marca); }
 
 /* Método em quatro fases: um bloco de texto por fase. */
 .etapa__corpo p { margin: 0.1rem 0 0; }
@@ -827,9 +767,6 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 .impacto .sinais li::before { top: 1.6rem; width: 0.75rem; height: 3px; border-radius: 0; background: var(--cor-destaque); }
 .impacto .citacao__trecho { border-left-color: var(--cor-destaque); }
 .impacto .citacao__trecho p { color: var(--cor-texto); }
-.impacto .citacao__fonte { color: var(--cor-texto-suave); }
-.citacao__fonte a { color: var(--cor-marca); text-decoration-thickness: 1px; }
-.citacao__fonte a:hover { color: var(--cor-marca-forte); }
 .impacto__painel {
   order: 4; margin-top: 1rem; padding: clamp(1.5rem, 4vw, 2.25rem); border-radius: var(--raio-destaque); color: var(--cor-sobre-escuro);
   background:
@@ -845,59 +782,23 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 .impacto__painel .chamada { margin-top: 1.5rem; }
 @media (min-width: 60rem) { .impacto__painel { margin-top: 2rem; } }
 
-/* Serviços: fundo branco, seis cartões iguais (ícone, título, texto e a linha "Entrega" alinhada na base). */
+/* Serviços: fundo branco, seis cartões iguais (ícone, título, texto e a linha "Solução" alinhada na base). */
 .servicos { background: var(--cor-superficie); border-top: 1px solid var(--cor-linha); }
 .cartao { display: flex; flex-direction: column; background: var(--cor-fundo); }
 .cartao:hover { transform: translateY(-2px); }
 .cartao__icone { margin-bottom: 1rem; }
 .cartao__titulo { margin: 0 0 0.5rem; font-size: 1.15rem; }
-.cartao p:not(.cartao__entrega) { margin-bottom: 1rem; }
-.cartao .cartao__entrega { margin-top: auto; padding-top: 0.9rem; border-top: 1px solid var(--cor-linha); color: var(--cor-texto); font-size: 0.92rem; line-height: 1.5; }
-.cartao .cartao__entrega strong { display: block; margin-bottom: 0.15rem; color: var(--cor-destaque); font-size: 0.85rem; letter-spacing: 0.02em; }
+.cartao p:not(.cartao__solucao) { margin-bottom: 1rem; }
+.cartao .cartao__solucao { margin-top: auto; padding-top: 0.9rem; border-top: 1px solid var(--cor-linha); color: var(--cor-texto); font-size: 0.92rem; line-height: 1.5; }
+.cartao .cartao__rotulo { display: block; font-weight: 700; margin-bottom: 0.15rem; color: var(--cor-destaque); font-size: 0.85rem; letter-spacing: 0.02em; }
 @media (min-width: 64rem) { .cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } .cartao { padding: 1.5rem; } }
 
-/* Fluxogramas: a faixa ameixa (usa o degradê e a textura de .secao--escura). */
+/* Metodologia BPMN: a faixa ameixa (usa o degradê e a textura de .secao--escura). */
 .exemplo { border-top: 0; --detalhe: var(--cor-sol); }
 .exemplo :focus-visible { outline-color: var(--cor-sol); }
 .exemplo h2 { color: var(--cor-sobre-escuro); }
 .exemplo .exemplo__cabeca p:last-child { color: var(--cor-sobre-escuro-suave); }
-.exemplo .etiqueta { border-color: var(--cor-sol); color: var(--cor-sol); }
-.entregas { width: 100%; max-width: 62rem; margin: 2.25rem 0 0; border-collapse: collapse; text-align: left; }
-.entregas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.entregas tbody, .entregas tr, .entregas th, .entregas td { display: block; }
-.entregas tr { padding: 1rem 0; border-top: 1px solid var(--cor-linha-escura); }
-.entregas tr:last-child { border-bottom: 1px solid var(--cor-linha-escura); }
-.entregas th { margin-bottom: 0.3rem; color: var(--cor-sobre-escuro); font-family: var(--fonte-titulo); font-size: 1.05rem; text-align: left; }
-.entregas td { color: var(--cor-sobre-escuro-suave); }
-@media (min-width: 48rem) {
-  .entregas { display: table; }
-  .entregas thead { display: table-header-group; position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
-  .entregas tbody { display: table-row-group; }
-  .entregas tr { display: table-row; }
-  .entregas th, .entregas td { display: table-cell; padding: 1rem 2rem 1rem 0; vertical-align: top; border-bottom: 1px solid var(--cor-linha-escura); }
-  .entregas thead th { padding-block: 0 0.6rem; color: var(--cor-sol); font-family: var(--fonte-texto); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em; }
-  .entregas th[scope="row"] { width: 19rem; margin: 0; }
-}
-.exemplo .exemplo__nota { max-width: 62rem; margin: 1.25rem 0 0; color: var(--cor-sobre-escuro-suave); font-size: 0.95rem; font-style: italic; text-align: left; }
-/* Painel dos desenhos: um degrau mais claro que a faixa, com fio claro. */
-.exemplo .exemplo__painel { margin-top: 2.5rem; padding: clamp(1rem, 3vw, 2.25rem); background: color-mix(in srgb, var(--cor-escuro-2) 70%, transparent); box-shadow: inset 0 0 0 1px var(--cor-linha-escura); }
-.quadro { margin: 0; }
-.quadro + .quadro { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--cor-linha-escura); }
-.quadro__titulo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; margin-bottom: 1rem; color: var(--cor-sobre-escuro); font-family: var(--fonte-titulo); font-size: 1.05rem; font-weight: 700; }
-.quadro__selo { color: var(--cor-sobre-escuro-suave); font-family: var(--fonte-texto); font-size: 0.8125rem; font-weight: 400; }
-/* O processo atual fica apagado: caixas vazadas, espera e retornos tracejados. O aprovado é o nítido. */
-.quadro--atual .f-tarefa { fill: transparent; }
-.quadro--atual .fluxo { opacity: 0.88; }
-.f-tarefa--espera { stroke-dasharray: 6 4; }
-.f-retorno { fill: none; stroke: var(--cor-sobre-escuro-suave); stroke-width: 1.75; stroke-dasharray: 5 5; }
 .exemplo .chamada { margin-top: 2.5rem; }
-/* Os dois desenhos se montam em sequência: primeiro o atual, depois o aprovado. Os passos andam na metade do
-   intervalo para o conjunto terminar em menos de 5 s (WCAG 2.2.2: sem precisar de botão de pausa). */
-.quadro--aprovado { --base: 2.1s; }
-@media (prefers-reduced-motion: no-preference) {
-  .exemplo--rodando .quadro .x { animation-delay: calc(var(--t, 0s) * 0.5 + var(--base, 0s)); }
-  .exemplo--rodando .quadro .f-ponta.x { animation-delay: calc(var(--t, 0s) * 0.5 + var(--base, 0s) + 0.4s); }
-}
 
 /* Sobre: foto 4:5 com o raio de cartão, ao lado do texto. */
 .sobre__foto { box-shadow: 0 1px 2px var(--sombra-fina), 0 22px 44px -22px var(--sombra-funda); }
@@ -933,3 +834,167 @@ body:has(> .texto-legal) > .rodape { flex: none; }
   .topo .barra::after { margin-top: 0.75rem; }
 }
 @media (min-width: 72rem) { .topo__sub { font-size: 1.125rem; } }
+
+/* ---------- Revisão 11 (06/12/2026): texto revisado, tema claro fixo, leitor da matéria e painel do projeto ---------- */
+
+/* Tema claro: fundo branco explícito no conteúdo principal e na abertura. As faixas de marca em ameixa continuam;
+   o Método mantém a névoa (os anéis da linha do tempo usam --cor-fundo). */
+main { background-color: var(--cor-superficie); color: var(--cor-texto); }
+.topo { background-color: var(--cor-superficie); }
+.metodo { background-color: var(--cor-fundo); }
+
+/* Negrito só nos trechos marcados no texto: peso normal na base, 700 no destaque, quebra natural no celular. */
+.topo__sub strong, .servicos__intro strong, .metodo__cabeca strong, .sobre__corpo strong { color: var(--cor-texto); font-weight: 700; }
+.final__texto strong { color: var(--cor-sobre-escuro); font-weight: 700; }
+.impacto__painel .impacto__fecho { font-family: var(--fonte-texto); font-weight: 400; }
+.impacto__painel .impacto__fecho strong { font-weight: 700; }
+
+/* Autonomia: cartão editorial da matéria (título, autoria, data, citação e o botão do leitor). */
+.materia {
+  padding: clamp(1.25rem, 3.5vw, 1.75rem); border: 1px solid var(--cor-linha); border-radius: var(--raio-cartao);
+  background: var(--cor-superficie); box-shadow: 0 1px 2px var(--sombra-fina);
+}
+.materia__titulo { margin: 0 0 0.5rem; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); line-height: 1.3; }
+.materia__meta { margin: 0 0 1.1rem; color: var(--cor-texto-suave); font-size: 0.9rem; }
+.materia .citacao__trecho p { font-size: clamp(1.02rem, 0.98rem + 0.3vw, 1.15rem); }
+.materia__acao { margin-top: 1.4rem; }
+.materia__acao .apoio { margin-top: 0.5rem; }
+/* Botão da matéria: contorno ameixa (o diagnóstico continua sendo o único botão cheio da seção). */
+.botao--materia { min-height: 3rem; padding-inline: 1.15rem; border: 1.5px solid var(--cor-marca); background: transparent; color: var(--cor-marca); --detalhe: var(--cor-destaque); }
+.botao--materia:hover { background: var(--cor-marca-suave); color: var(--cor-marca-forte); }
+.botao--materia:active { transform: scale(0.98); }
+/* Coluna fixa ao rolar só quando cabe inteira na janela. */
+@media (min-width: 60rem) and (max-height: 52rem) { .impacto__lado { position: static; } }
+
+/* Leitor: diálogo modal. Celular: a área útil inteira. Desktop: janela larga, branca, sombra discreta.
+   A barra (título, autoria e Fechar) fica fixa; só o corpo rola. A página por trás não rola enquanto ele está aberto. */
+html.leitor-aberto { overflow: hidden; }
+.leitor {
+  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0;
+  background: var(--cor-superficie); color: var(--cor-texto); color-scheme: only light;
+}
+.leitor[open] { display: flex; flex-direction: column; }
+.leitor::backdrop { background: color-mix(in srgb, var(--cor-escuro-fundo) 62%, transparent); }
+.leitor__barra {
+  flex: none; display: flex; align-items: flex-start; gap: 1rem; padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--cor-linha); background: var(--cor-superficie);
+}
+.leitor__cabeca { flex: 1; min-width: 0; }
+.leitor__titulo { margin: 0; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); line-height: 1.3; }
+.leitor__meta { margin: 0.25rem 0 0; color: var(--cor-texto-suave); font-size: 0.85rem; }
+.leitor__fechar {
+  flex: none; min-height: 2.75rem; min-width: 2.75rem; padding: 0.4rem 1rem; border: 0; border-radius: var(--raio-botao);
+  background: var(--cor-marca); color: var(--cor-sobre-marca); font: inherit; font-weight: 650; cursor: pointer;
+}
+.leitor__fechar:hover { background: var(--cor-marca-forte); }
+.leitor__fechar:active { transform: scale(0.98); }
+.leitor__corpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.5rem 1.25rem 2.5rem; }
+.leitor__corpo:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: -2px; }
+.leitor__resumo { max-width: 40rem; margin-inline: auto; }
+.leitor__aviso { margin-bottom: 1.5rem; padding: 0.75rem 1rem; border-radius: var(--raio-campo); background: var(--cor-marca-suave); color: var(--cor-texto); font-size: 0.95rem; }
+.leitor__resumo .citacao__trecho { margin: 0 0 1.75rem; }
+.leitor__subtitulo { margin: 0 0 0.5rem; font-size: 1.1rem; }
+.leitor__resumo p { max-width: none; }
+.leitor__moldura { margin: -1.5rem -1.25rem 2rem; }
+.leitor__quadro { display: block; width: 100%; height: calc(100dvh - 9rem); border: 0; border-bottom: 1px solid var(--cor-linha); background: var(--cor-superficie); }
+@media (min-width: 48rem) {
+  .leitor {
+    width: min(100% - 4rem, 64rem); height: auto; max-height: min(100% - 4rem, 52rem); margin: auto;
+    border-radius: var(--raio-destaque); overflow: hidden;
+    box-shadow: 0 2px 6px var(--sombra-fina), 0 30px 60px -30px var(--sombra-funda);
+  }
+  .leitor[data-integra] { height: min(100% - 4rem, 52rem); }
+  .leitor__barra { padding: 1rem 1.75rem; }
+  .leitor__corpo { padding: 2rem 1.75rem 3rem; }
+  .leitor__moldura { margin: -2rem -1.75rem 2rem; }
+  .leitor__quadro { height: min(100dvh - 12rem, 44rem); }
+}
+
+/* Metodologia BPMN só em texto: AS IS e TO BE em sequência (seta para baixo no celular, para a direita no desktop),
+   depois a leitura do modelo e a chamada. */
+.exemplo__cabeca { max-width: 46rem; }
+.exemplo .exemplo__cabeca p { font-size: 1.15rem; }
+.bpmn-passos { display: grid; gap: 2.25rem; margin: 2.25rem 0 0; padding: 0; list-style: none; }
+.bpmn-passo {
+  position: relative; padding: clamp(1.25rem, 3.5vw, 1.75rem); border-radius: var(--raio-cartao);
+  background: color-mix(in srgb, var(--cor-escuro-2) 75%, transparent); box-shadow: inset 0 0 0 1px var(--cor-linha-escura);
+}
+.bpmn-passo__titulo { margin: 0 0 0.6rem; color: var(--cor-sobre-escuro); font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); line-height: 1.3; }
+.bpmn-passo__num { color: var(--cor-sol); }
+.bpmn-passo p { color: var(--cor-sobre-escuro-suave); }
+.bpmn-passo + .bpmn-passo::before {
+  content: ""; position: absolute; left: 1.9rem; top: -1.6rem; width: 0.85rem; height: 0.85rem;
+  border-top: 2px solid var(--cor-sol); border-right: 2px solid var(--cor-sol); transform: rotate(135deg);
+}
+.bpmn-leitura { max-width: 46rem; margin-top: 2.25rem; padding-left: 1rem; border-left: 3px solid var(--cor-sol); }
+.bpmn-leitura__titulo { margin: 0 0 0.5rem; color: var(--cor-sobre-escuro); font-size: 1.1rem; }
+.bpmn-leitura p { color: var(--cor-sobre-escuro-suave); }
+.exemplo .chamada { align-items: flex-start; text-align: left; }
+@media (min-width: 48rem) {
+  .bpmn-passos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+  .bpmn-passo + .bpmn-passo::before { left: -2.05rem; top: 50%; margin-top: -0.425rem; transform: rotate(45deg); }
+}
+
+/* Painel do projeto: monitor com quadro Kanban (desenho próprio da Alinha, organização em colunas).
+   Moldura ameixa, barra no degradê do cabeçalho, tela branca, colunas em lilás e cartões brancos.
+   Sol só sobre ameixa (ponto da barra e marca de conclusão); no claro, ouro queimado. Tamanhos pela largura do
+   monitor (container queries). A altura das listas comporta dois cartões: nada salta durante a animação. */
+.monitor { max-width: 34rem; margin: 2rem 0 0; container-type: inline-size; }
+.monitor__tela {
+  padding: 0.5rem; border-radius: var(--raio-destaque); background: var(--cor-marca-forte);
+  box-shadow: 0 1px 2px var(--sombra-fina), 0 24px 44px -24px var(--sombra-funda);
+}
+.monitor .monitor__barra {
+  display: flex; align-items: center; gap: 0.6rem; max-width: none; margin: 0; padding: 0.45rem 0.75rem;
+  border-radius: 0.5rem 0.5rem 0 0; background: linear-gradient(90deg, var(--cor-marca) 0%, var(--cor-roxo-medio) 100%);
+  color: var(--cor-sobre-escuro); font-family: var(--fonte-titulo); font-size: clamp(0.75rem, 0.6rem + 1.2cqi, 0.9rem); font-weight: 700; line-height: 1.3;
+}
+.monitor__pontos { flex: none; width: 0.45rem; height: 0.45rem; margin-right: 1.25rem; border-radius: 50%; background: var(--cor-sol); box-shadow: 0.65rem 0 0 var(--cor-sobre-escuro-suave), 1.3rem 0 0 var(--cor-sobre-escuro-suave); }
+.kanban {
+  --cartao-alt: calc(3 * 1.25em + 1.1em);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; padding: 0.5rem;
+  border-radius: 0 0 0.5rem 0.5rem; background: var(--cor-superficie);
+  font-size: clamp(0.75rem, 0.55rem + 1.6cqi, 0.95rem);
+}
+.kanban__coluna { display: flex; flex-direction: column; min-width: 0; padding: 0.45em; border-radius: var(--raio-botao); background: var(--cor-superficie-suave); }
+.monitor .kanban__titulo { display: flex; align-items: center; gap: 0.35em; max-width: none; margin: 0 0 0.45em; color: var(--cor-texto); font-family: var(--fonte-titulo); font-size: 0.85em; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.kanban__titulo::before { content: ""; flex: none; width: 0.5em; height: 0.5em; background: var(--cor-borda-campo); }
+.kanban__coluna--andamento .kanban__titulo::before { background: var(--cor-destaque); }
+.kanban__coluna--concluido .kanban__titulo::before { background: var(--cor-marca); }
+.kanban__lista { display: flex; flex-direction: column; gap: 0.45em; min-height: calc(2 * var(--cartao-alt) + 0.45em); margin: 0; padding: 0; list-style: none; }
+.kanban__cartao {
+  position: relative; min-height: var(--cartao-alt); padding: 0.55em 0.6em;
+  border: 1px solid var(--cor-linha); border-left: 3px solid var(--cor-borda-campo); border-radius: var(--raio-botao-pequeno);
+  background: var(--cor-superficie); color: var(--cor-texto); font-weight: 600; line-height: 1.25; hyphens: manual; overflow-wrap: break-word;
+  box-shadow: 0 1px 2px var(--sombra-fina); transition: border-color 0.4s ease;
+}
+.kanban__nome { display: block; }
+.kanban__coluna--andamento .kanban__cartao { border-left-color: var(--cor-destaque); }
+.kanban__coluna--concluido .kanban__cartao { border-left-color: var(--cor-marca); }
+.kanban__cartao--movendo { z-index: 2; box-shadow: 0 2px 4px var(--sombra-fina), 0 16px 26px -12px var(--sombra-funda); }
+/* Marca de conclusão: discreta, no canto do cartão (check Sol sobre ameixa, pontas retas). */
+.kanban__check { position: absolute; top: -0.45em; right: -0.45em; width: 1.35em; height: 1.35em; opacity: 0; transform: scale(0.6); transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.kanban__check circle { fill: var(--cor-marca); }
+.kanban__check path { fill: none; stroke: var(--cor-sol); stroke-width: 2.2; stroke-linejoin: miter; }
+.kanban__cartao--feito .kanban__check { opacity: 1; transform: none; }
+@container (min-width: 30rem) { .kanban { --cartao-alt: calc(2 * 1.25em + 1.1em); } }
+/* Monitor estreito (celular): as colunas viram faixas empilhadas, com os cartões lado a lado; o cartão desce de uma
+   faixa para a seguinte. Os nomes cabem inteiros, sem hifenização. */
+@container (max-width: 26.99rem) {
+  .kanban { --cartao-alt: calc(2 * 1.25em + 1.1em); grid-template-columns: minmax(0, 1fr); }
+  .kanban__lista { flex-direction: row; min-height: var(--cartao-alt); }
+  .kanban__cartao { flex: 0 0 calc(50% - 0.225em); }
+}
+.monitor__pe { position: relative; height: 1.6rem; }
+.monitor__pe::before { content: ""; position: absolute; left: 50%; top: 0; width: 14%; height: 1.15rem; transform: translateX(-50%); background: var(--cor-marca-forte); }
+.monitor__pe::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 34%; height: 0.45rem; transform: translateX(-50%); border-radius: var(--raio-botao-pequeno) var(--raio-botao-pequeno) 0 0; background: var(--cor-marca); }
+/* Telas largas: o monitor fica junto da introdução, na coluna da esquerda (mais larga para ele caber). */
+@media (min-width: 72rem) {
+  .metodo > .envoltorio { grid-template-columns: minmax(0, 28rem) minmax(0, 1fr); }
+  .metodo__cabeca { position: static; }
+  .monitor { margin-top: 2.25rem; }
+}
+
+/* Formulário: instrução antes dos campos e o fecho visível logo abaixo do botão, já no estado inicial. */
+.formulario .formulario__instrucao { margin: 0; color: var(--cor-texto-suave); font-size: 0.95rem; }
+.formulario .formulario__aguardo { margin: -0.2rem 0 0; color: var(--cor-texto); font-weight: 600; text-align: center; }

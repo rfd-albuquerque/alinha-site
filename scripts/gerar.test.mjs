@@ -1,12 +1,13 @@
 // Testes do gerador. Rode: node --test scripts/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, existsSync, statSync, mkdtempSync, cpSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { conferir, TEXTO_APROVADO } from './conferir-texto.mjs';
-import { gerarSite, validarConfig, formatarTelefone, compilar, renderizar, montarFaixa, marcarDestaques, ESPACO_LOGOS } from './gerar.mjs';
+import { gerarSite, validarConfig, formatarTelefone, compilar, renderizar, montarFaixa, marcarDestaques, negrito, ESPACO_LOGOS } from './gerar.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const configBase = () => JSON.parse(readFileSync(join(RAIZ, 'config.json'), 'utf8'));
@@ -176,27 +177,23 @@ test('como funciona: uma linha do tempo com as quatro fases, uma etapa-bloco por
   assert.doesNotMatch(metodo, /fase__faixa/, 'sem rótulo "Etapa N": o número do círculo é o da fase');
 });
 
-test('fluxogramas: dois desenhos (atual e aprovado), cada um vertical e horizontal, com "Exemplo ilustrativo" e sem pessoa', () => {
+test('metodologia BPMN: só texto, AS IS antes de TO BE, depois a leitura do modelo e a chamada; sem desenhos nem tabela', () => {
   const html = gerar()['index.html'];
   const secao = html.match(/<section id="fluxogramas"[\s\S]*?<\/section>/)[0];
   assert.ok(html.indexOf('id="fluxogramas"') < html.indexOf('id="metodo"'));
-  assert.match(secao, /<p class="etiqueta">Mapeamento em BPMN<\/p>/);
-  assert.equal((secao.match(/<th scope="row">/g) || []).length, 2);
-  const svgs = [...secao.matchAll(/<svg class="fluxo fluxo--(vertical|horizontal)"[^>]*role="img" aria-labelledby="([^"]+)"[^>]*>([\s\S]*?)<\/svg>/g)];
-  assert.deepEqual(svgs.map((m) => m[1]), ['vertical', 'horizontal', 'vertical', 'horizontal']);
-  for (const [, , rotulos, corpo] of svgs) {
-    const [titulo, desc] = rotulos.split(' ');
-    assert.match(corpo, new RegExp(`<title id="${titulo}">[^<]{10,}</title>`));
-    assert.match(corpo, new RegExp(`<desc id="${desc}">[^<]{80,}</desc>`));
-  }
-  assert.equal((secao.match(/Exemplo ilustrativo/g) || []).length, 2);
-  assert.match(secao, /<button type="button" class="exemplo__repetir"[^>]*hidden>Rever as entregas<\/button>/);
+  assert.match(secao, /<h2 id="fluxogramas-titulo">Metodologia de trabalho BPMN<\/h2>/);
+  const passos = [...secao.matchAll(/<h3 class="bpmn-passo__titulo"><span class="bpmn-passo__num">(\d)\.<\/span> ([^<]+)<\/h3>/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(passos, [['1', 'Fluxograma do processo atual (AS IS)'], ['2', 'Fluxograma aprovado para implantação (TO BE)']]);
+  const ordem = ['Fluxograma do processo atual (AS IS)', 'Fluxograma aprovado para implantação (TO BE)', 'Como ler um modelo de fluxo BPMN', 'data-origem="fluxogramas"'].map((t) => secao.indexOf(t));
+  assert.deepEqual([...ordem].sort((a, b) => a - b), ordem, 'sequência AS IS -> TO BE -> leitura -> chamada');
+  assert.ok(ordem.every((i) => i > 0));
+  assert.doesNotMatch(secao, /<svg class="fluxo|<table|<figure|etiqueta|exemplo__repetir|Os fluxogramas que ficam|Exemplo ilustrativo/);
   assert.doesNotMatch(secao.replace(/<div class="chamada">[\s\S]*?<\/div>/, ''), /Rafael/);
 });
 
-test('regimentos e minutas: a entrega diz que a minuta passa por revisão de um advogado; destaques mantidos', () => {
+test('regimentos e minutas: a solução diz que a minuta passa por revisão de um advogado; destaques mantidos', () => {
   const t = textosBase();
-  assert.match(t.servicos.itens.find((i) => i.icone === 'regimento').entrega, /revisão de um advogado/);
+  assert.match(t.servicos.itens.find((i) => i.icone === 'regimento').solucao, /revisão de um advogado/);
   assert.doesNotMatch(gerar()['index.html'], /cartao--destaque|cartao__arte/, 'um só estilo de cartão');
 });
 
@@ -280,9 +277,8 @@ test('motor de modelos: escape, blocos e variável inexistente', () => {
 
 test('JavaScript do site tem sintaxe válida e nenhum caractere invisível em JS e CSS', async () => {
   const { execFileSync } = await import('node:child_process');
-  execFileSync(process.execPath, ['--check', join(RAIZ, 'js/formulario.js')]);
-  execFileSync(process.execPath, ['--check', join(RAIZ, 'js/faixa.js')]);
-  for (const arq of ['js/formulario.js', 'js/faixa.js', 'css/marca.css', 'css/estilo.css']) {
+  for (const arq of ['js/formulario.js', 'js/faixa.js', 'js/painel.js', 'js/leitor.js']) execFileSync(process.execPath, ['--check', join(RAIZ, arq)]);
+  for (const arq of ['js/formulario.js', 'js/faixa.js', 'js/painel.js', 'js/leitor.js', 'css/marca.css', 'css/estilo.css']) {
     const texto = readFileSync(join(RAIZ, arq), 'utf8');
     assert.doesNotMatch(texto, /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2060-\u206F\uFEFF]/, `${arq}: caractere invisível`);
   }
@@ -343,28 +339,16 @@ test('o nome completo vem no título, no og:site_name, no rodapé e no JSON-LD; 
   assert.doesNotMatch(saida['404.html'], /<footer[\s\S]*Rafael[\s\S]*<\/footer>/);
 });
 
-test('fluxograma aprovado: os rótulos da fonte oficial estão nas duas versões do desenho', () => {
-  const html = gerar()['index.html'];
-  const aprovado = html.match(/quadro--aprovado[\s\S]*?<\/figure>/)[0];
-  const svgs = [...aprovado.matchAll(/<svg class="fluxo [\s\S]*?<\/svg>/g)];
-  assert.equal(svgs.length, 2);
-  const esperados = ['RH', 'Gestor da área', 'Contratação aprovada', 'Receber documentos', 'Documentos completos?', 'Sim', 'Não', 'Solicitar documentos pendentes', 'Cadastrar no sistema', 'Preparar posto e acessos', 'Treinar na função', 'Colaborador pronto para iniciar'];
-  for (const [svg] of svgs) {
-    const textos = [...svg.matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)].map((m) => m[1].replace(/<\/tspan><tspan[^>]*>/g, ' ').replace(/<[^>]+>/g, '').trim());
-    for (const e of esperados) assert.ok(textos.includes(e), `rótulo ausente: ${e}`);
-  }
-});
-
 test('theme-color igual à cor do cabeçalho (ameixa, início do degradê) em marca.css', () => {
   const ameixa = readFileSync(join(RAIZ, 'css/marca.css'), 'utf8').match(/--cor-marca:\s*(#[0-9a-f]{6})/i)[1];
   assert.ok(gerar()['index.html'].includes(`<meta name="theme-color" content="${ameixa}">`));
 });
 
-test('título do topo: texto aprovado, uma expressão em destaque, sem texto gerado por CSS', () => {
+test('título do topo: texto revisado, uma expressão em destaque, sem texto gerado por CSS', () => {
   const html = gerar()['index.html'];
   const h1 = html.match(/<h1 id="topo-titulo">([\s\S]*?)<\/h1>/)[1];
-  assert.equal(h1.replace(/<[^>]+>/g, ''), 'Se você desligar o celular por um dia inteiro, o que fica parado na sua empresa?');
-  assert.match(h1, /<span class="destaque">o que fica parado<\/span>/);
+  assert.equal(h1.replace(/<[^>]+>/g, ''), 'Se você desligar o celular por um dia, o que para na sua empresa?');
+  assert.match(h1, /<span class="destaque">o que para<\/span>/);
   const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');
   assert.match(css, /\.topo h1 \.destaque \{ color: var\(--cor-destaque\); \}/);
   assert.doesNotMatch(css, /\.destaque::(before|after)/);
@@ -388,15 +372,51 @@ test('cabeçalho escuro: degradê horizontal ameixa -> roxo médio, logo para fu
   assert.match(css, /\.menu__lista \.menu__contato:hover \{ background: var\(--cor-sobre-escuro\); color: var\(--cor-marca\)/);
 });
 
-test('ritmo de fundos: impacto em névoa com painel ameixa, fluxogramas na faixa ameixa, sobre em lilás, final em ameixa', () => {
+test('ritmo de fundos: topo branco, impacto em névoa com painel ameixa, metodologia na faixa ameixa, método em névoa, sobre em lilás, final em ameixa', () => {
   const html = gerar()['index.html'];
   assert.match(html, /<section id="impacto" class="secao impacto"/);
   assert.match(html, /<section id="fluxogramas" class="secao secao--escura exemplo"/);
   assert.equal((html.match(/class="secao secao--escura/g) || []).length, 1, 'uma só faixa escura no meio da página');
   const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');
   assert.match(css, /\.sobre \{ background: var\(--cor-marca-suave\);/);
-  assert.doesNotMatch(css, /\.topo \{[^}]*background/);
+  assert.match(css, /\.topo \{ background-color: var\(--cor-superficie\); \}/);
+  assert.match(css, /\.metodo \{ background-color: var\(--cor-fundo\); \}/);
   assert.match(html.match(/<div class="impacto__painel">[\s\S]*?<\/section>/)[0], /class="botao botao--sol" href="https:\/\/wa\.me\/[^"]+" data-origem="impacto"/);
+});
+
+test('tema claro permanente: meta only light antes dos estilos, color-scheme no CSS, fundos brancos e nenhum caminho de tema escuro', () => {
+  const saida = gerar();
+  for (const nome of ['index.html', 'privacidade.html', '404.html']) {
+    const head = saida[nome].match(/<head>[\s\S]*<\/head>/)[0];
+    assert.ok(head.includes('<meta name="color-scheme" content="only light">'), nome);
+    assert.ok(head.indexOf('name="color-scheme"') < head.indexOf('rel="stylesheet"'), `${nome}: a meta vem antes dos estilos`);
+    assert.equal((head.match(/name="theme-color"/g) || []).length, 1, `${nome}: um theme-color, sem media`);
+    assert.doesNotMatch(head, /theme-color"[^>]*media=/);
+  }
+  const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8') + readFileSync(join(RAIZ, 'css/marca.css'), 'utf8');
+  assert.match(css, /:root \{ color-scheme: only light; \}/);
+  assert.match(css, /html \{ background-color: var\(--cor-superficie\); color: var\(--cor-texto\);/);
+  assert.match(css, /body \{[^}]*background: var\(--cor-superficie\);/);
+  assert.match(css, /main \{ background-color: var\(--cor-superficie\); color: var\(--cor-texto\); \}/);
+  assert.match(readFileSync(join(RAIZ, 'css/marca.css'), 'utf8'), /--cor-superficie: #ffffff;/);
+  assert.match(css, /\.campo input, \.campo textarea \{[^}]*background: var\(--cor-superficie\)/);
+  const js = ['formulario', 'faixa', 'desenho-topo', 'linha-tempo', 'painel', 'leitor', 'barra-fixa'].map((n) => readFileSync(join(RAIZ, `js/${n}.js`), 'utf8')).join('\n');
+  const tudo = css + js + Object.values(saida).join('\n');
+  assert.doesNotMatch(tudo, /prefers-color-scheme|data-tema|data-theme|localStorage|sessionStorage|tema-escuro|modo-escuro|\.dark\b|color-scheme: dark|color-scheme: light dark/i);
+});
+
+test('negrito: escape antes do destaque, um <strong> por trecho marcado e asterisco sem par interrompe a geração', () => {
+  assert.equal(negrito('A **b & c**.'), 'A <strong>b &amp; c</strong>.');
+  assert.equal(negrito('<i>'), '&lt;i&gt;');
+  assert.throws(() => negrito('A **b.'), /sem par/);
+  assert.throws(() => gerar(() => {}, (t) => { t.topo.paragrafos[0] = 'Texto **sem fim.'; }), /sem par/);
+  const html = gerar()['index.html'];
+  const p2 = html.match(/<div class="topo__sub barra">\s*<p>[\s\S]*?<\/p>\s*<p>([\s\S]*?)<\/p>/)[1];
+  assert.equal((p2.match(/<strong>/g) || []).length, 1);
+  assert.match(p2, /<strong>O processo que você aprova no fluxograma, eu entrego funcionando no sistema\.<\/strong>/);
+  const fecho = html.match(/<p class="impacto__fecho">([\s\S]*?)<\/p>/)[1];
+  assert.equal(fecho.replace(/<strong>perde margem e tempo de gestão<\/strong>/, ''), fecho.replace(/<\/?strong>/g, '').replace('perde margem e tempo de gestão', ''));
+  assert.doesNotMatch(html.match(/<div class="impacto__painel">[\s\S]*?<\/p>/)[0], /<p class="impacto__fecho"><strong>/);
 });
 
 test('aviso de privacidade: texto da etapa 1, minuta só em comentário e sem fornecedores da etapa 2', () => {
@@ -415,35 +435,101 @@ test('data por extenso usa "1º" no primeiro dia do mês', () => {
 });
 
 // ---------- Missão 10: texto aprovado ----------
-test('estrutura: nove seções na ordem do texto aprovado e menu com Sobre', () => {
+test('estrutura: nove seções na ordem do texto, menu mantido, sem legenda na abertura nem assinatura na faixa de logos', () => {
   const html = gerar()['index.html'];
   const ids = [...html.matchAll(/<section id="([a-z]+)"/g)].map((m) => m[1]).filter((i) => !/^fase/.test(i));
   assert.deepEqual(ids, ['topo', 'logos', 'impacto', 'servicos', 'fluxogramas', 'metodo', 'sobre', 'perguntas', 'contato']);
-  assert.match(html, /<p class="topo__legenda">Do papel ao sistema<\/p>/);
+  assert.doesNotMatch(html, /topo__legenda/);
   assert.deepEqual([...html.matchAll(/class="menu__item"><a href="#([^"]+)"/g)].map((m) => m[1]), ['servicos', 'metodo', 'sobre', 'perguntas']);
+  assert.match(html, /<a class="menu__contato" href="#contato">Contato<\/a>/);
   assert.doesNotMatch(html, /id="problema"|id="exemplo"/);
+  const logos = html.match(/<section id="logos"[\s\S]*?<\/section>/)[0];
+  assert.match(logos, /<h2 id="logos-titulo" class="logos__titulo">Algumas empresas que confiam no meu trabalho<\/h2>/);
+  assert.doesNotMatch(logos, /logos__assinatura|por Rafael Albuquerque|Do papel ao sistema/);
+  assert.equal((html.match(/Do papel ao sistema<\/p>/g) || []).length, 1, 'a assinatura aparece só no rodapé');
 });
 
-test('impacto: uma citação literal com link seguro para a matéria, cinco itens e frase final em destaque', () => {
+test('impacto: cartão editorial com título, autoria, data, citação literal e botão do leitor; cinco itens; fecho com um destaque', () => {
   const html = gerar()['index.html'];
   const secao = html.match(/<section id="impacto"[\s\S]*?<\/section>/)[0];
   const c = textosBase().impacto.citacao;
-  assert.equal((secao.match(/<blockquote/g) || []).length, 1);
-  assert.ok(secao.includes(`<blockquote class="citacao__trecho" cite="${c.url}">`));
-  assert.match(secao, new RegExp(`<a href="${c.url}" target="_blank" rel="noopener noreferrer">`));
-  assert.doesNotMatch(secao, /<img/);
+  assert.match(secao, /<h2 id="impacto-titulo">Sua equipe precisa de autonomia para conduzir a operação<\/h2>/);
+  const cartao = secao.match(/<article class="materia"[\s\S]*?<\/article>/)[0];
+  assert.ok(cartao.includes(`<h3 id="materia-titulo" class="materia__titulo">${c.materia}</h3>`));
+  assert.match(cartao, /Paulo Rogério Magri · ABES · <time datetime="2026-09-15">15\/09\/2026<\/time>/);
+  assert.ok(cartao.includes(`<blockquote class="citacao__trecho" cite="${c.url}">`));
+  const botao = cartao.match(/<button [^>]*data-leitor-abrir[^>]*>[\s\S]*?<\/button>/)[0];
+  assert.match(botao, /type="button" class="botao botao--materia"/);
+  assert.match(botao, /aria-haspopup="dialog"/);
+  assert.match(botao, /commandfor="leitor-materia" command="show-modal"/);
+  assert.match(botao, /Ler o resumo da matéria<\/button>$/, 'modo resumo: a íntegra está bloqueada pela ABES');
+  assert.match(cartao, /<p class="apoio">A leitura abre aqui mesmo\.<\/p>/);
+  assert.doesNotMatch(secao, /target="_blank"|<a href="https:\/\/abes/);
   assert.ok(c.trecho.split(/\s+/).length <= 20);
   assert.equal(secao.match(/<ul class="sinais">[\s\S]*?<\/ul>/)[0].match(/<li>/g).length, 5);
-  assert.match(secao, /class="impacto__fecho"/);
+  assert.match(secao, /Conte quais decisões da equipe ainda precisam passar por você\./);
   assert.throws(() => gerar(() => {}, (t) => { t.impacto.citacao.url = 'http://abes.org.br/x'; }), /citacao\.url/);
   assert.throws(() => gerar(() => {}, (t) => { t.impacto.citacao.trecho = 'a '.repeat(21); }), /20 palavras/);
 });
 
-test('serviços: seis, cada um com parágrafo e linha "Entrega"', () => {
+test('leitor: diálogo com título, autoria, Fechar, aviso, citação e Resumo da Alinha; nenhum quadro externo no modo resumo', () => {
+  const html = gerar()['index.html'];
+  const leitor = html.match(/<dialog class="leitor"[\s\S]*?<\/dialog>/)[0];
+  assert.ok(html.indexOf('<dialog') > html.indexOf('</main>'), 'fora do conteúdo principal');
+  assert.match(leitor, /id="leitor-materia" aria-labelledby="leitor-titulo" data-leitor>/);
+  assert.doesNotMatch(leitor, /data-integra|<iframe|leitor__moldura/);
+  assert.match(leitor, /<h2 id="leitor-titulo" class="leitor__titulo">O custo invisível da falta de processos: quanto sua empresa perde sem perceber\?<\/h2>/);
+  assert.match(leitor, /<p class="leitor__meta">Paulo Rogério Magri · ABES · <time datetime="2026-09-15">15\/09\/2026<\/time><\/p>/);
+  assert.equal((leitor.match(/<button /g) || []).length, 1, 'a barra tem uma única ação');
+  assert.match(leitor, /<button type="button" class="leitor__fechar"[^>]*>Fechar<\/button>/);
+  assert.match(leitor, /<div class="leitor__corpo" tabindex="0" role="region" aria-labelledby="leitor-titulo" data-leitor-corpo>/);
+  const ordem = ['A íntegra está indisponível neste leitor.', 'um custo silencioso', 'Resumo da Alinha', 'Paulo Rogério Magri relaciona o retrabalho'].map((t) => leitor.indexOf(t));
+  assert.ok(ordem.every((i, k) => i > 0 && (k === 0 || i > ordem[k - 1])), 'aviso, citação, título e síntese, nessa ordem');
+  // O texto local é a síntese própria, não uma cópia da matéria.
+  assert.doesNotMatch(textosBase().impacto.leitor.sintese, /“|”|"/);
+});
+
+test('leitor no modo íntegra: exige frame-src da ABES na CSP e só então gera o quadro sob demanda', () => {
+  const integra = (t) => { t.impacto.leitor.modo = 'integra'; };
+  assert.throws(() => gerar(() => {}, integra), /frame-src https:\/\/abes\.org\.br/);
+  assert.throws(() => gerar(() => {}, (t) => { t.impacto.leitor.modo = 'outro'; }), /resumo" ou "integra/);
+  const raizTemp = mkdtempSync(join(tmpdir(), 'alinha-'));
+  try {
+    cpSync(RAIZ, raizTemp, { recursive: true, filter: (o) => !/[\\/](\.git|node_modules|capturas)([\\/]|$)/.test(o) });
+    const csp = readFileSync(join(raizTemp, '_headers'), 'utf8').replace("object-src 'none';", "object-src 'none'; frame-src https://abes.org.br;");
+    writeFileSync(join(raizTemp, '_headers'), csp);
+    const textos = textosBase();
+    integra(textos);
+    const html = gerarSite({ raiz: raizTemp, textos }).arquivos['index.html'];
+    const leitor = html.match(/<dialog class="leitor"[\s\S]*?<\/dialog>/)[0];
+    assert.match(leitor, /data-integra="https:\/\/abes\.org\.br\/o-custo-invisivel/);
+    assert.match(leitor, /<div class="leitor__moldura" data-leitor-moldura><\/div>/);
+    assert.doesNotMatch(leitor, /<iframe/, 'o quadro só nasce no clique (js/leitor.js)');
+    assert.doesNotMatch(leitor, /A íntegra está indisponível/);
+    assert.match(html, /Ler a matéria da ABES<\/button>/);
+  } finally {
+    rmSync(raizTemp, { recursive: true, force: true });
+  }
+  const js = readFileSync(join(RAIZ, 'js/leitor.js'), 'utf8').split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
+  assert.match(js, /setAttribute\('sandbox', 'allow-scripts allow-same-origin allow-forms'\)/);
+  assert.doesNotMatch(js, /allow-top-navigation|allow-popups|window\.open/);
+  assert.match(js, /showModal\(\)/);
+  assert.match(js, /addEventListener\('close'/);
+  assert.match(js, /focus\(\{ preventScroll: true \}\)/);
+  assert.match(readFileSync(join(RAIZ, '_headers'), 'utf8'), /default-src 'self';/, 'sem frame-src: no modo resumo nenhum quadro externo é permitido');
+});
+
+test('serviços: seis, cada um com problema e benefício na primeira pessoa e o rótulo "Solução"', () => {
   const itens = textosBase().servicos.itens;
   assert.equal(itens.length, 6);
-  for (const i of itens) assert.ok(i.texto && i.entrega, i.titulo);
-  assert.equal((gerar()['index.html'].match(/class="cartao__entrega"><strong>Entrega<\/strong>/g) || []).length, 6);
+  for (const i of itens) {
+    assert.ok(i.texto && i.solucao, i.titulo);
+    assert.match(i.texto, /^Eu /, `${i.titulo}: ação na primeira pessoa`);
+  }
+  const html = gerar()['index.html'];
+  assert.equal((html.match(/<p class="cartao__solucao"><span class="cartao__rotulo">Solução<\/span> /g) || []).length, 6);
+  assert.doesNotMatch(html.match(/<section id="servicos"[\s\S]*?<\/section>/)[0], />Entrega</);
+  assert.match(html, /<h2 id="servicos-titulo">O que eu resolvo na sua empresa<\/h2>/);
 });
 
 test('sem "sete etapas" no site nem no CLAUDE.md', () => {
@@ -473,7 +559,10 @@ test('texto aprovado: cada título, parágrafo, item e link aparece literalmente
   const r = conferir(readFileSync(TEXTO_APROVADO, 'utf8'), gerar()['index.html']);
   assert.deepEqual(r.faltando, []);
   assert.deepEqual(r.hrefsFaltando, []);
-  assert.ok(r.total > 80, `só ${r.total} fragmentos`);
+  assert.deepEqual(r.atributosFaltando, [], 'descrição do monitor e URL da matéria');
+  assert.deepEqual(r.negritosFaltando, [], 'trecho marcado sem <strong>');
+  assert.deepEqual(r.negritosSobrando, [], '<strong> fora dos trechos marcados');
+  assert.ok(r.total > 100, `só ${r.total} fragmentos`);
 });
 
 test('conferência literal acusa parágrafo trocado e link ausente', () => {
@@ -503,13 +592,34 @@ test('rodapé: inteiro na ameixa mais escura, sem faixa de outra cor e sem linha
   assert.doesNotMatch(css.match(/\.final \{\n  position[^}]*\}/)[0], /border/);
 });
 
-test('final: formulário é irmão do bloco de texto (duas colunas no desktop) e vem aberto no HTML', () => {
+test('final: título novo; formulário irmão do texto, aberto no HTML, instrução antes dos campos e "Aguardo sua mensagem." logo abaixo do botão', () => {
   const html = gerar()['index.html'];
   const secao = html.match(/<section id="contato"[\s\S]*?<\/section>/)[0];
+  assert.match(secao, /<h2 id="contato-titulo" class="barra">Descubra como sua empresa pode ser mais autônoma<\/h2>/);
   assert.match(secao, /<\/div>\s*(\{\{.*?\}\}\s*)?<details class="formulario-caixa" open>/);
-  assert.match(secao, /Prepare sua mensagem para o WhatsApp/);
+  assert.match(secao, /<summary class="formulario-caixa__resumo">Me envie uma mensagem pelo WhatsApp<\/summary>/);
+  const form = secao.match(/<form[\s\S]*?<\/form>/)[0];
+  const instrucao = form.indexOf('Preencha os campos abaixo para personalizar sua mensagem. Ao continuar, ela estará pronta no WhatsApp para você revisar e me enviar.');
+  assert.ok(instrucao > 0 && instrucao < form.indexOf('id="campo-nome"'), 'instrução antes dos campos');
+  assert.match(form, /aria-describedby="formulario-instrucao"/);
+  assert.match(form, /Abrir mensagem no WhatsApp<\/button>\s*<p class="formulario__aguardo">Aguardo sua mensagem\.<\/p>\s*<\/form>/);
+  assert.doesNotMatch(form, /campo__dica|Uma frase basta/);
   const js = readFileSync(join(RAIZ, 'js/formulario.js'), 'utf8');
   assert.match(js, /min-width: 60rem/);
+  assert.match(js, /encodeURIComponent\(texto\)/);
+  assert.equal((js.match(/encodeURIComponent/g) || []).length, 1, 'a mensagem é codificada uma única vez');
   const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');
   assert.match(css, /@media \(min-width: 60rem\) \{\s*\.final__grade \{ grid-template-columns/);
 });
+
+test('formulário: a limpeza mantém acentos, & e quebras de linha na caixa de texto e junta espaços nos campos de uma linha', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const js = readFileSync(join(RAIZ, 'js/formulario.js'), 'utf8');
+  const corpo = js.slice(js.indexOf('var CONTROLE'), js.indexOf('function marcarErro'));
+  const limpar = runInNewContext(`${corpo}; limpar`);
+  assert.equal(limpar('  Ana   Lúcia\nSá ', 80, false), 'Ana Lúcia Sá');
+  assert.equal(limpar('Linha 1 & mais\r\n\r\n\r\n\nLinha   2\u200B\nção', 500, true), 'Linha 1 & mais\n\nLinha 2\nção');
+  const texto = 'Olá! Meu nome é Zé & Cia.\nO que eu gostaria de melhorar: estoque\n\nprazo';
+  assert.equal(decodeURIComponent(encodeURIComponent(texto)), texto);
+});
+

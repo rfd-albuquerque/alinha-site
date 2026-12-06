@@ -217,6 +217,22 @@ export function marcarDestaques(titulo, destaques = []) {
 const variante480 = (foto) => (/-800\.(\w+)$/.test(foto || '') ? foto.replace(/-800\.(\w+)$/, '-480.$1') : '');
 const srcsetFoto = (foto) => (variante480(foto) ? `/${variante480(foto)} 480w, /${foto} 800w` : '');
 
+// Negrito do texto aprovado: **trecho** vira <strong>trecho</strong>, depois do escape (nada do texto vira HTML).
+// Asterisco duplo sem par interrompe a geração.
+export function negrito(texto) {
+  const html = escaparHtml(texto).replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>');
+  if (html.includes('**')) throw new Error(`negrito sem par em: "${texto}"`);
+  return html;
+}
+
+// th: espelho de textos.json com cada texto já em HTML seguro (escape + negrito). Usado com {{{ }}} nos modelos.
+export function textosHtml(valor) {
+  if (typeof valor === 'string') return negrito(valor);
+  if (Array.isArray(valor)) return valor.map(textosHtml);
+  if (valor && typeof valor === 'object') return Object.fromEntries(Object.entries(valor).map(([k, v]) => [k, textosHtml(v)]));
+  return valor;
+}
+
 export function validarCitacao(c) {
   if (!/^https:\/\/[^\s"<>]+$/.test(c?.url || '')) throw new Error('textos.impacto.citacao.url deve ser um endereço https');
   if (String(c.trecho).trim().split(/\s+/).length > 20) throw new Error('textos.impacto.citacao.trecho passa de 20 palavras');
@@ -251,10 +267,17 @@ export function montarDados(config, textos, versoes = {}) {
   if (config.razao_social) jsonld.legalName = config.razao_social;
   if (config.cnpj) jsonld.taxID = config.cnpj;
 
+  const leitor = textos.impacto.leitor;
+  if (!['resumo', 'integra'].includes(leitor?.modo)) throw new Error('textos.impacto.leitor.modo deve ser "resumo" ou "integra"');
+  const integra = leitor.modo === 'integra';
+
   return {
     dados: {
       site: config,
       t: textos,
+      th: textosHtml(textos),
+      leitor_integra: integra,
+      leitor_botao: integra ? leitor.botao_integra : leitor.botao_resumo,
       wa: {
         topo: linkWhatsApp(config.whatsapp, config.mensagens.topo),
         impacto: linkWhatsApp(config.whatsapp, config.mensagens.impacto),
@@ -299,13 +322,23 @@ export function gerarSite({ raiz = RAIZ, config, textos } = {}) {
   textos ??= JSON.parse(ler('src/textos.json'));
 
   const versoes = {};
-  for (const arq of ['css/marca.css', 'css/estilo.css', 'js/formulario.js', 'js/faixa.js', 'js/desenho-topo.js', 'js/linha-tempo.js', 'js/exemplo.js', 'js/barra-fixa.js']) {
+  for (const arq of ['css/marca.css', 'css/estilo.css', 'js/formulario.js', 'js/faixa.js', 'js/desenho-topo.js', 'js/linha-tempo.js', 'js/painel.js', 'js/leitor.js', 'js/barra-fixa.js']) {
     const nome = arq.split('/')[1].replace(/\.\w+$/, '');
     versoes[nome] = existsSync(join(raiz, arq)) ? hashCurto(ler(arq)) : '0';
   }
 
   const { dados, avisos } = montarDados(config, textos, versoes);
   validarCitacao(textos.impacto.citacao);
+  // Modo íntegra: a CSP do site precisa liberar o quadro da ABES (frame-src); sem isso, o navegador bloqueia.
+  if (dados.leitor_integra) {
+    const origem = new URL(textos.impacto.citacao.url).origin;
+    const cabecalhos = existsSync(join(raiz, '_headers')) ? ler('_headers') : '';
+    const csp = cabecalhos.split(/\r?\n/).find((l) => /Content-Security-Policy:/.test(l)) || '';
+    const frameSrc = csp.split(';').map((d) => d.trim()).find((d) => d.startsWith('frame-src ')) || '';
+    if (!frameSrc.split(/\s+/).includes(origem)) {
+      throw new Error(`leitor no modo integra: inclua "frame-src ${origem}" na Content-Security-Policy de _headers`);
+    }
+  }
   for (const arq of [config.sobre?.foto, variante480(config.sobre?.foto)]) {
     if (arq && !existsSync(join(raiz, arq))) throw new Error(`config.sobre.foto aponta para ${arq}, mas o arquivo não existe em site/.`);
   }
@@ -341,6 +374,7 @@ export function gerarSite({ raiz = RAIZ, config, textos } = {}) {
 
   for (const [nome, conteudo] of Object.entries(arquivos)) {
     if (/\{\{|\}\}/.test(conteudo)) throw new Error(`${nome}: sobrou marcação de modelo na saída`);
+    if (/\*\*[^*\s]/.test(conteudo.replace(/<script\b[\s\S]*?<\/script>/g, ''))) throw new Error(`${nome}: asterisco de negrito na saída (use th com {{{ }}} no modelo)`);
     if (/(?<![\p{L}])a definir|lorem ipsum/iu.test(conteudo) || /\bTODO\b|PENDENTE/.test(conteudo)) throw new Error(`${nome}: texto provisório visível na saída`);
   }
   if (!existsSync(join(raiz, 'og.png'))) avisos.push('og.png não existe: gere com node scripts/gerar-og.mjs');

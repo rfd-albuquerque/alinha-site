@@ -3,7 +3,7 @@
         {{#se tem_foto_sobre}}<img class="sobre__foto" src="/{{site.sobre.foto}}"{{#se foto_srcset}} srcset="{{foto_srcset}}" sizes="(min-width: 48rem) 22rem, min(20rem, 100vw - 2.5rem)"{{/se}} alt="{{t.sobre.foto_alt}}" width="800" height="1000" loading="lazy" decoding="async">{{/se}}
         <h2 id="sobre-titulo">{{t.sobre.titulo}}</h2>
         <div class="sobre__corpo">
-          {{#cada t.sobre.paragrafos}}<p>{{.}}</p>
+          {{#cada th.sobre.paragrafos}}<p>{{{.}}}</p>
           {{/cada}}
         </div>
       </div>

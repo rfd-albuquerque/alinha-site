@@ -1,0 +1,21 @@
+<dialog class="leitor" id="leitor-materia" aria-labelledby="leitor-titulo" data-leitor{{#se leitor_integra}} data-integra="{{t.impacto.citacao.url}}" data-integra-titulo="{{t.impacto.leitor.iframe_titulo}}: {{t.impacto.citacao.materia}}"{{/se}}>
+    {{! Leitor da matéria (revisão 11). A barra fica fixa no alto, com o título, a autoria e uma única ação. O corpo rola por dentro.
+        Modo resumo (atual): texto local, sem nenhuma requisição externa. Modo íntegra: js/leitor.js cria o iframe só ao abrir;
+        o texto local continua abaixo dele para o caso de falha de rede. }}
+    <div class="leitor__barra">
+      <div class="leitor__cabeca">
+        <h2 id="leitor-titulo" class="leitor__titulo">{{t.impacto.citacao.materia}}</h2>
+        <p class="leitor__meta">{{t.impacto.citacao.autor}} · {{t.impacto.citacao.veiculo}} · <time datetime="{{t.impacto.citacao.data_iso}}">{{t.impacto.citacao.data}}</time></p>
+      </div>
+      <button type="button" class="leitor__fechar" commandfor="leitor-materia" command="close" data-leitor-fechar>{{t.impacto.leitor.fechar}}</button>
+    </div>
+    <div class="leitor__corpo" tabindex="0" role="region" aria-labelledby="leitor-titulo" data-leitor-corpo>
+      {{#se leitor_integra}}<div class="leitor__moldura" data-leitor-moldura></div>{{/se}}
+      <div class="leitor__resumo">
+        {{#se leitor_integra}}{{senao}}<p class="leitor__aviso">{{t.impacto.leitor.aviso_resumo}}</p>{{/se}}
+        <blockquote class="citacao__trecho" cite="{{t.impacto.citacao.url}}"><p>{{t.impacto.citacao.trecho}}</p></blockquote>
+        <h3 class="leitor__subtitulo">{{t.impacto.leitor.resumo_titulo}}</h3>
+        <p>{{t.impacto.leitor.sintese}}</p>
+      </div>
+    </div>
+  </dialog>

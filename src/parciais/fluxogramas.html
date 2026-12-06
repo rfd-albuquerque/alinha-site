@@ -1,30 +1,21 @@
 <section id="fluxogramas" class="secao secao--escura exemplo" aria-labelledby="fluxogramas-titulo">
       <div class="envoltorio">
+        {{! Metodologia BPMN (revisão 11): só texto. Introdução, o registro do processo atual com a equipe (AS IS), o desenho do fluxo
+            aprovado com a diretoria (TO BE), a explicação de leitura e a chamada. Os desenhos de exemplo e o botão de repetição saíram. }}
         <div class="exemplo__cabeca">
-          <p class="etiqueta">{{t.fluxogramas.rotulo}}</p>
           <h2 id="fluxogramas-titulo">{{t.fluxogramas.titulo}}</h2>
           <p>{{t.fluxogramas.introducao}}</p>
         </div>
-        <table class="entregas">
-          <thead><tr>{{#cada t.fluxogramas.tabela.cabecalho}}<th scope="col">{{.}}</th>{{/cada}}</tr></thead>
-          <tbody>
-            {{#cada t.fluxogramas.tabela.linhas}}<tr><th scope="row">{{entrega}}</th><td>{{descricao}}</td></tr>
-            {{/cada}}
-          </tbody>
-        </table>
-        <p class="exemplo__nota">{{t.fluxogramas.nota}}</p>
-        <div class="exemplo__painel">
-          {{! Dois documentos ilustrativos: processo atual e aprovado para implantação. Cada um tem versão vertical (celular) e horizontal; a que não está em uso fica com display: none. }}
-          <figure class="quadro quadro--atual">
-            <figcaption class="quadro__titulo">{{t.fluxogramas.tabela.linhas.0.entrega}} <span class="quadro__selo">{{t.fluxogramas.ilustrativo}}</span></figcaption>
-            {{> desenho-atual}}
-          </figure>
-          <figure class="quadro quadro--aprovado">
-            <figcaption class="quadro__titulo">{{t.fluxogramas.tabela.linhas.1.entrega}} <span class="quadro__selo">{{t.fluxogramas.ilustrativo}}</span></figcaption>
-            {{> desenho-aprovado}}
-          </figure>
-          {{! Nasce oculto: js/exemplo.js mostra quando os diagramas se montam (uma vez, ao entrar na tela). }}
-          <button type="button" class="exemplo__repetir" hidden>{{t.fluxogramas.repetir}}</button>
+        <ol class="bpmn-passos">
+          {{#cada t.fluxogramas.passos}}<li class="bpmn-passo" value="{{@numero}}">
+            <h3 class="bpmn-passo__titulo"><span class="bpmn-passo__num">{{@numero}}.</span> {{titulo}}</h3>
+            <p>{{texto}}</p>
+          </li>
+          {{/cada}}
+        </ol>
+        <div class="bpmn-leitura">
+          <h3 class="bpmn-leitura__titulo">{{t.fluxogramas.leitura_titulo}}</h3>
+          <p>{{t.fluxogramas.leitura_texto}}</p>
         </div>
         <div class="chamada">
           <a class="botao botao--sol" href="{{wa.fluxogramas}}" data-origem="fluxogramas"><svg class="botao__icone" aria-hidden="true" focusable="false"><use href="#i-conversa"/></svg>{{t.fluxogramas.botao}}</a>

@@ -2,7 +2,27 @@
       <div class="envoltorio">
         <div class="metodo__cabeca">
           <h2 id="metodo-titulo">{{t.metodo.titulo}}</h2>
-          <p>{{t.metodo.introducao}}</p>
+          <p>{{{th.metodo.introducao}}}</p>
+          {{! Monitor com o quadro do projeto (revisão 11): demonstração com dados genéricos, desenho próprio da Alinha.
+              O HTML traz o estado final (vale sem JavaScript e com menos movimento). js/painel.js monta o estado inicial
+              e, ao entrar na tela, move um cartão por vez: Mapeamento vai para Concluído, depois Desenho entra em andamento. }}
+          <figure class="monitor" data-painel>
+            <div class="monitor__tela" role="img" aria-label="{{t.metodo.painel.descricao}}">
+              <p class="monitor__barra" aria-hidden="true"><span class="monitor__pontos"></span>{{t.metodo.painel.titulo}}</p>
+              <div class="kanban" aria-hidden="true">
+                <div class="kanban__coluna" data-coluna="0"><p class="kanban__titulo">{{t.metodo.painel.colunas.0}}</p><ul class="kanban__lista">
+                  <li class="kanban__cartao" data-cartao="2"><span class="kanban__nome">{{t.metodo.painel.cartoes.2}}</span></li>
+                </ul></div>
+                <div class="kanban__coluna kanban__coluna--andamento" data-coluna="1"><p class="kanban__titulo">{{t.metodo.painel.colunas.1}}</p><ul class="kanban__lista">
+                  <li class="kanban__cartao" data-cartao="1"><span class="kanban__nome">{{t.metodo.painel.cartoes.1}}</span></li>
+                </ul></div>
+                <div class="kanban__coluna kanban__coluna--concluido" data-coluna="2"><p class="kanban__titulo">{{t.metodo.painel.colunas.2}}</p><ul class="kanban__lista">
+                  <li class="kanban__cartao kanban__cartao--feito" data-cartao="0"><span class="kanban__nome">{{t.metodo.painel.cartoes.0}}</span><svg class="kanban__check" viewBox="0 0 20 20" focusable="false"><circle cx="10" cy="10" r="10"/><path d="m5.8 10.2 2.9 2.9 5.5-5.9"/></svg></li>
+                </ul></div>
+              </div>
+            </div>
+            <div class="monitor__pe" aria-hidden="true"></div>
+          </figure>
         </div>
         <div class="linha-tempo">
           {{#cada t.metodo.fases}}<section class="fase fase--{{@numero}}" aria-labelledby="fase-{{@numero}}">

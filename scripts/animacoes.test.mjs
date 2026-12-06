@@ -1,4 +1,4 @@
-// Testes das três animações da missão 06 (topo em ciclo, linha do método, exemplo de fluxo).
+// Testes das animações: topo em ciclo e linha do método (missão 06) e painel do projeto (revisão 11, no lugar do exemplo de fluxo).
 // Rode: node --test scripts/animacoes.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,7 +11,7 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ler = (rel) => readFileSync(join(RAIZ, rel), 'utf8');
 const html = () => ler('index.html');
 const css = () => ler('css/estilo.css');
-const JS = ['js/desenho-topo.js', 'js/linha-tempo.js', 'js/exemplo.js'];
+const JS = ['js/desenho-topo.js', 'js/linha-tempo.js', 'js/painel.js'];
 
 // Corpo de um bloco @media (...) { ... } do CSS, achando a chave de fechamento certa.
 function blocoMedia(texto, consulta) {
@@ -86,42 +86,39 @@ test('linha do método: progresso por rolagem em CSS com reserva por Intersectio
   assert.doesNotMatch(vivo, /etapa__corpo|\.etapa p|opacity:\s*0|visibility:\s*hidden|display:\s*none/);
 });
 
-test('exemplo animado: linhas com pathLength, doze passos nos dois desenhos, sem marker, botão Rever as entregas', () => {
+test('painel do projeto: estado final no HTML, uma passagem curta ao entrar na tela, menos movimento vai direto ao fim', () => {
   const h = html();
-  const svgs = [...h.matchAll(/<svg class="fluxo fluxo--(?:vertical|horizontal)"[\s\S]*?<\/svg>/g)].map((m) => m[0]);
-  assert.equal(svgs.length, 4);
-  const aprovados = svgs.filter((x) => /aprovado-[vh]-titulo/.test(x));
-  assert.equal(aprovados.length, 2);
-  for (const svg of svgs) assert.doesNotMatch(svg, /<marker|marker-end/);
-  for (const svg of aprovados) {
-    assert.doesNotMatch(svg, /<marker|marker-end/, 'seta por marker aparece antes da linha');
-    const ligacoes = [...svg.matchAll(/<path class="f-ligacao[^"]*"[^>]*>/g)].map((m) => m[0]);
-    assert.ok(ligacoes.length >= 8);
-    for (const l of ligacoes) assert.match(l, /pathLength="1"/, 'ligação sem pathLength');
-    for (let n = 1; n <= 12; n++) assert.match(svg, new RegExp(`class="[^"]*\\bx${n}\\b`), `passo x${n} ausente`);
-    assert.match(svg, /<title id="aprovado-[vh]-titulo">Fluxograma aprovado para implantação: admissão de um colaborador \(exemplo ilustrativo\)<\/title>/);
-    assert.match(svg, /<desc id="aprovado-[vh]-desc">[^<]{80,}<\/desc>/);
-    assert.match(svg, /<rect class="f-tarefa" rx="8"/, 'cantos de atividade preservados');
-    assert.match(svg, /<path class="f-decisao"/, 'losango do gateway preservado');
-    assert.match(svg, /<circle class="f-evento f-evento--fim"/, 'evento final preservado');
-  }
-  const botao = h.match(/<button[^>]*class="exemplo__repetir"[^>]*>[^<]*<\/button>/)[0];
-  assert.match(botao, /type="button"/);
-  assert.match(botao, /\shidden/);
-  assert.match(botao, />Rever as entregas</);
-  const js = ler('js/exemplo.js');
+  const metodo = h.match(/<section id="metodo"[\s\S]*?<div class="linha-tempo">/)[0];
+  // O monitor fica dentro da introdução: depois do parágrafo e antes das quatro fases.
+  assert.ok(metodo.indexOf('painel exclusivo') < metodo.indexOf('class="monitor"'));
+  const fig = metodo.match(/<figure class="monitor" data-painel>[\s\S]*?<\/figure>/)[0];
+  assert.match(fig, /role="img" aria-label="Quadro de acompanhamento do projeto\. Os cartões mostram as entregas a fazer, em andamento e concluídas\."/);
+  assert.match(fig, /Painel do projeto/);
+  // Estado final (sem JavaScript e com menos movimento): A fazer = Treinamento; Em andamento = Desenho; Concluído = Mapeamento.
+  const colunas = [...fig.matchAll(/<div class="kanban__coluna[^"]*" data-coluna="(\d)"><p class="kanban__titulo">([^<]+)<\/p><ul class="kanban__lista">([\s\S]*?)<\/ul><\/div>/g)];
+  assert.deepEqual(colunas.map((c) => c[2]), ['A fazer', 'Em andamento', 'Concluído']);
+  const nomes = colunas.map((c) => [...c[3].matchAll(/<span class="kanban__nome">([^<]+)<\/span>/g)].map((m) => m[1]));
+  assert.deepEqual(nomes, [['Treinamento da equipe'], ['Desenho do novo fluxo'], ['Mapeamento do processo']]);
+  assert.match(colunas[2][3], /kanban__cartao--feito/);
+  const js = ler('js/painel.js');
   assert.match(js, /IntersectionObserver/);
+  assert.match(js, /prefers-reduced-motion/);
+  assert.match(js, /\.animate\(/, 'FLIP com Web Animations');
+  assert.match(js, /estadoFinal\(\)/);
+  // Tempo total da passagem: atrasos e durações somados ficam abaixo de 5 s (WCAG 2.2.2, sem botão de pausa).
+  const ms = [...js.matchAll(/depois\((\d+)|mover\([^,]+,[^,]+, (\d+)/g)].map((m) => Number(m[1] || m[2]));
+  const total = ms.reduce((a, b) => a + b, 0);
+  assert.ok(ms.length >= 4 && total < 5000, `passagem de ${total} ms`);
+  // Nada fica oculto sem JavaScript; a altura das listas é reservada (dois cartões).
   const c = css();
-  assert.match(c, /\.exemplo--armado/);
-  assert.match(c, /\.exemplo--rodando/);
-  assert.match(c, /stroke-dashoffset/);
-  // Armar o ocultamento exige JS e movimento permitido: sem eles o diagrama fica completo.
-  assert.match(js, /exemplo--armado/);
+  assert.doesNotMatch(c, /\.monitor--armado[^{]*\{[^}]*(opacity:\s*0|visibility:\s*hidden)/);
+  assert.match(c, /\.kanban__lista \{[^}]*min-height: calc\(2 \* var\(--cartao-alt\)/);
+  assert.match(c, /\.kanban__cartao--feito \.kanban__check \{ opacity: 1;/);
 });
 
-test('controles de pausa e repetição: discretos (13 px, peso normal, cinza), alvo de 44 px (v2) e contorno de foco', () => {
+test('controles de pausa: discretos (13 px, peso normal, cinza), alvo de 44 px (v2) e contorno de foco', () => {
   const c = css();
-  for (const sel of ['.desenho__pausa', '.exemplo__repetir', '.logos__pausa']) {
+  for (const sel of ['.desenho__pausa', '.logos__pausa']) {
     const regra = c.match(new RegExp(`${sel.replace('.', '\.')}[^{]*\{([^}]*)\}`));
     assert.ok(regra, sel);
     assert.match(regra[1], /font-size:\s*0\.8125rem/, `${sel}: 13 px`);
@@ -130,34 +127,18 @@ test('controles de pausa e repetição: discretos (13 px, peso normal, cinza), a
     assert.doesNotMatch(regra[1], /var\(--cor-marca\)/, `${sel}: sem cor de ação`);
   }
   assert.match(c, /:focus-visible \{ outline: 3px solid var\(--cor-foco\)/);
-  assert.match(c, /\.exemplo__painel :focus-visible \{ outline-color: var\(--cor-sol\)/);
 });
 
-test('item 0: nenhuma linha do desenho vertical cruza o rótulo das raias', () => {
-  const h = html();
-  const v = h.match(/<svg class="fluxo fluxo--vertical"[^>]*aprovado-v[\s\S]*?<\/svg>/)[0];
-  const nomes = [...v.matchAll(/<text class="f-raia-nome f-raia-nome--fim" x="(\d+)" y="(\d+)">([^<]+)<\/text>/g)];
-  assert.deepEqual(nomes.map((m) => m[3]), ['RH', 'Gestor da área']);
-  // Rótulos ancorados à direita (x = 336): ocupam no máximo 130 px à esquerda desse ponto; as linhas verticais (x = 112 e x = 263) ficam longe.
-  for (const [, x, y, nome] of nomes) {
-    const largura = nome.length * 8.5;
-    const xi = Number(x) - largura, xf = Number(x);
-    const linhas = [...v.matchAll(/d="M(\d+) (\d+)V(\d+)(?:H\d+)?"/g)].map((m) => ({ x: Number(m[1]), a: Math.min(Number(m[2]), Number(m[3])), b: Math.max(Number(m[2]), Number(m[3])) }));
-    for (const l of linhas) {
-      const cruza = l.x >= xi - 4 && l.x <= xf + 4 && l.a <= Number(y) + 4 && l.b >= Number(y) - 16;
-      assert.ok(!cruza, `linha x=${l.x} (${l.a}-${l.b}) cruza o rótulo ${nome}`);
-    }
-  }
-});
-
-test('topo sem linha de apoio sob o botão, com slogan visível; rodapé com slogan em destaque, link do WhatsApp com glifo oficial e botão de privacidade', () => {
+test('topo sem linha de apoio e sem legenda visível no desenho; rodapé com slogan em destaque, link do WhatsApp com glifo oficial e botão de privacidade', () => {
   const h = html();
   assert.doesNotMatch(h, /Consultoria conduzida em conjunto/);
   // 02/12/2026: a linha "Atendimento direto com o Rafael, pelo WhatsApp." saiu do topo (pendência 9 do CRO resolvida pela remoção).
   const topoHtml = h.match(/<section id="topo"[\s\S]*?<\/section>/)[0];
   assert.doesNotMatch(topoHtml, /class="apoio"/);
   assert.doesNotMatch(h, /Atendimento direto com o Rafael/);
-  assert.match(h, /<p class="topo__legenda">Do papel ao sistema<\/p>/);
+  // Revisão 11: sem legenda visível na animação de abertura; a assinatura "Do papel ao sistema" fica no rodapé.
+  assert.doesNotMatch(topoHtml, /topo__legenda|>Do papel ao sistema</);
+  assert.doesNotMatch(css(), /topo__legenda/);
   const rodape = h.match(/<footer[\s\S]*<\/footer>/)[0];
   assert.match(rodape, /<p class="rodape__slogan">Do papel ao sistema<\/p>/);
   assert.match(rodape, /<a class="rodape__whatsapp" href="https:\/\/wa\.me\/5581991239087\?text=[^"]+" data-origem="rodape" aria-label="WhatsApp: \(81\) 99123-9087"><img class="rodape__whatsapp-icone" src="\/img\/whatsapp\.svg" alt="" width="20" height="20"[^>]*><span>WhatsApp<\/span> <strong>\(81\) 99123-9087<\/strong><\/a>/);
@@ -193,12 +174,14 @@ test('fundos BPMN só textura: fluxo denso e aberto, sem moldura, com furos atr�
   assert.match(ler('img/marca/fundo-fluxo-movel.svg'), /viewBox="0 0 1300 2275"/);
 });
 
-test('método sem losangos, nota dos fluxogramas em itálico, fechamento sem o número repetido', () => {
+
+test('método sem losangos; metodologia BPMN só em texto (sem desenhos, nota nem botão de repetição); fechamento sem o número repetido', () => {
   const h = html();
   assert.doesNotMatch(h, /fase__marca/);
   assert.doesNotMatch(css(), /fase__marca/);
-  assert.match(h, /<p class="exemplo__nota">O fluxograma aprovado serve de referência/);
-  assert.match(css(), /\.exemplo__nota \{[^}]*font-style: italic/);
+  assert.doesNotMatch(h, /exemplo__nota|exemplo__repetir|exemplo__painel|class="fluxo |class="quadro|Rever as entregas|admissão de um colaborador/);
+  assert.doesNotMatch(css(), /exemplo__repetir|exemplo--armado|\.f-tarefa|\.quadro/);
+  assert.ok(!existsSync(join(RAIZ, 'js/exemplo.js')), 'js/exemplo.js removido');
   const fechamento = h.match(/<section id="contato"[\s\S]*?<\/section>/)[0];
   assert.doesNotMatch(fechamento, /final__numero|99123-9087/);
   assert.match(h, /99123-9087/);

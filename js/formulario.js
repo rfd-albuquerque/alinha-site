@@ -43,11 +43,18 @@
   ];
 
   // Remove caracteres de controle e invisíveis, junta espaços e respeita o limite do campo.
-  var CONTROLE = new RegExp('[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2060-\u206F]', 'g');
-  function limpar(valor, limite) {
-    return String(valor)
+  // Na caixa de texto (quebras = true) as quebras de linha ficam, com no máximo uma linha em branco seguida.
+  // Acentos e símbolos (como &) passam intactos: a mensagem inteira é codificada uma única vez, no envio.
+  var CONTROLE = new RegExp('[\u0000-\u0009\u000B-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2060-\u206F]', 'g');
+  function limpar(valor, limite, quebras) {
+    var texto = String(valor).replace(/\r\n?/g, '\n');
+    if (!quebras) texto = texto.replace(/\n/g, ' ');
+    return texto
       .replace(CONTROLE, ' ')
-      .replace(/\s+/g, ' ')
+      .split('\n')
+      .map(function (linha) { return linha.replace(/\s+/g, ' ').trim(); })
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
       .trim()
       .slice(0, limite);
   }
@@ -71,7 +78,7 @@
     var primeiroInvalido = null;
     campos.forEach(function (campo) {
       var limite = Number(campo.el.getAttribute('maxlength')) || 500;
-      var valor = limpar(campo.el.value, limite);
+      var valor = limpar(campo.el.value, limite, campo.el.tagName === 'TEXTAREA');
       valores[campo.chave] = valor;
       marcarErro(campo, !valor);
       if (!valor && !primeiroInvalido) primeiroInvalido = campo.el;

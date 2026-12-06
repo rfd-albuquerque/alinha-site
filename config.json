@@ -17,7 +17,7 @@
   "mensagens": {
     "topo": "Olá! Vi o site da Alinha e gostaria de agendar um diagnóstico gratuito para a minha empresa.",
     "impacto": "Olá! Li no site da Alinha sobre as decisões que dependem de mim e gostaria de agendar um diagnóstico gratuito.",
-    "fluxogramas": "Olá! Vi os fluxogramas no site da Alinha e gostaria de agendar um diagnóstico gratuito sobre um processo da minha empresa.",
+    "fluxogramas": "Olá! Li sobre a metodologia BPMN no site da Alinha e gostaria de agendar um diagnóstico gratuito sobre um processo da minha empresa.",
     "fixo": "Olá! Vim pelo site da Alinha e quero agendar um diagnóstico gratuito.",
     "final": "Olá! Quero agendar o diagnóstico gratuito para descobrir o que a minha equipe já pode assumir.",
     "formulario": "Olá! Meu nome é {nome}, da empresa {empresa}. Gostaria de agendar um diagnóstico gratuito. O que eu gostaria de melhorar: {necessidade}"
