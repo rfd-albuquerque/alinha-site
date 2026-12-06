@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Verifica no navegador as três animações da missão 06 (Chrome headless próprio, perfil temporário).
+// Verifica no navegador as animações da página (Chrome headless próprio, perfil temporário).
 // Antes, em outro terminal: node scripts/servir.mjs 8080
 // Uso: node scripts/verificar-animacoes.mjs [url-base] [pasta-capturas]
 // Cobre: topo em ciclo (pausa pelo botão, por aba oculta e fora da tela), linha do método (CSS nativo e reserva),
-// fluxogramas montados em sequência e "Rever as entregas", quebra do H1, emenda com o rodapé, movimento reduzido, teclado e ausência de erros no console.
+// painel do projeto (revisão 11: ordem dos cartões, um por vez, até 5 s), quebra do H1, emenda com o rodapé, movimento reduzido, teclado e ausência de erros no console.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -145,37 +145,38 @@ try {
     await a.fechar();
   }
 
-  // ---------- 3) Fluxogramas (processo atual e aprovado) ----------
-  for (const [nome, cfg] of [['horizontal (1440 px)', { largura: 1440 }], ['vertical (390 px)', { largura: 390, altura: 844, movel: true }]]) {
+  // ---------- 3) Painel do projeto (revisão 11): quadro animado uma vez ao entrar na tela ----------
+  // Estado dos cartões: nome de cada coluna -> nomes dos cartões, na ordem.
+  const quadro = `[...document.querySelectorAll('.kanban__coluna')].map((c) => [...c.querySelectorAll('.kanban__nome')].map((n) => n.textContent.trim()))`;
+  const FINAL = JSON.stringify([['Treinamento da equipe'], ['Desenho do novo fluxo'], ['Mapeamento do processo']]);
+  const INICIAL = JSON.stringify([['Desenho do novo fluxo', 'Treinamento da equipe'], ['Mapeamento do processo'], []]);
+  for (const [nome, cfg] of [['1440 px', { largura: 1440 }], ['390 px', { largura: 390, altura: 844, movel: true }]]) {
     const a = await aba(cfg);
-    const tipo = cfg.largura >= 1152 ? 'horizontal' : 'vertical';
-    const painel = '.exemplo__painel';
-    confere(await a.av(`document.querySelector('${painel}').classList.contains('exemplo--armado')`), `exemplo ${nome}: armado antes de entrar na tela`);
-    confere(await a.av(`document.querySelector('.exemplo__repetir').hidden`), `exemplo ${nome}: botão Rever as entregas oculto antes de montar`);
-    const completo = `[...document.querySelectorAll('.fluxo--${tipo} .x')].every((e) => getComputedStyle(e).opacity === '1')`;
-    confere(!(await a.av(completo)), `exemplo ${nome}: antes de entrar na tela os elementos estão ocultos`);
-    const y = await a.topoDe(painel);
-    await a.rolar(y - 80);
-    await esperar(1000);
-    confere(await a.av(`document.querySelector('${painel}').classList.contains('exemplo--rodando')`), `exemplo ${nome}: monta ao entrar na tela`);
-    const meio = await a.av(`[...document.querySelectorAll('.fluxo--${tipo} .x')].filter((e) => getComputedStyle(e).opacity === '1').length`);
-    const total = await a.av(`document.querySelectorAll('.fluxo--${tipo} .x').length`);
-    confere(meio > 0 && meio < total, `exemplo ${nome}: a 1 s a montagem está em andamento`, `${meio} de ${total} elementos`);
-    await a.foto(`exemplo-${tipo}-montando.png`);
-    const duracao = await a.av(`Math.max(...document.querySelector('${painel}').getAnimations({ subtree: true }).map((an) => an.effect.getComputedTiming().endTime))`);
-    confere(duracao <= 5000, `exemplo ${nome}: a montagem inteira termina em até 5 s (WCAG 2.2.2)`, `${Math.round(duracao)} ms`);
-    await esperar(7200);
-    confere(await a.av(completo), `exemplo ${nome}: em até 8 s todos os elementos ficam visíveis`);
-    confere(await a.av(`[...document.querySelectorAll('.fluxo--${tipo} .f-ligacao')].every((e) => getComputedStyle(e).strokeDashoffset === '0px' || getComputedStyle(e).strokeDashoffset === '0')`), `exemplo ${nome}: todas as linhas totalmente traçadas`);
-    confere(await a.av(`!document.querySelector('.exemplo__repetir').hidden`), `exemplo ${nome}: botão Rever as entregas aparece`);
-    await a.foto(`exemplo-${tipo}-completo.png`);
-    await a.av(`document.querySelector('.exemplo__repetir').click()`);
-    await esperar(500);
-    const recomeco = await a.av(`[...document.querySelectorAll('.fluxo--${tipo} .x')].filter((e) => getComputedStyle(e).opacity === '1').length`);
-    confere(recomeco < total, `exemplo ${nome}: Rever as entregas repete a montagem`, `${recomeco} de ${total} aos 0,5 s`);
-    await esperar(7200);
-    confere(await a.av(completo), `exemplo ${nome}: depois de repetir, tudo visível de novo`);
-    confere(a.console_.length === 0, `exemplo ${nome}: sem erros no console`, a.console_.join(' | '));
+    const sel = '[data-painel]';
+    confere(await a.av(`document.querySelector('${sel}').classList.contains('monitor--armado')`), `painel ${nome}: armado antes de entrar na tela`);
+    confere(JSON.stringify(await a.av(quadro)) === INICIAL, `painel ${nome}: antes de entrar na tela, Mapeamento em andamento e Concluído vazio`, JSON.stringify(await a.av(quadro)));
+    const y = await a.topoDe(sel);
+    await a.rolar(y - 40);
+    // Amostras a cada 150 ms: registra a ordem das mudanças de coluna e quantos cartões se movem ao mesmo tempo.
+    const amostras = await a.av(`(async () => { const out = []; const t0 = performance.now(); while (performance.now() - t0 < 5200) { const movendo = document.querySelectorAll('.kanban__cartao--movendo').length; out.push({ t: Math.round(performance.now() - t0), q: JSON.stringify(${quadro}), movendo, feito: document.querySelector('[data-cartao="0"]').classList.contains('kanban__cartao--feito') }); await new Promise((r) => setTimeout(r, 150)); } return out; })()`);
+    const estados = amostras.map((x) => x.q).filter((q, i, l) => i === 0 || q !== l[i - 1]);
+    const MEIO = JSON.stringify([['Desenho do novo fluxo', 'Treinamento da equipe'], [], ['Mapeamento do processo']]);
+    confere(JSON.stringify(estados) === JSON.stringify([INICIAL, MEIO, FINAL]) || JSON.stringify(estados) === JSON.stringify([MEIO, FINAL]),
+      `painel ${nome}: primeiro Mapeamento vai para Concluído, depois Desenho vai para Em andamento; Treinamento fica em A fazer`, estados.join(' → '));
+    confere(amostras.every((x) => x.movendo <= 1), `painel ${nome}: um cartão em movimento por vez`);
+    const tFeito = amostras.find((x) => x.feito)?.t ?? Infinity;
+    const tDesenho = amostras.find((x) => x.q === FINAL)?.t ?? Infinity;
+    confere(tFeito < tDesenho && tDesenho - tFeito >= 600, `painel ${nome}: marca de concluído antes da segunda mudança, com pausa entre as duas`, `marca ${tFeito} ms, segunda mudança ${tDesenho} ms`);
+    confere(await a.av(`!document.querySelector('${sel}').className.match(/monitor--(armado|rodando)/) && document.getAnimations().filter((x) => x.effect && x.effect.target && x.effect.target.closest && x.effect.target.closest('${sel}')).length === 0`), `painel ${nome}: em até 5 s a sequência termina (WCAG 2.2.2, sem botão de pausa)`);
+    const leg = await a.av(`(() => { const nomes = [...document.querySelectorAll('.kanban__nome')]; return { cabem: nomes.every((n) => n.scrollWidth <= n.clientWidth + 1 && n.getBoundingClientRect().width > 40), px: Math.min(...nomes.map((n) => parseFloat(getComputedStyle(n).fontSize))), hifen: nomes.some((n) => getComputedStyle(n).hyphens === 'auto'), rotulo: document.querySelector('.monitor__tela').getAttribute('aria-label') }; })()`);
+    confere(leg.cabem && leg.px >= 12 && !leg.hifen, `painel ${nome}: nomes dos cartões inteiros, a partir de 12 px, sem hífen automático`, JSON.stringify(leg));
+    confere(leg.rotulo === 'Quadro de acompanhamento do projeto. Os cartões mostram as entregas a fazer, em andamento e concluídas.', `painel ${nome}: descrição acessível do quadro`);
+    await a.foto(`painel-${cfg.largura}.png`);
+    // Continuidade: as quatro fases vêm depois do painel.
+    const pos = await a.av(`(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(); const p = r('${sel}'), i = r('.metodo__cabeca > p'), f = r('.fase--1'); return { junto: document.querySelector('.metodo__cabeca > p + ${sel}') !== null && p.top >= i.bottom, antes: p.bottom <= f.top, aoLadoDasFases: p.right <= f.left, larga: innerWidth >= 1152 }; })()`);
+    // Telas largas: na coluna da introdução, logo abaixo dela, ao lado das fases. Telas estreitas: abaixo da introdução e antes das fases.
+    confere(pos.junto && (pos.larga ? pos.aoLadoDasFases : pos.antes), `painel ${nome}: ${pos.larga ? 'junto à introdução, na coluna ao lado das fases' : 'abaixo da introdução e antes das quatro fases'}`, JSON.stringify(pos));
+    confere(a.console_.length === 0, `painel ${nome}: sem erros no console`, a.console_.join(' | '));
     await a.fechar();
   }
 
@@ -188,8 +189,8 @@ try {
     confere(await a.av(`!document.querySelector('.linha-tempo').className.includes('viva')`), 'reduzido: linha do método completa e estática');
     const escala = await a.av(`new DOMMatrix(getComputedStyle(document.querySelector('.fase--4')).transform === 'none' ? 'none' : 'none').a`);
     confere(await a.av(`getComputedStyle(document.querySelector('.fase--4'), '::before').backgroundColor !== 'rgba(0, 0, 0, 0)'`), 'reduzido: trilho em cor cheia', String(escala));
-    confere(await a.av(`!document.querySelector('.exemplo__painel').className.includes('exemplo--')`), 'reduzido: exemplo sem classes de animação');
-    confere(await a.av(`[...document.querySelectorAll('.fluxo--horizontal .x')].every((e) => getComputedStyle(e).opacity === '1') && document.querySelector('.exemplo__repetir').hidden`), 'reduzido: exemplo completo, sem botão Rever as entregas');
+    confere(await a.av(`!document.querySelector('[data-painel]').className.includes('monitor--')`), 'reduzido: painel sem classes de animação');
+    confere(await a.av(`JSON.stringify([...document.querySelectorAll('.kanban__coluna')].map((c) => [...c.querySelectorAll('.kanban__nome')].map((n) => n.textContent.trim()))) === '[["Treinamento da equipe"],["Desenho do novo fluxo"],["Mapeamento do processo"]]' && document.querySelector('[data-cartao="0"]').classList.contains('kanban__cartao--feito')`), 'reduzido: painel direto no estado final, com a marca de concluído');
     // Ligar o movimento depois: as animações assumem sem recarregar.
     await a.s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
     await esperar(600);
@@ -210,7 +211,7 @@ try {
     confere(await a.av(`!document.querySelector('.desenho').classList.contains('desenho--vivo') && document.querySelector('.desenho__pausa').hidden`), 'sem JS: topo parado, botão oculto');
     confere(await a.av(`${op('.est-7')} === 1 && ${op('.est-1')} === 1 && [...document.querySelectorAll('.est')].every((e) => e.getAnimations().length === 0)`), 'sem JS: topo no estado final, sem ciclo (só o pulso de entrada de uma vez)');
     confere(await a.av(`!document.querySelector('.linha-tempo').className.includes('viva')`), 'sem JS: linha do método completa');
-    confere(await a.av(`[...document.querySelectorAll('.x')].every((e) => getComputedStyle(e).opacity === '1') && document.querySelector('.exemplo__repetir').hidden`), 'sem JS: exemplo completo e sem botão');
+    confere(await a.av(`JSON.stringify([...document.querySelectorAll('.kanban__coluna')].map((c) => [...c.querySelectorAll('.kanban__nome')].map((n) => n.textContent.trim()))) === '[["Treinamento da equipe"],["Desenho do novo fluxo"],["Mapeamento do processo"]]'`), 'sem JS: painel no estado final');
     await a.fechar();
   }
   // ---------- 6) Robustez nas seis larguras ----------
@@ -232,13 +233,10 @@ try {
     const completaPorqueCabe = tudoZero.every((n) => n > 0.9) && await a.av(`document.querySelector('#metodo').getBoundingClientRect().height + 120 <= innerHeight`);
     confere(recuou || completaPorqueCabe, `${rot}: rolagem rápida e de volta: a linha da última fase recua (ou já está completa, se a seção cabe na janela)`, tudoZero.map((n) => n.toFixed(2)).join(' / '));
     confere(progresso.length === 4, `${rot}: quatro trechos de progresso`, progresso.map((n) => n.toFixed(2)).join(' / '));
-    // Exemplo termina completo depois de rolagem rápida.
-    const y = await a.topoDe('.exemplo__painel');
-    await a.rolar(y - 60);
-    await esperar(7800);
-    const visivel = largura >= 1152 ? 'horizontal' : 'vertical';
-    confere(await a.av(`[...document.querySelectorAll('.fluxo--${visivel} .x')].every((e) => getComputedStyle(e).opacity === '1')`), `${rot}: exemplo completo (${visivel})`);
-    confere(await a.av(`[...document.querySelectorAll('.fluxo--${visivel === 'horizontal' ? 'vertical' : 'horizontal'}')].every((e) => getComputedStyle(e).display === 'none')`), `${rot}: uma versão de cada desenho no leitor de tela`);
+    // Painel termina no estado final depois de rolagem rápida.
+    await a.rolar(await a.topoDe('[data-painel]') - 40);
+    await esperar(5200);
+    confere(await a.av(`JSON.stringify([...document.querySelectorAll('.kanban__coluna')].map((c) => [...c.querySelectorAll('.kanban__nome')].map((n) => n.textContent.trim()))) === '[["Treinamento da equipe"],["Desenho do novo fluxo"],["Mapeamento do processo"]]'`), `${rot}: painel no estado final depois da rolagem rápida`);
     // Teclado: Tab por toda a página, cada foco com contorno visível e dentro da tela.
     await a.rolar(0);
     await a.av(`document.activeElement && document.activeElement.blur(); scrollTo(0, 0)`);
@@ -252,23 +250,19 @@ try {
     const semContorno = reais.filter((f) => f.o === 'none' || parseFloat(f.w) < 2);
     confere(reais.length > 25 && semContorno.length === 0, `${rot}: Tab percorre ${reais.length} controles, todos com contorno visível`, semContorno.map((f) => f.n).join(', '));
     // A faixa de logos é estática (decisão da v2): não tem botão de pausa. Os outros dois controles seguem.
-    confere(reais.some((f) => String(f.n).includes('desenho__pausa')) && reais.some((f) => String(f.n).includes('exemplo__repetir')), `${rot}: os controles de animação (pausar o topo e repetir o exemplo) recebem foco pelo teclado`);
+    confere(reais.some((f) => String(f.n).includes('desenho__pausa')) && reais.some((f) => String(f.n).includes('botao--materia')), `${rot}: o botão de pausa do topo e o botão da matéria recebem foco pelo teclado`);
     // Rodapé (item 4): link do WhatsApp com glifo, botão de privacidade, alvo e foco.
     const rod = await a.av(`(() => { const w = document.querySelector('.rodape__whatsapp'); const q = document.querySelector('.rodape__privacidade'); const s = document.querySelector('.rodape__slogan'); const img = w.querySelector('img'); const r = q.getBoundingClientRect(); return { href: w.href.startsWith('https://wa.me/5581991239087?text='), negrito: getComputedStyle(w.querySelector('strong')).fontWeight, icone: img.complete && img.naturalWidth > 0, alvoW: Math.round(w.getBoundingClientRect().height), alvoP: Math.round(r.height), sublinhado: getComputedStyle(q).textDecorationLine, raio: getComputedStyle(q).borderRadius, slogan: getComputedStyle(s).color + ' ' + getComputedStyle(s).fontWeight + ' ' + getComputedStyle(s).fontStyle }; })()`);
     confere(rod.href && rod.icone && Number(rod.negrito) >= 700 && rod.alvoW >= 24 && rod.alvoP >= 24 && rod.sublinhado === 'none' && rod.raio === '6px', `${rot}: rodapé com link wa.me, glifo carregado, número em negrito e botão de privacidade de 6 px`, JSON.stringify(rod));
     confere(rod.slogan.startsWith('rgb(242, 183, 49) 700 normal'), `${rot}: slogan em Sol, negrito, sem itálico`, rod.slogan);
-    // Item 0: nenhuma linha do desenho visível cruza um rótulo de raia.
-    const raias = await a.av(`(() => { const svg = document.querySelector('.quadro--aprovado .fluxo--${largura >= 1152 ? 'horizontal' : 'vertical'}'); const out = []; const caixa = (e) => e.getBoundingClientRect(); for (const t of svg.querySelectorAll('.f-raia-nome')) { const b = caixa(t); for (const l of svg.querySelectorAll('.f-ligacao')) { const c = caixa(l); if (c.right > b.left && c.left < b.right && c.bottom > b.top && c.top < b.bottom) { const pts = []; const len = l.getTotalLength(); for (let i = 0; i <= len; i += 2) { const p = l.getPointAtLength(i); const m = svg.getScreenCTM(); pts.push({ x: p.x * m.a + m.e, y: p.y * m.d + m.f }); } if (pts.some((p) => p.x > b.left && p.x < b.right && p.y > b.top && p.y < b.bottom)) out.push(t.textContent); } } } return out; })()`);
-    confere(raias.length === 0, `${rot}: nenhuma linha atravessa o rótulo das raias`, raias.join(', '));
     // Impacto: citação com link seguro. Rodapé: uma cor só, sem faixa nem linha, igual ao fim do degradê do fechamento.
-    const fim = await a.av(`(() => { const f = document.querySelector('.rodape'); const x = document.querySelector('.rodape__faixa'); const c = document.querySelector('.final'); const l = document.querySelector('#impacto .citacao__fonte a'); const d = getComputedStyle(document.querySelector('.rodape__direitos')); return { rodape: getComputedStyle(f).backgroundColor, faixa: getComputedStyle(x).backgroundColor, linha: getComputedStyle(c).borderBottomWidth + ' ' + getComputedStyle(f).borderTopWidth + ' ' + d.borderTopStyle, vao: Math.round(f.getBoundingClientRect().top - c.getBoundingClientRect().bottom), degrade: getComputedStyle(c).backgroundImage.includes('rgb(26, 16, 36) 100%'), link: l.target === '_blank' && l.rel === 'noopener noreferrer' }; })()`);
+    const fim = await a.av(`(() => { const f = document.querySelector('.rodape'); const x = document.querySelector('.rodape__faixa'); const c = document.querySelector('.final'); const l = document.querySelector('#impacto .botao--materia'); const d = getComputedStyle(document.querySelector('.rodape__direitos')); return { rodape: getComputedStyle(f).backgroundColor, faixa: getComputedStyle(x).backgroundColor, linha: getComputedStyle(c).borderBottomWidth + ' ' + getComputedStyle(f).borderTopWidth + ' ' + d.borderTopStyle, vao: Math.round(f.getBoundingClientRect().top - c.getBoundingClientRect().bottom), degrade: getComputedStyle(c).backgroundImage.includes('rgb(26, 16, 36) 100%'), link: l.type === 'button' && l.getAttribute('aria-haspopup') === 'dialog' && !document.querySelector('#impacto a[href*="abes.org.br"]') }; })()`);
     confere(fim.rodape === 'rgb(26, 16, 36)' && fim.faixa === 'rgba(0, 0, 0, 0)' && fim.linha === '0px 0px none' && fim.vao === 0 && fim.degrade, `${rot}: rodapé inteiro na ameixa mais escura, emendado ao fechamento sem linha nem faixa`, JSON.stringify(fim));
-    confere(fim.link, `${rot}: link da matéria abre em nova aba com noopener noreferrer`);
+    confere(fim.link, `${rot}: a matéria abre no leitor da própria página (botão, sem link para nova aba)`);
     // Foco visível no link da matéria (fundo claro): contraste de 3:1 do contorno com o fundo. Espera tracejada. Ordem do texto aprovado.
-    const rev = await a.av(`(() => { const l = document.querySelector('#impacto .citacao__fonte a'); l.focus({ focusVisible: true }); const cor = (c) => c.match(/[0-9.]+/g).slice(0, 3).map(Number); const lum = (c) => { const [r, g, b] = cor(c).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }; const x = lum(getComputedStyle(l).outlineColor), y = lum(getComputedStyle(document.querySelector('#impacto')).backgroundColor); l.blur(); const topo = (q) => document.querySelector(q).getBoundingClientRect().top; return { razao: (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05), traco: [...document.querySelectorAll('.quadro--atual .f-tarefa--espera')].map((e) => getComputedStyle(e).strokeDasharray), ordem: topo('#impacto-titulo') < topo('#impacto .citacao') && (innerWidth >= 960 || topo('#impacto .citacao') < topo('#impacto .sinais')) }; })()`);
-    confere(rev.razao >= 3, `${rot}: contorno de foco do link da matéria com 3:1 sobre o fundo`, rev.razao.toFixed(2));
-    confere(rev.traco.length >= 2 && rev.traco.every((t) => t !== 'none'), `${rot}: a espera do processo atual fica tracejada`, JSON.stringify(rev.traco));
-    confere(rev.ordem, `${rot}: título, citação e itens na ordem do texto aprovado`);
+    const rev = await a.av(`(() => { const l = document.querySelector('#impacto .botao--materia'); l.focus({ focusVisible: true }); const cor = (c) => c.match(/[0-9.]+/g).slice(0, 3).map(Number); const lum = (c) => { const [r, g, b] = cor(c).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }; const x = lum(getComputedStyle(l).outlineColor), y = lum(getComputedStyle(document.querySelector('#impacto')).backgroundColor); l.blur(); const topo = (q) => document.querySelector(q).getBoundingClientRect().top; return { razao: (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05), ordem: topo('#impacto-titulo') < topo('#impacto .materia') && (innerWidth >= 960 || topo('#impacto .materia') < topo('#impacto .sinais')) }; })()`);
+    confere(rev.razao >= 3, `${rot}: contorno de foco do botão da matéria com 3:1 sobre o fundo`, rev.razao.toFixed(2));
+    confere(rev.ordem, `${rot}: título, cartão da matéria e itens na ordem do texto revisado`);
     // H1 longo: dentro da coluna, sem palavra sozinha na última linha e com um número de linhas razoável.
     const h1 = await a.av(`(() => { const h = document.querySelector('#topo-titulo'); const linhas = new Map(); const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { for (const m of n.textContent.matchAll(/\\S+/g)) { const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); const y = Math.round(r.getBoundingClientRect().top / 8); if (!linhas.has(y)) linhas.set(y, []); linhas.get(y).push(m[0]); } } return { linhas: [...linhas.values()].map((v) => v.join(' ')), cabe: h.scrollWidth <= h.clientWidth + 1, px: getComputedStyle(h).fontSize, botaoNaPrimeiraTela: Math.round(document.querySelector('[data-origem="topo"]').getBoundingClientRect().bottom + scrollY) }; })()`);
     const ultimaLinha = h1.linhas[h1.linhas.length - 1].split(' ').length;
@@ -300,7 +294,7 @@ try {
       await esperar(500);
       confere(await a.av(`document.documentElement.scrollWidth <= innerWidth`), `redimensionar para ${l} px: sem rolagem lateral`);
     }
-    confere(await a.av(`getComputedStyle(document.querySelector('.fluxo--horizontal')).display === 'block'`), 'redimensionar: de volta a 1440 px, mostra o desenho horizontal');
+    confere(await a.av(`document.querySelector('[data-painel]').getBoundingClientRect().width > 300`), 'redimensionar: de volta a 1440 px, o painel ocupa a coluna');
     confere(a.console_.length === 0, 'redimensionar: sem erros no console', a.console_.join(' | '));
     await a.fechar();
   }

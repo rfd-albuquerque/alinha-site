@@ -47,6 +47,8 @@
     rolagem = { x: window.scrollX, y: window.scrollY };
     criarQuadro();
     raiz.classList.add('leitor-aberto');
+    // Clique ou toque (detail > 0): sem contorno no corpo até a primeira tecla. Enter ou Espaço: contorno visível.
+    dialogo.classList.toggle('leitor--ponteiro', Boolean(evento && evento.detail > 0));
     dialogo.showModal();
     if (corpo) {
       corpo.scrollTop = 0;
@@ -65,6 +67,10 @@
     var alvo = origem && document.contains(origem) ? origem : abrir;
     if (alvo && alvo.focus) alvo.focus({ preventScroll: true });
     origem = null;
+  });
+
+  dialogo.addEventListener('keydown', function () {
+    dialogo.classList.remove('leitor--ponteiro');
   });
 
   abrir.addEventListener('click', abrirLeitor);

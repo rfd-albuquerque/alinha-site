@@ -890,6 +890,8 @@ html.leitor-aberto { overflow: hidden; }
 .leitor__fechar:active { transform: scale(0.98); }
 .leitor__corpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.5rem 1.25rem 2.5rem; }
 .leitor__corpo:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: -2px; }
+/* Aberto por clique ou toque: o foco vai ao corpo (para as setas rolarem o texto) sem desenhar o contorno; a primeira tecla o traz de volta. */
+.leitor--ponteiro .leitor__corpo:focus-visible { outline: none; }
 .leitor__resumo { max-width: 40rem; margin-inline: auto; }
 .leitor__aviso { margin-bottom: 1.5rem; padding: 0.75rem 1rem; border-radius: var(--raio-campo); background: var(--cor-marca-suave); color: var(--cor-texto); font-size: 0.95rem; }
 .leitor__resumo .citacao__trecho { margin: 0 0 1.75rem; }

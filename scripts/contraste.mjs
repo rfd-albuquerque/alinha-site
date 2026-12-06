@@ -167,6 +167,33 @@ PARES.push(
   ['cor-texto-suave', 'cor-fundo', 'introdução e nota da seção impacto', 4.5],
 );
 
+// Revisão 11 (06/12/2026): abertura em branco, cartão e leitor da matéria, metodologia em texto e monitor do painel.
+if (num['bpmn-claro'] !== undefined) {
+  cores['bpmn-branco-estrutura'] = mistura(cores['cor-marca'], cores['cor-superficie'], num['bpmn-claro']);
+  cores['bpmn-branco-caminho'] = mistura(cores['cor-destaque'], cores['cor-superficie'], num['bpmn-claro-caminho']);
+}
+PARES.push(
+  ['cor-texto', 'cor-superficie', 'revisão 11: título e texto da abertura em branco', 4.5],
+  ['cor-destaque', 'cor-superficie', 'revisão 11: expressão em destaque do título da abertura', 4.5],
+  ['cor-texto', 'bpmn-branco-estrutura', 'revisão 11: texto da abertura sobre o traço do fundo BPMN (branco)', 4.5],
+  ['cor-texto-suave', 'bpmn-branco-caminho', 'revisão 11: texto secundário da abertura sobre o caminho em ouro (branco)', 4.5],
+  ['cor-marca', 'cor-superficie', 'revisão 11: texto e contorno do botão Ler o resumo da matéria', 4.5],
+  ['cor-marca-forte', 'cor-marca-suave', 'revisão 11: botão da matéria com o mouse em cima', 4.5],
+  ['cor-foco', 'cor-superficie', 'revisão 11: contorno de foco sobre branco (cartão, leitor, formulário)', 3],
+  ['cor-sobre-marca', 'cor-marca', 'revisão 11: botão Fechar do leitor', 4.5],
+  ['cor-texto', 'cor-marca-suave', 'revisão 11: aviso do modo resumo no leitor', 4.5],
+  ['cor-sol', 'cor-escuro-2', 'revisão 11: número dos passos AS IS e TO BE e seta em Sol', 4.5],
+  ['cor-sobre-escuro', 'cor-escuro-2', 'revisão 11: títulos dos passos AS IS e TO BE', 4.5],
+  ['cor-sobre-escuro', 'cor-roxo-medio', 'revisão 11: título Painel do projeto no fim do degradê da barra do monitor', 4.5],
+  ['cor-texto', 'cor-superficie-suave', 'revisão 11: títulos das colunas do quadro', 4.5],
+  ['cor-texto', 'cor-superficie', 'revisão 11: nomes nos cartões do quadro', 4.5],
+  ['cor-borda-campo', 'cor-superficie', 'revisão 11: faixa lateral dos cartões em A fazer', 3],
+  ['cor-destaque', 'cor-superficie', 'revisão 11: faixa lateral dos cartões em Em andamento', 3],
+  ['cor-marca', 'cor-superficie', 'revisão 11: faixa lateral dos cartões em Concluído', 3],
+  ['cor-sol', 'cor-marca', 'revisão 11: marca de conclusão (check Sol sobre ameixa)', 3],
+  ['cor-marca', 'cor-superficie-suave', 'revisão 11: marca de conclusão sobre a coluna lilás', 3],
+);
+
 // Missão 09: o fundo BPMN é só textura. A linha do fundo precisa ser visivelmente mais fraca que qualquer borda
 // de componente: comparamos o contraste de cada traço com o fundo da seção ao da borda mais fraca da página ali.
 const MAIS_FRACO = [

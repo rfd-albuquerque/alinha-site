@@ -186,8 +186,9 @@ try {
     const url = aba.registro.bloqueadas[0];
     resultado.formulario.urlBloqueada = url;
     resultado.formulario.textoDecodificado = url ? new URL(url).searchParams.get('text') : null;
-    // Esperado = modelo de config.mensagens.formulario com os valores já limpos (espaços juntados), substituídos numa passada só.
-    const limpos = { nome: 'João Conceição', empresa: 'Ação & Cia <b>Ltda</b> {nome}', necessidade: 'Organizar o setor de compras e o estoque (50% manual) #urgente?' };
+    // Esperado = modelo de config.mensagens.formulario com os valores já limpos (espaços juntados; a quebra de linha da
+    // caixa de texto fica, revisão 11), substituídos numa passada só.
+    const limpos = { nome: 'João Conceição', empresa: 'Ação & Cia <b>Ltda</b> {nome}', necessidade: 'Organizar o setor de compras\ne o estoque (50% manual) #urgente?' };
     resultado.formulario.esperado = CONFIG.mensagens.formulario.replace(/\{(nome|empresa|necessidade)\}/g, (_, c) => limpos[c]);
     resultado.formulario.confere = resultado.formulario.textoDecodificado === resultado.formulario.esperado;
     resultado.formulario.console = aba.registro.console;
@@ -274,7 +275,7 @@ try {
     }
   }
 
-  // 7. Faixa de logos e exemplo de fluxo
+  // 7. Faixa de logos
   resultado.faixa = {};
   const estadoFaixa = (aba) => aba.avaliar(`(() => {
     const s = document.getElementById('logos'), t = s.querySelector('.logos__trilho'), j = s.querySelector('.logos__janela'), b = s.querySelector('.logos__pausa');
@@ -300,8 +301,7 @@ try {
     const caixa = await aba.avaliar(`(() => { const r = document.getElementById('logos').getBoundingClientRect(); return { y: Math.round(r.top + scrollY), h: Math.round(r.height) }; })()`);
     const { data } = await aba.s('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: caixa.y, width: largura, height: caixa.h, scale: 1 } });
     writeFileSync(join(CAPTURAS, `faixa-${largura}.png`), Buffer.from(data, 'base64'));
-    const exemplo = await aba.avaliar(`[...document.querySelectorAll('#fluxogramas svg.fluxo')].map(s => s.classList[1] + ':' + getComputedStyle(s).display)`);
-    resultado.faixa[largura] = { naoCarregadas, logosNaTela, pxPorSegundo: Math.round(Math.abs(b.x - a.x)), ...b, exemplo };
+    resultado.faixa[largura] = { naoCarregadas, logosNaTela, pxPorSegundo: Math.round(Math.abs(b.x - a.x)), ...b };
     await aba.fechar();
   }
   {
@@ -311,7 +311,7 @@ try {
     await irParaFaixa(aba);
     const r = {};
     console.error('faixa: árvore de acessibilidade');
-    // Leitor de tela: só os quatro logos da primeira sequência e um único desenho do exemplo.
+    // Leitor de tela: só os quatro logos da primeira sequência.
     await aba.s('Accessibility.enable');
     const { nodes } = await aba.s('Accessibility.getFullAXTree');
     const imagens = nodes.filter((n) => !n.ignored && n.role?.value === 'image').map((n) => n.name?.value || '');
