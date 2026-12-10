@@ -837,7 +837,7 @@ html.leitor-aberto { overflow: hidden; }
   --cartao-alt: calc(3 * 1.25em + 1.1em);
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; padding: 0.5rem;
   border-radius: 0; background: var(--cor-superficie);
-  font-size: clamp(0.75rem, 0.55rem + 1.6cqi, 0.95rem);
+  font-size: clamp(0.75rem, 3.5cqi, 0.95rem);
 }
 .kanban__coluna { display: flex; flex-direction: column; min-width: 0; padding: 0.45em; border-radius: var(--raio-botao); background: var(--cor-superficie-suave); }
 .monitor .kanban__titulo { display: flex; align-items: center; gap: 0.35em; max-width: none; margin: 0 0 0.45em; color: var(--cor-texto); font-family: var(--fonte-titulo); font-size: 0.85em; font-weight: 500; line-height: 1.2; white-space: nowrap; }
@@ -859,12 +859,11 @@ html.leitor-aberto { overflow: hidden; }
 .kanban__check path { fill: none; stroke: var(--cor-escuro); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 .kanban__cartao--feito .kanban__check { opacity: 1; transform: none; }
 @container (min-width: 30rem) { .kanban { --cartao-alt: calc(2 * 1.25em + 1.1em); } }
-/* Monitor estreito (celular): as colunas viram faixas empilhadas, com os cartões lado a lado; o cartão desce de uma
-   faixa para a seguinte. Os nomes cabem inteiros, sem hifenização. */
-@container (max-width: 26.99rem) {
-  .kanban { --cartao-alt: calc(2 * 1.25em + 1.1em); grid-template-columns: minmax(0, 1fr); }
-  .kanban__lista { flex-direction: row; min-height: var(--cartao-alt); }
-  .kanban__cartao { flex: 0 0 calc(50% - 0.225em); }
+/* No celular o monitor é o mesmo da tela grande, só menor: três colunas, mesma proporção (sem empilhar). */
+@container (max-width: 25.99rem) {
+  .kanban { gap: 0.3rem; padding: 0.35rem; }
+  .kanban__coluna { padding: 0.3em; }
+  .kanban__cartao { padding: 0.45em 0.4em; }
 }
 .monitor__pe { position: relative; height: 0.95rem; margin-inline: -3.5%; }
 .monitor__pe::after { content: ""; position: absolute; inset: 0 0 auto; height: 0.8rem; border-radius: 0 0 0.9rem 0.9rem; background: var(--cor-escuro); }
