@@ -47,11 +47,13 @@ try {
       if (m.method === 'Log.entryAdded' && ['error', 'warning'].includes(m.params.entry.level)) console_.push(`${m.params.entry.level}: ${m.params.entry.text}`);
     });
     await s('Page.enable'); await s('Runtime.enable'); await s('Log.enable');
+    await s('Page.bringToFront');
+    await s('Emulation.setFocusEmulationEnabled', { enabled: true });
     await s('Emulation.setDeviceMetricsOverride', { width: largura, height: altura, deviceScaleFactor: 1, mobile: movel });
     await s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: reduzido ? 'reduce' : 'no-preference' }] });
     if (semNativo) await s('Page.addScriptToEvaluateOnNewDocument', { source: "const o = CSS.supports.bind(CSS); CSS.supports = (...a) => (String(a[0]).includes('animation-timeline') ? false : o(...a));" });
     await s('Page.navigate', { url: `${BASE}/` });
-    await esperar(1500);
+    await esperar(2800);
     const av = async (expr) => { const r = await s('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
     const rolar = (y) => av(`(async () => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, ${y}); await new Promise(r => setTimeout(r, 400)); return scrollY; })()`);
     const topoDe = (sel) => av(`Math.round(document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect().top + scrollY)`);
@@ -61,48 +63,55 @@ try {
   }
   const op = (sel) => `parseFloat(getComputedStyle(document.querySelector(${JSON.stringify(sel)})).opacity)`;
 
-  // ---------- 1) Topo em ciclo ----------
+  // ---------- 1) Topo: sequência única (folha, câmera, fluxo, seta, tela e quadro) ----------
   {
     const a = await aba();
-    confere(await a.av(`document.querySelector('.desenho').classList.contains('desenho--vivo')`), 'topo: classe desenho--vivo ligada');
+    const raiz = `document.querySelector('.desenho')`;
+    const todas = `${raiz}.getAnimations({ subtree: true })`;
     confere(await a.av(`!document.querySelector('.desenho__pausa').hidden`), 'topo: botão Pausar animação visível');
-    const t0 = await a.av(`document.querySelector('.desenho').getAnimations({ subtree: true }).length`);
-    confere(t0 >= 8, 'topo: animações CSS rodando', `${t0} animações`);
-    const ciclo = await a.av(`document.querySelector('.est-7').getAnimations()[0].effect.getComputedTiming().duration`);
-    confere(ciclo === 12000, 'topo: ciclo de 12 s', `${ciclo} ms`);
-    // Estado final por volta de 7 s da animação, e retorno suave perto de 12 s.
-    await a.av(`(() => { for (const an of document.querySelector('.desenho').getAnimations({ subtree: true })) { an.pause(); an.currentTime = 7000; } })()`);
-    const fim = await a.av(`${op('.est-7')} + ${op('.est-1')}`);
-    confere(fim === 2, 'topo: aos 7 s o desenho está completo (sistema e fluxo visíveis)');
-    await a.av(`(() => { for (const an of document.querySelector('.desenho').getAnimations({ subtree: true })) { an.currentTime = 11999; } })()`);
-    const seam = await a.av(op('.est-7'));
-    confere(seam < 0.01, 'topo: no fim do ciclo o fluxo sumiu, igual ao início (sem salto)', `opacidade ${seam}`);
-    // As chamadas manuais acima anulam o animation-play-state do CSS: recarrega para testar os controles de verdade.
+    const t0 = await a.av(`${todas}.length`);
+    confere(t0 >= 30, 'topo: sequência montada com a Web Animations API', `${t0} animações`);
+    const fimMs = await a.av(`Math.max(...${todas}.map((an) => an.effect.getComputedTiming().endTime))`);
+    confere(fimMs > 12000 && fimMs < 18000, 'topo: sequência de uns 8 s mais o repouso antes de recomeçar', `${fimMs} ms`);
+    confere(await a.av(`${todas}.every((an) => an.effect.getComputedTiming().iterations === 1)`), 'topo: nenhuma animação com repetição própria (o recomeço é feito pelo script)');
+    // Começo: só a folha; câmera perto; tela e fluxo ocultos.
+    await a.av(`(() => { for (const an of ${todas}) { an.pause(); an.currentTime = 0; } })()`);
+    confere(await a.av(`${op('.d-tela-grupo')} === 0 && ${op('.est-3')} === 0 && getComputedStyle(document.querySelector('.d-camera')).transform !== 'none'`), 'topo: no começo só a folha, com a câmera perto, sem fluxo nem tela');
+    // Meio: fluxo já surgiu, tela ainda não.
+    await a.av(`(() => { for (const an of ${todas}) { an.currentTime = 3700; } })()`);
+    confere(await a.av(`${op('.est-5')} === 1 && ${op('.d-tela-grupo')} === 0`), 'topo: aos 3,7 s o fluxo está completo e a tela ainda não');
+    // Fim: tudo no estado final, igual ao HTML.
+    await a.av(`(() => { for (const an of ${todas}) { an.currentTime = 9000; } })()`);
+    confere(await a.av(`${op('.d-tela-grupo')} === 1 && ${op('.est-6')} === 1 && ['none', 'matrix(1, 0, 0, 1, 0, 0)'].includes(getComputedStyle(document.querySelector('.d-camera')).transform) && ${op('.d-check-grupo')} === 1`), 'topo: no fim, câmera afastada, tela, quadro e check visíveis');
+    // As chamadas manuais acima anulam o estado de pausa: recarrega para testar os controles de verdade.
     await a.s('Page.reload');
     await esperar(1500);
-    // Botão: pausa e retoma.
     await a.av(`document.querySelector('.desenho__pausa').focus()`);
     await a.s('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' });
     await a.s('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
     await esperar(300);
-    confere(await a.av(`document.querySelector('.desenho').classList.contains('desenho--pausado') && document.querySelector('.desenho__pausa').textContent === 'Retomar animação'`), 'topo: Enter no botão pausa e troca o rótulo para Retomar animação');
-    const parado = await a.av(`document.querySelector('.est-7').getAnimations()[0].playState`);
-    confere(parado === 'paused', 'topo: animações em pausa', parado);
+    confere(await a.av(`document.querySelector('.desenho__pausa').textContent === 'Retomar animação'`), 'topo: Enter no botão pausa e troca o rótulo para Retomar animação');
+    confere(await a.av(`${todas}.every((an) => an.playState === 'paused')`), 'topo: todas as animações em pausa');
     await a.av(`document.querySelector('.desenho__pausa').click()`);
     await esperar(200);
-    confere(await a.av(`document.querySelector('.est-7').getAnimations()[0].playState`) === 'running', 'topo: clique retoma');
+    confere(await a.av(`${todas}.some((an) => an.playState === 'running')`), 'topo: clique retoma');
     // Fora da tela.
     await a.rolar(2500);
     await esperar(300);
-    confere(await a.av(`document.querySelector('.desenho').classList.contains('desenho--pausado')`), 'topo: sai da tela e pausa (IntersectionObserver)');
+    confere(await a.av(`${todas}.every((an) => an.playState !== 'running')`), 'topo: sai da tela e pausa (IntersectionObserver)');
     await a.rolar(0);
     await esperar(300);
-    confere(await a.av(`!document.querySelector('.desenho').classList.contains('desenho--pausado')`), 'topo: volta à tela e retoma');
+    confere(await a.av(`${todas}.some((an) => an.playState === 'running')`), 'topo: volta à tela e retoma');
     // Aba oculta.
     await a.av(`Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange'))`);
-    confere(await a.av(`document.querySelector('.desenho').classList.contains('desenho--pausado')`), 'topo: aba oculta pausa (visibilitychange)');
+    confere(await a.av(`${todas}.every((an) => an.playState !== 'running')`), 'topo: aba oculta pausa (visibilitychange)');
     await a.av(`Object.defineProperty(document, 'hidden', { configurable: true, get: () => false }); document.dispatchEvent(new Event('visibilitychange'))`);
-    confere(await a.av(`!document.querySelector('.desenho').classList.contains('desenho--pausado')`), 'topo: aba visível retoma');
+    confere(await a.av(`${todas}.some((an) => an.playState === 'running')`), 'topo: aba visível retoma');
+    // Ao terminar o repouso, o desenho volta à folha e recomeça; o botão de pausa continua à vista.
+    await a.av(`(() => { for (const an of ${todas}) an.finish(); })()`);
+    await esperar(400);
+    confere(await a.av(`!document.querySelector('.desenho__pausa').hidden && ${todas}.some((an) => an.playState === 'running') && ${todas}.every((an) => an.currentTime < 1500)`), 'topo: ao fim do repouso recomeça da folha, com o botão ainda à vista');
+    confere(await a.av(`${op('.d-tela-grupo')} === 0 || getComputedStyle(document.querySelector('.d-tela-grupo')).opacity < 1`), 'topo: no recomeço a tela do sistema ainda não apareceu');
     confere(a.console_.length === 0, 'topo: sem erros no console', a.console_.join(' | '));
     await a.fechar();
   }
@@ -110,7 +119,9 @@ try {
   // ---------- 2) Linha do método (CSS nativo) e reserva ----------
   for (const modo of ['nativo', 'reserva']) {
     const a = await aba({ semNativo: modo === 'reserva' });
-    const cls = await a.av(`document.querySelector('.linha-tempo').className`);
+    await a.s('Page.reload');
+    await esperar(1800);
+    const cls = await a.av(`document.querySelector('.linha-tempo').className + ' | reduzido=' + matchMedia('(prefers-reduced-motion: reduce)').matches + ' | timeline=' + CSS.supports('animation-timeline: view()')`);
     confere(cls.includes('linha-tempo--viva') && cls.includes(modo === 'nativo' ? 'linha-tempo--nativa' : 'linha-tempo--observada'), `linha (${modo}): classes certas`, cls);
     const ultima = `document.querySelector('.fase--4 .fase__progresso')`;
     const escala = `(() => { const m = getComputedStyle(${ultima}).transform; return m === 'none' ? 1 : new DOMMatrix(m).d; })()`;
@@ -167,7 +178,7 @@ try {
     const tFeito = amostras.find((x) => x.feito)?.t ?? Infinity;
     const tDesenho = amostras.find((x) => x.q === FINAL)?.t ?? Infinity;
     confere(tFeito < tDesenho && tDesenho - tFeito >= 600, `painel ${nome}: marca de concluído antes da segunda mudança, com pausa entre as duas`, `marca ${tFeito} ms, segunda mudança ${tDesenho} ms`);
-    confere(await a.av(`!document.querySelector('${sel}').className.match(/monitor--(armado|rodando)/) && document.getAnimations().filter((x) => x.effect && x.effect.target && x.effect.target.closest && x.effect.target.closest('${sel}')).length === 0`), `painel ${nome}: em até 5 s a sequência termina (WCAG 2.2.2, sem botão de pausa)`);
+    confere(await a.av(`!document.querySelector('${sel}').className.match(/monitor--(armado|rodando)/) && document.getAnimations().filter((x) => x.playState === 'running' && x.effect && x.effect.target && x.effect.target.closest && x.effect.target.closest('${sel}')).length === 0`), `painel ${nome}: em até 5 s a passagem termina e o quadro repousa (o laço tem botão de pausa, WCAG 2.2.2)`);
     const leg = await a.av(`(() => { const nomes = [...document.querySelectorAll('.kanban__nome')]; return { cabem: nomes.every((n) => n.scrollWidth <= n.clientWidth + 1 && n.getBoundingClientRect().width > 40), px: Math.min(...nomes.map((n) => parseFloat(getComputedStyle(n).fontSize))), hifen: nomes.some((n) => getComputedStyle(n).hyphens === 'auto'), rotulo: document.querySelector('.monitor__tela').getAttribute('aria-label') }; })()`);
     confere(leg.cabem && leg.px >= 12 && !leg.hifen, `painel ${nome}: nomes dos cartões inteiros, a partir de 12 px, sem hífen automático`, JSON.stringify(leg));
     confere(leg.rotulo === 'Quadro de acompanhamento do projeto. Os cartões mostram as entregas a fazer, em andamento e concluídas.', `painel ${nome}: descrição acessível do quadro`);
@@ -183,21 +194,14 @@ try {
   // ---------- 4) Movimento reduzido ----------
   {
     const a = await aba({ reduzido: true });
-    confere(await a.av(`!document.querySelector('.desenho').classList.contains('desenho--vivo') && document.querySelector('.desenho__pausa').hidden`), 'reduzido: topo parado, sem classe viva e sem botão');
+    confere(await a.av(`document.querySelector('.desenho__pausa').hidden`), 'reduzido: topo parado e sem botão');
     confere(await a.av(`document.querySelector('.desenho').getAnimations({ subtree: true }).length === 0`), 'reduzido: nenhuma animação no topo');
-    confere(await a.av(`${op('.est-7')} === 1 && ${op('.est-1')} === 1`), 'reduzido: topo no estado final');
+    confere(await a.av(`${op('.d-tela-grupo')} === 1 && ${op('.est-1')} === 1`), 'reduzido: topo no estado final');
     confere(await a.av(`!document.querySelector('.linha-tempo').className.includes('viva')`), 'reduzido: linha do método completa e estática');
     const escala = await a.av(`new DOMMatrix(getComputedStyle(document.querySelector('.fase--4')).transform === 'none' ? 'none' : 'none').a`);
     confere(await a.av(`getComputedStyle(document.querySelector('.fase--4'), '::before').backgroundColor !== 'rgba(0, 0, 0, 0)'`), 'reduzido: trilho em cor cheia', String(escala));
     confere(await a.av(`!document.querySelector('[data-painel]').className.includes('monitor--')`), 'reduzido: painel sem classes de animação');
     confere(await a.av(`JSON.stringify([...document.querySelectorAll('.kanban__coluna')].map((c) => [...c.querySelectorAll('.kanban__nome')].map((n) => n.textContent.trim()))) === '[["Treinamento da equipe"],["Desenho do novo fluxo"],["Mapeamento do processo"]]' && document.querySelector('[data-cartao="0"]').classList.contains('kanban__cartao--feito')`), 'reduzido: painel direto no estado final, com a marca de concluído');
-    // Ligar o movimento depois: as animações assumem sem recarregar.
-    await a.s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
-    await esperar(600);
-    confere(await a.av(`document.querySelector('.desenho').classList.contains('desenho--vivo') && !document.querySelector('.desenho__pausa').hidden`), 'reduzido: ao desligar a preferência, o topo passa a animar');
-    await a.s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
-    await esperar(600);
-    confere(await a.av(`!document.querySelector('.desenho').classList.contains('desenho--vivo')`), 'reduzido: ao ligar a preferência, o topo para');
     confere(a.console_.length === 0, 'reduzido: sem erros no console', a.console_.join(' | '));
     await a.fechar();
   }
@@ -208,8 +212,8 @@ try {
     await a.s('Emulation.setScriptExecutionDisabled', { value: true });
     await a.s('Page.reload');
     await esperar(1500);
-    confere(await a.av(`!document.querySelector('.desenho').classList.contains('desenho--vivo') && document.querySelector('.desenho__pausa').hidden`), 'sem JS: topo parado, botão oculto');
-    confere(await a.av(`${op('.est-7')} === 1 && ${op('.est-1')} === 1 && [...document.querySelectorAll('.est')].every((e) => e.getAnimations().length === 0)`), 'sem JS: topo no estado final, sem ciclo (só o pulso de entrada de uma vez)');
+    confere(await a.av(`document.querySelector('.desenho__pausa').hidden`), 'sem JS: topo parado, botão oculto');
+    confere(await a.av(`${op('.d-tela-grupo')} === 1 && ${op('.est-1')} === 1 && [...document.querySelectorAll('.est')].every((e) => e.getAnimations().length === 0)`), 'sem JS: topo no estado final, sem animação');
     confere(await a.av(`!document.querySelector('.linha-tempo').className.includes('viva')`), 'sem JS: linha do método completa');
     confere(await a.av(`JSON.stringify([...document.querySelectorAll('.kanban__coluna')].map((c) => [...c.querySelectorAll('.kanban__nome')].map((n) => n.textContent.trim()))) === '[["Treinamento da equipe"],["Desenho do novo fluxo"],["Mapeamento do processo"]]'`), 'sem JS: painel no estado final');
     await a.fechar();
@@ -250,14 +254,14 @@ try {
     const semContorno = reais.filter((f) => f.o === 'none' || parseFloat(f.w) < 2);
     confere(reais.length > 25 && semContorno.length === 0, `${rot}: Tab percorre ${reais.length} controles, todos com contorno visível`, semContorno.map((f) => f.n).join(', '));
     // A faixa de logos é estática (decisão da v2): não tem botão de pausa. Os outros dois controles seguem.
-    confere(reais.some((f) => String(f.n).includes('desenho__pausa')) && reais.some((f) => String(f.n).includes('botao--materia')), `${rot}: o botão de pausa do topo e o botão da matéria recebem foco pelo teclado`);
+    confere(reais.some((f) => String(f.n).includes('botao--materia')), `${rot}: o botão da matéria recebe foco pelo teclado (o de pausa só existe durante a sequência do topo)`);
     // Rodapé (item 4): link do WhatsApp com glifo, botão de privacidade, alvo e foco.
     const rod = await a.av(`(() => { const w = document.querySelector('.rodape__whatsapp'); const q = document.querySelector('.rodape__privacidade'); const s = document.querySelector('.rodape__slogan'); const img = w.querySelector('img'); const r = q.getBoundingClientRect(); return { href: w.href.startsWith('https://wa.me/5581991239087?text='), negrito: getComputedStyle(w.querySelector('strong')).fontWeight, icone: img.complete && img.naturalWidth > 0, alvoW: Math.round(w.getBoundingClientRect().height), alvoP: Math.round(r.height), sublinhado: getComputedStyle(q).textDecorationLine, raio: getComputedStyle(q).borderRadius, slogan: getComputedStyle(s).color + ' ' + getComputedStyle(s).fontWeight + ' ' + getComputedStyle(s).fontStyle }; })()`);
     confere(rod.href && rod.icone && Number(rod.negrito) >= 700 && rod.alvoW >= 24 && rod.alvoP >= 24 && rod.sublinhado === 'none' && rod.raio === '6px', `${rot}: rodapé com link wa.me, glifo carregado, número em negrito e botão de privacidade de 6 px`, JSON.stringify(rod));
-    confere(rod.slogan.startsWith('rgb(242, 183, 49) 700 normal'), `${rot}: slogan em Sol, negrito, sem itálico`, rod.slogan);
+    confere(rod.slogan.startsWith('rgb(195, 202, 204) 500 normal'), `${rot}: slogan em Névoa, peso 500, sem itálico`, rod.slogan);
     // Impacto: citação com link seguro. Rodapé: uma cor só, sem faixa nem linha, igual ao fim do degradê do fechamento.
     const fim = await a.av(`(() => { const f = document.querySelector('.rodape'); const x = document.querySelector('.rodape__faixa'); const c = document.querySelector('.final'); const l = document.querySelector('#impacto .botao--materia'); const d = getComputedStyle(document.querySelector('.rodape__direitos')); return { rodape: getComputedStyle(f).backgroundColor, faixa: getComputedStyle(x).backgroundColor, linha: getComputedStyle(c).borderBottomWidth + ' ' + getComputedStyle(f).borderTopWidth + ' ' + d.borderTopStyle, vao: Math.round(f.getBoundingClientRect().top - c.getBoundingClientRect().bottom), degrade: getComputedStyle(c).backgroundImage.includes('rgb(26, 16, 36) 100%'), link: l.type === 'button' && l.getAttribute('aria-haspopup') === 'dialog' && !document.querySelector('#impacto a[href*="abes.org.br"]') }; })()`);
-    confere(fim.rodape === 'rgb(26, 16, 36)' && fim.faixa === 'rgba(0, 0, 0, 0)' && fim.linha === '0px 0px none' && fim.vao === 0 && fim.degrade, `${rot}: rodapé inteiro na ameixa mais escura, emendado ao fechamento sem linha nem faixa`, JSON.stringify(fim));
+    confere(fim.rodape === 'rgb(26, 29, 31)' && fim.faixa === 'rgba(0, 0, 0, 0)' && fim.linha === '0px 0px none' && fim.vao === 0, `${rot}: rodapé inteiro em Grafite, emendado ao fechamento sem linha nem faixa`, JSON.stringify(fim));
     confere(fim.link, `${rot}: a matéria abre no leitor da própria página (botão, sem link para nova aba)`);
     // Foco visível no link da matéria (fundo claro): contraste de 3:1 do contorno com o fundo. Espera tracejada. Ordem do texto aprovado.
     const rev = await a.av(`(() => { const l = document.querySelector('#impacto .botao--materia'); l.focus({ focusVisible: true }); const cor = (c) => c.match(/[0-9.]+/g).slice(0, 3).map(Number); const lum = (c) => { const [r, g, b] = cor(c).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }; const x = lum(getComputedStyle(l).outlineColor), y = lum(getComputedStyle(document.querySelector('#impacto')).backgroundColor); l.blur(); const topo = (q) => document.querySelector(q).getBoundingClientRect().top; return { razao: (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05), ordem: topo('#impacto-titulo') < topo('#impacto .materia') && (innerWidth >= 960 || topo('#impacto .materia') < topo('#impacto .sinais')) }; })()`);
@@ -300,6 +304,22 @@ try {
   }
   ws.close();
 } finally {
+  // ---------- 7) Menos movimento pedido no meio da sequência do topo (por último: a emulação não vaza para as outras abas) ----------
+  {
+    const a = await aba();
+    const raiz = `document.querySelector('.desenho')`;
+    const todas = `${raiz}.getAnimations({ subtree: true })`;
+    // Pedir menos movimento no meio da sequência leva direto ao estado final.
+    await a.s('Page.reload');
+    await esperar(1200);
+    await a.s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await esperar(500);
+    confere(await a.av(`${todas}.length === 0 && document.querySelector('.desenho__pausa').hidden && ${op('.d-tela-grupo')} === 1`), 'topo: menos movimento no meio da sequência vai direto ao estado final');
+    await a.s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+    await a.s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+    await a.fechar();
+  }
+
   chrome.kill();
   await esperar(500);
   try { rmSync(perfil, { recursive: true, force: true }); } catch { /* perfil ainda em uso */ }

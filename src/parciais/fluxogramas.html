@@ -6,6 +6,7 @@
           <h2 id="fluxogramas-titulo">{{t.fluxogramas.titulo}}</h2>
           <p>{{t.fluxogramas.introducao}}</p>
         </div>
+        {{> desenho-fluxo}}
         <ol class="bpmn-passos">
           {{#cada t.fluxogramas.passos}}<li class="bpmn-passo" value="{{@numero}}">
             <h3 class="bpmn-passo__titulo"><span class="bpmn-passo__num">{{@numero}}.</span> {{titulo}}</h3>

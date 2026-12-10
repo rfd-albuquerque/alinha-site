@@ -322,7 +322,7 @@ export function gerarSite({ raiz = RAIZ, config, textos } = {}) {
   textos ??= JSON.parse(ler('src/textos.json'));
 
   const versoes = {};
-  for (const arq of ['css/marca.css', 'css/estilo.css', 'js/formulario.js', 'js/faixa.js', 'js/desenho-topo.js', 'js/linha-tempo.js', 'js/painel.js', 'js/leitor.js', 'js/barra-fixa.js']) {
+  for (const arq of ['css/marca.css', 'css/estilo.css', 'js/formulario.js', 'js/faixa.js', 'js/desenho-topo.js', 'js/fluxo.js', 'js/linha-tempo.js', 'js/painel.js', 'js/leitor.js', 'js/barra-fixa.js']) {
     const nome = arq.split('/')[1].replace(/\.\w+$/, '');
     versoes[nome] = existsSync(join(raiz, arq)) ? hashCurto(ler(arq)) : '0';
   }

@@ -9,6 +9,13 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const css = readFileSync(join(RAIZ, 'css/marca.css'), 'utf8');
 const cores = Object.fromEntries([...css.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => [m[1], m[2]]));
 
+// Apelidos: --cor-marca: var(--botao) etc. resolvem para o hex do papel apontado (identidade 2.0).
+for (let volta = 0; volta < 4; volta++) {
+  for (const m of css.matchAll(/--([\w-]+):\s*var\(--([\w-]+)\)\s*;/g)) {
+    if (cores[m[2]] && !cores[m[1]]) cores[m[1]] = cores[m[2]];
+  }
+}
+
 const canal = (x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
 const luminancia = (hex) => {
   const [r, g, b] = [1, 3, 5].map((i) => canal(parseInt(hex.slice(i, i + 2), 16) / 255));
@@ -131,28 +138,7 @@ if (cores['cor-sol'] && cores['cor-escuro-claro']) {
   cores.brilho = '#' + [1, 3, 5].map((i) => Math.round(0.1 * parseInt(cores['cor-sol'].slice(i, i + 2), 16) + 0.9 * parseInt(cores['cor-escuro-claro'].slice(i, i + 2), 16)).toString(16).padStart(2, '0')).join('');
 }
 
-// Fundos BPMN (missão 06): pior caso é o traço (cor plena na opacidade de marca.css) sob o texto.
-const num = Object.fromEntries([...css.matchAll(/--(bpmn-[\w-]+):\s*([\d.]+)\s*;/g)].map((m) => [m[1], Number(m[2])]));
 const mistura = (frente, fundo, a) => '#' + [1, 3, 5].map((i) => Math.round(a * parseInt(frente.slice(i, i + 2), 16) + (1 - a) * parseInt(fundo.slice(i, i + 2), 16)).toString(16).padStart(2, '0')).join('');
-if (num['bpmn-claro'] !== undefined) {
-  cores['bpmn-claro-estrutura'] = mistura(cores['cor-marca'], cores['cor-fundo'], num['bpmn-claro']);
-  cores['bpmn-claro-caminho'] = mistura(cores['cor-destaque'], cores['cor-fundo'], num['bpmn-claro-caminho']);
-  cores['bpmn-escuro-estrutura'] = mistura(cores['cor-sobre-escuro'], cores['cor-escuro-claro'], num['bpmn-escuro']);
-  cores['bpmn-escuro-caminho'] = mistura(cores['cor-sol'], cores['cor-escuro-claro'], num['bpmn-escuro-caminho']);
-  cores['bpmn-escuro-caminho-brilho'] = mistura(cores['cor-sol'], cores.brilho, num['bpmn-escuro-caminho']);
-  PARES.push(
-    ['cor-texto', 'bpmn-claro-estrutura', 'título sobre o traço do fundo BPMN claro', 4.5],
-    ['cor-texto-suave', 'bpmn-claro-estrutura', 'texto secundário sobre o traço do fundo BPMN claro', 4.5],
-    ['cor-texto', 'bpmn-claro-caminho', 'título sobre o caminho em ouro do fundo BPMN claro', 4.5],
-    ['cor-texto-suave', 'bpmn-claro-caminho', 'texto secundário sobre o caminho em ouro do fundo BPMN claro', 4.5],
-    ['cor-sobre-escuro', 'bpmn-escuro-estrutura', 'texto sobre o traço do fundo BPMN escuro', 4.5],
-    ['cor-sobre-escuro-suave', 'bpmn-escuro-estrutura', 'texto secundário sobre o traço do fundo BPMN escuro', 4.5],
-    ['cor-sobre-escuro', 'bpmn-escuro-caminho', 'texto sobre o caminho em Sol do fundo BPMN escuro', 4.5],
-    ['cor-sobre-escuro-suave', 'bpmn-escuro-caminho', 'texto secundário sobre o caminho em Sol do fundo BPMN escuro', 4.5],
-    ['cor-sobre-escuro-suave', 'bpmn-escuro-caminho-brilho', 'texto secundário: caminho em Sol sob o brilho (pior caso)', 4.5],
-  );
-}
-
 // Missão 09: faixa do copyright (quase preto a 88% sobre o degradê do rodapé; pior caso no trecho mais claro).
 cores['faixa-rodape'] = mistura(cores['cor-escuro-fundo'], cores['cor-escuro-claro'], 0.88);
 PARES.push(
@@ -168,15 +154,9 @@ PARES.push(
 );
 
 // Revisão 11 (06/12/2026): abertura em branco, cartão e leitor da matéria, metodologia em texto e monitor do painel.
-if (num['bpmn-claro'] !== undefined) {
-  cores['bpmn-branco-estrutura'] = mistura(cores['cor-marca'], cores['cor-superficie'], num['bpmn-claro']);
-  cores['bpmn-branco-caminho'] = mistura(cores['cor-destaque'], cores['cor-superficie'], num['bpmn-claro-caminho']);
-}
 PARES.push(
   ['cor-texto', 'cor-superficie', 'revisão 11: título e texto da abertura em branco', 4.5],
   ['cor-destaque', 'cor-superficie', 'revisão 11: expressão em destaque do título da abertura', 4.5],
-  ['cor-texto', 'bpmn-branco-estrutura', 'revisão 11: texto da abertura sobre o traço do fundo BPMN (branco)', 4.5],
-  ['cor-texto-suave', 'bpmn-branco-caminho', 'revisão 11: texto secundário da abertura sobre o caminho em ouro (branco)', 4.5],
   ['cor-marca', 'cor-superficie', 'revisão 11: texto e contorno do botão Ler o resumo da matéria', 4.5],
   ['cor-marca-forte', 'cor-marca-suave', 'revisão 11: botão da matéria com o mouse em cima', 4.5],
   ['cor-foco', 'cor-superficie', 'revisão 11: contorno de foco sobre branco (cartão, leitor, formulário)', 3],
@@ -194,26 +174,7 @@ PARES.push(
   ['cor-marca', 'cor-superficie-suave', 'revisão 11: marca de conclusão sobre a coluna lilás', 3],
 );
 
-// Missão 09: o fundo BPMN é só textura. A linha do fundo precisa ser visivelmente mais fraca que qualquer borda
-// de componente: comparamos o contraste de cada traço com o fundo da seção ao da borda mais fraca da página ali.
-const MAIS_FRACO = [
-  ['bpmn-claro-estrutura', 'cor-fundo', 'cor-linha', 'traço do fundo claro x borda de cartões e divisórias'],
-  ['bpmn-claro-caminho', 'cor-fundo', 'cor-linha', 'caminho em ouro do fundo claro x borda de cartões'],
-  ['bpmn-escuro-traco', 'cor-escuro', 'linha-escura', 'traço do fundo escuro x contorno dos pilares (névoa a 15%)'],
-  ['bpmn-escuro-caminho-traco', 'cor-escuro', 'linha-escura', 'caminho em Sol do fundo escuro x contorno dos pilares'],
-];
-cores['bpmn-escuro-traco'] = mistura(cores['cor-sobre-escuro'], cores['cor-escuro'], num['bpmn-escuro']);
-cores['bpmn-escuro-caminho-traco'] = mistura(cores['cor-sol'], cores['cor-escuro'], num['bpmn-escuro-caminho']);
-cores['linha-escura'] = mistura(cores['cor-sobre-marca'], cores['cor-escuro'], 0.15);
-let falhasFraco = 0;
-for (const [traco, fundo, borda, uso] of MAIS_FRACO) {
-  const rt = razao(cores[traco], cores[fundo]);
-  const rb = razao(cores[borda], cores[fundo]);
-  const ok = rt < rb;
-  if (!ok) falhasFraco++;
-  console.log(`${ok ? 'OK   ' : 'FALHA'}  ${rt.toFixed(2)}:1 < ${rb.toFixed(2)}:1  mais fraco que a borda: ${uso}`);
-}
-let falhas = falhasFraco;
+let falhas = 0;
 for (const [frente, fundo, uso, minimo] of PARES) {
   if (!cores[frente] || !cores[fundo]) {
     console.log(`FALTA  variável --${!cores[frente] ? frente : fundo} em marca.css`);

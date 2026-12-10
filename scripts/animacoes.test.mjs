@@ -43,7 +43,7 @@ test('nenhum js novo usa listener de rolagem, innerHTML nem estilo inline por at
   }
 });
 
-test('topo em ciclo: botão de controle, pausa por tela, aba e teclado, estado final sem JavaScript', () => {
+test('topo: sequência única com botão de controle, pausa por tela, aba e teclado, estado final no HTML', () => {
   const h = html();
   const botao = h.match(/<button[^>]*class="desenho__pausa"[^>]*>[^<]*<\/button>/)[0];
   assert.match(botao, /type="button"/);
@@ -55,17 +55,14 @@ test('topo em ciclo: botão de controle, pausa por tela, aba e teclado, estado f
   assert.match(js, /IntersectionObserver/);
   assert.match(js, /visibilitychange/);
   assert.match(js, /document\.hidden/);
+  assert.match(js, /\.animate\(/, 'Web Animations API');
+  assert.doesNotMatch(js, /iterations|Infinity|requestAnimationFrame|setInterval/, 'sem laço nem relógio próprio');
+  // O HTML traz o estado final: folha, fluxo de cinco etapas, seta, tela e os quatro cartões.
+  for (const cls of ['d-folha', 'd-camera', 'est-1', 'est-5', 'est-6', 'd-ficha', 'd-tela-grupo', 'k-t', 'k-f', 'k-d', 'k-c', 'd-check-grupo']) assert.match(h, new RegExp(`class="[^"]*\\b${cls}\\b`), cls);
   const c = css();
-  const movimento = blocoMedia(c, '@media (prefers-reduced-motion: no-preference)');
-  // O ciclo só existe com a classe posta pelo JS e fora do modo de menos movimento.
-  assert.match(c, /\.desenho--vivo/);
-  assert.match(c, /@keyframes ciclo-/);
-  assert.match(c, /animation-play-state:\s*paused/);
-  assert.match(c, /--ciclo:\s*12s/);
-  assert.doesNotMatch(movimento, /^\s*\.est-1 \{/m);
-  // Sem a classe, o desenho aparece no estado final: nada oculto por padrão.
-  const semVivo = c.replace(/\.desenho--vivo[^{]*\{[^}]*\}/g, '');
-  assert.doesNotMatch(semVivo, /\.est-\d[^{]*\{[^}]*opacity:\s*0/);
+  // Nenhum estado inicial escondido no CSS: tudo que some no começo é posto pelas animações do JS.
+  assert.doesNotMatch(c, /\.est[-\w]*[^{]*\{[^}]*opacity:\s*0/);
+  assert.doesNotMatch(c, /@keyframes ciclo-|--ciclo|desenho--vivo|desenho--pausado/);
   assert.match(h, /<title id="desenho-topo-titulo">Do papel ao sistema: anotações de trabalho se transformam em um fluxo organizado e, em seguida, na interface de um sistema\.<\/title>/);
 });
 
@@ -105,10 +102,14 @@ test('painel do projeto: estado final no HTML, uma passagem curta ao entrar na t
   assert.match(js, /prefers-reduced-motion/);
   assert.match(js, /\.animate\(/, 'FLIP com Web Animations');
   assert.match(js, /estadoFinal\(\)/);
-  // Tempo total da passagem: atrasos e durações somados ficam abaixo de 5 s (WCAG 2.2.2, sem botão de pausa).
-  const ms = [...js.matchAll(/depois\((\d+)|mover\([^,]+,[^,]+, (\d+)/g)].map((m) => Number(m[1] || m[2]));
-  const total = ms.reduce((a, b) => a + b, 0);
-  assert.ok(ms.length >= 4 && total < 5000, `passagem de ${total} ms`);
+  // Laço calmo: a passagem (cursor e cartões) dura menos de 5 s, depois há repouso longo e o botão de pausa (WCAG 2.2.2).
+  const repouso = Number(js.match(/var REPOUSO = (\d+)/)[1]);
+  assert.ok(repouso >= 4000, `repouso de ${repouso} ms`);
+  assert.match(js, /desenho__pausa/);
+  assert.match(js, /function interromper/);
+  const ms = [...js.matchAll(/levar\([^,]+,[^,]+, (\d+)|depois\((\d+),/g)].map((m) => Number(m[1] || m[2])).filter((n) => n < 1000);
+  const passagem = ms.reduce((a, b) => a + b, 0);
+  assert.ok(ms.length >= 3 && passagem + 2 * 770 < 5000, `passagem de ${passagem} ms`);
   // Nada fica oculto sem JavaScript; a altura das listas é reservada (dois cartões).
   const c = css();
   assert.doesNotMatch(c, /\.monitor--armado[^{]*\{[^}]*(opacity:\s*0|visibility:\s*hidden)/);
@@ -141,48 +142,46 @@ test('topo sem linha de apoio e sem legenda visível no desenho; rodapé com slo
   assert.doesNotMatch(css(), /topo__legenda/);
   const rodape = h.match(/<footer[\s\S]*<\/footer>/)[0];
   assert.match(rodape, /<p class="rodape__slogan">Do papel ao sistema<\/p>/);
-  assert.match(rodape, /<a class="rodape__whatsapp" href="https:\/\/wa\.me\/5581991239087\?text=[^"]+" data-origem="rodape" aria-label="WhatsApp: \(81\) 99123-9087"><img class="rodape__whatsapp-icone" src="\/img\/whatsapp\.svg" alt="" width="20" height="20"[^>]*><span>WhatsApp<\/span> <strong>\(81\) 99123-9087<\/strong><\/a>/);
+  assert.match(rodape, /<a class="rodape__whatsapp" href="https:\/\/wa\.me\/5581991239087\?text=[^"]+" data-origem="rodape" aria-label="WhatsApp: \(81\) 99123-9087"><img class="rodape__whatsapp-icone" src="\/img\/whatsapp\.svg" alt="" width="20" height="20"[^>]*><strong>\(81\) 99123-9087<\/strong><\/a>/);
   assert.match(rodape, /<a class="rodape__privacidade" href="\/privacidade">Aviso de privacidade<\/a>/);
   const svg = ler('img/whatsapp.svg');
   assert.match(svg, /viewBox="0 0 720 720"/);
   assert.equal((svg.match(/<path /g) || []).length, 2, 'glifo oficial: dois caminhos, sem redesenho');
   assert.doesNotMatch(svg, /<script|onload|xlink:href|<image/i);
   assert.doesNotMatch(css(), /rodape__slogan[^}]*font-style/, 'sem itálico no slogan');
-  assert.match(css(), /\.rodape__marca \.rodape__slogan \{[^}]*color: var\(--cor-sol\)[^}]*font-weight: 700/);
+  assert.match(css(), /\.rodape__marca \.rodape__slogan \{[^}]*color: var\(--cor-sobre-escuro-suave\)[^}]*font-weight: 500/);
 });
 
-test('fundos BPMN só textura: fluxo denso e aberto, sem moldura, com furos atrás de texto, ilustração, botões e logos', () => {
+test('sem fundos decorativos: nenhuma máscara, furo nem arquivo de fundo BPMN (10/12/2026, visual premium)', () => {
   const c = css();
-  // Topo: três furos (ilustração, botão de pausa, coluna de texto); pilares, rodapé e páginas de texto também têm furos.
-  for (const sel of ['.topo__desenho', '.rodape', '.texto-legal', '.secao--escura']) assert.match(c, new RegExp(`${sel.replace('.', '\.')} \{[^}]*--furo-1:`), `${sel}: furo em degradê`);
-  assert.match(c, /\.topo__desenho \{[^}]*--furo-2:[^}]*--furo-3:/, 'topo: furo do botão e da coluna de texto');
-  assert.match(c, /mask-composite: intersect, intersect, intersect/);
-  assert.doesNotMatch(c, /\.topo::before|\.topo::after|fundo-bpmn|padrao-bpmn/);
+  assert.doesNotMatch(c, /mask-composite|--furo-|--fluxo-|--bpmn-|fundo-fluxo/);
   assert.doesNotMatch(c, /#[0-9a-fA-F]{3,8}\b/, 'cor fora de marca.css');
-  const arquivos = ['fundo-fluxo', 'fundo-fluxo-movel', 'fundo-fluxo-esq', 'fundo-fluxo-esq-movel'];
-  for (const arq of [...arquivos, ...arquivos.map((a) => a.replace(/(-movel)?$/, '-caminho$1'))]) {
-    const svg = ler(`img/marca/${arq}.svg`);
-    for (const [, w] of svg.matchAll(/<rect [^>]*width="(\d+)"/g)) assert.ok(Number(w) < 300, `${arq}: retângulo de ${w} parece moldura de pool`);
-  }
-  // Escala: o desenho largo tem 3200 de largura na mesma caixa que antes tinha 2000 (elementos a 62,5%); traço fino.
-  const largo = ler('img/marca/fundo-fluxo.svg');
-  assert.match(largo, /viewBox="0 0 3200 1600"/);
-  assert.match(largo, /stroke-width="2\.6"/);
-  assert.match(largo, /M0 260L3200 260/, 'raias cruzam de ponta a ponta');
-  assert.ok((largo.match(/<rect /g) || []).length >= 60, 'processo extenso: muitas atividades');
-  assert.ok((largo.match(/<circle /g) || []).length >= 30, 'muitos eventos e gateways inclusivos');
-  assert.match(ler('img/marca/fundo-fluxo-movel.svg'), /viewBox="0 0 1300 2275"/);
+  assert.equal(existsSync(join(RAIZ, 'img/marca/fundo-fluxo.svg')), false);
+  assert.equal(existsSync(join(RAIZ, 'scripts/gerar-fundos.mjs')), false);
 });
 
-
-test('método sem losangos; metodologia BPMN só em texto (sem desenhos, nota nem botão de repetição); fechamento sem o número repetido', () => {
+test('método sem losangos; metodologia BPMN com desenho decorativo, sem nota nem botão de repetição; fechamento sem o número repetido', () => {
   const h = html();
   assert.doesNotMatch(h, /fase__marca/);
   assert.doesNotMatch(css(), /fase__marca/);
-  assert.doesNotMatch(h, /exemplo__nota|exemplo__repetir|exemplo__painel|class="fluxo |class="quadro|Rever as entregas|admissão de um colaborador/);
-  assert.doesNotMatch(css(), /exemplo__repetir|exemplo--armado|\.f-tarefa|\.quadro/);
+  assert.doesNotMatch(h, /exemplo__nota|exemplo__repetir|exemplo__painel|class="quadro|Rever as entregas|admissão de um colaborador/);
+  assert.doesNotMatch(css(), /exemplo__repetir|exemplo--armado|\.quadro/);
   assert.ok(!existsSync(join(RAIZ, 'js/exemplo.js')), 'js/exemplo.js removido');
   const fechamento = h.match(/<section id="contato"[\s\S]*?<\/section>/)[0];
   assert.doesNotMatch(fechamento, /final__numero|99123-9087/);
   assert.match(h, /99123-9087/);
+});
+
+test('fluxo com raias: desenho decorativo em laço calmo, com botão de pausa, pausa fora da tela e estado final no HTML', () => {
+  const js = ler('js/fluxo.js');
+  assert.match(js, /IntersectionObserver/);
+  assert.match(js, /visibilitychange/);
+  assert.match(js, /prefers-reduced-motion/);
+  assert.match(js, /\.animate\(/);
+  assert.match(js, /REPOUSO = (4|5|6)\d{3}/, 'repouso de alguns segundos antes de recomeçar');
+  assert.doesNotMatch(js, /Infinity|requestAnimationFrame|setInterval/);
+  const h = html();
+  const fig = h.match(/<figure class="fluxo" data-fluxo>[\s\S]*?<\/figure>/)[0];
+  assert.match(fig, /<button[^>]*class="desenho__pausa"[^>]*\shidden/);
+  for (const cls of ['f-quadro', 'f-raia', 'f-passo--1', 'f-passo--8', 'f-ficha', 'f-decisao']) assert.match(fig, new RegExp(`class="[^"]*\\b${cls}\\b`), cls);
 });

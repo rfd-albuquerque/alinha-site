@@ -1,0 +1,21 @@
+<figure class="fluxo" data-fluxo>
+          {{! Desenho decorativo de um fluxo com raias (sem texto, sem tipo de processo específico). O HTML traz o estado final; js/fluxo.js
+              desenha o quadro, as raias e o fluxo aos poucos quando a figura entra na tela (uma vez, uns 4 s). }}
+          <svg class="fluxo__svg" viewBox="0 0 800 300" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <rect class="f-quadro" pathLength="1" x="10" y="10" width="780" height="280" rx="12"/>
+            <path class="f-raia" pathLength="1" d="M10 103H790"/>
+            <path class="f-raia" pathLength="1" d="M10 197H790"/>
+            <path class="f-raia f-raia--cabeca" pathLength="1" d="M52 10V290"/>
+            <g class="f-nome"><rect x="23" y="48" width="16" height="18" rx="4"/><rect x="23" y="141" width="16" height="18" rx="4"/><rect x="23" y="234" width="16" height="18" rx="4"/></g>
+            <g class="f-passo f-passo--1"><circle class="f-evento" cx="96" cy="57" r="11"/></g>
+            <g class="f-passo f-passo--2"><path class="f-lig" pathLength="1" d="M107 57H134"/><path class="f-ponta" d="M133 52.500 141 57 133 61.500z"/><rect class="f-tarefa" x="140" y="37" width="90" height="40" rx="9"/><path class="f-linha" d="M156 52h44M156 62h28"/></g>
+            <g class="f-passo f-passo--3"><path class="f-lig" pathLength="1" d="M230 57H274"/><path class="f-ponta" d="M273 52.500 281 57 273 61.500z"/><path class="f-decisao" d="M300 33 324 57 300 81 276 57z"/></g>
+            <g class="f-passo f-passo--4"><path class="f-lig" pathLength="1" d="M324 57H360"/><path class="f-ponta" d="M359 52.500 367 57 359 61.500z"/><rect class="f-tarefa" x="360" y="37" width="90" height="40" rx="9"/><path class="f-linha" d="M376 52h44M376 62h30"/></g>
+            <g class="f-passo f-passo--5"><path class="f-lig" pathLength="1" d="M300 81V150H322"/><path class="f-ponta" d="M321 145.500 329 150 321 154.500z"/><rect class="f-tarefa" x="330" y="130" width="90" height="40" rx="9"/><path class="f-linha" d="M346 145h38M346 155h46"/></g>
+            <g class="f-passo f-passo--6"><path class="f-lig" pathLength="1" d="M450 57H487V150H512"/><path class="f-lig" pathLength="1" d="M420 150H512"/><path class="f-ponta" d="M511 145.500 519 150 511 154.500z"/><rect class="f-tarefa" x="520" y="130" width="90" height="40" rx="9"/><path class="f-linha" d="M536 145h50M536 155h26"/></g>
+            <g class="f-passo f-passo--7"><path class="f-lig" pathLength="1" d="M565 170V243H592"/><path class="f-ponta" d="M591 238.500 599 243 591 247.500z"/><rect class="f-tarefa" x="600" y="223" width="90" height="40" rx="9"/><path class="f-linha" d="M616 238h40M616 248h32"/></g>
+            <g class="f-passo f-passo--8"><path class="f-lig" pathLength="1" d="M690 243H724"/><path class="f-ponta" d="M723 238.500 731 243 723 247.500z"/><circle class="f-evento f-evento--fim" cx="745" cy="243" r="12"/></g>
+            <circle class="f-ficha" cx="96" cy="57" r="5.500"/>
+          </svg>
+          <button type="button" class="desenho__pausa" data-pausar="{{t.topo.animacao_pausar}}" data-continuar="{{t.topo.animacao_retomar}}" hidden>{{t.topo.animacao_pausar}}</button>
+        </figure>

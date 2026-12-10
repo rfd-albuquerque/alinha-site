@@ -142,7 +142,7 @@ test('faixa de logos: repetições cobrem telas de 2560 px e a animação vai de
   const reduzido = css.match(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n\}/)[1];
   assert.match(reduzido, /\.logos__trilho[^{]*\{[^}]*animation: none/);
   assert.match(reduzido, /\.logos__copias[^{]*\{[^}]*display: none/);
-  assert.doesNotMatch(css, /filter:/, 'logos não podem receber filtro');
+  assert.doesNotMatch(css, /(?<!backdrop-)filter:/, 'logos não podem receber filtro');
 });
 
 test('configuração dos logos: medidas obrigatórias', () => {
@@ -187,7 +187,11 @@ test('metodologia BPMN: só texto, AS IS antes de TO BE, depois a leitura do mod
   const ordem = ['Fluxograma do processo atual (AS IS)', 'Fluxograma aprovado para implantação (TO BE)', 'Como ler um modelo de fluxo BPMN', 'data-origem="fluxogramas"'].map((t) => secao.indexOf(t));
   assert.deepEqual([...ordem].sort((a, b) => a - b), ordem, 'sequência AS IS -> TO BE -> leitura -> chamada');
   assert.ok(ordem.every((i) => i > 0));
-  assert.doesNotMatch(secao, /<svg class="fluxo|<table|<figure|etiqueta|exemplo__repetir|Os fluxogramas que ficam|Exemplo ilustrativo/);
+  // Desde 10/12/2026 (pedido do Rafael) a seção tem um desenho decorativo do fluxo com raias: sem texto, sem tipo de processo, escondido da leitura de tela.
+  const fig = secao.match(/<figure class="fluxo" data-fluxo>[\s\S]*?<\/figure>/)[0];
+  assert.match(fig, /aria-hidden="true"/);
+  assert.doesNotMatch(fig, /<text|<title|aria-label/);
+  assert.doesNotMatch(secao, /<table|etiqueta|exemplo__repetir|Os fluxogramas que ficam|Exemplo ilustrativo/);
   assert.doesNotMatch(secao.replace(/<div class="chamada">[\s\S]*?<\/div>/, ''), /Rafael/);
 });
 
@@ -339,9 +343,9 @@ test('o nome completo vem no título, no og:site_name, no rodapé e no JSON-LD; 
   assert.doesNotMatch(saida['404.html'], /<footer[\s\S]*Rafael[\s\S]*<\/footer>/);
 });
 
-test('theme-color igual à cor do cabeçalho (ameixa, início do degradê) em marca.css', () => {
-  const ameixa = readFileSync(join(RAIZ, 'css/marca.css'), 'utf8').match(/--cor-marca:\s*(#[0-9a-f]{6})/i)[1];
-  assert.ok(gerar()['index.html'].includes(`<meta name="theme-color" content="${ameixa}">`));
+test('theme-color igual à cor do cabeçalho (Grafite, --cor-escuro) em marca.css', () => {
+  const grafite = readFileSync(join(RAIZ, 'css/marca.css'), 'utf8').match(/--cor-escuro:\s*(#[0-9a-f]{6})/i)[1];
+  assert.ok(gerar()['index.html'].toLowerCase().includes(`<meta name="theme-color" content="${grafite}">`));
 });
 
 test('título do topo: texto revisado, uma expressão em destaque, sem texto gerado por CSS', () => {
@@ -360,13 +364,13 @@ test('marcarDestaques: cada destaque precisa aparecer exatamente uma vez no tít
   assert.equal(marcarDestaques('A & B', []), 'A &amp; B');
 });
 
-test('cabeçalho escuro: degradê horizontal ameixa -> roxo médio, logo para fundo escuro, links claros e foco em Sol', () => {
+test('cabeçalho escuro: Grafite liso, logo para fundo escuro, links claros e foco em Sol', () => {
   const html = gerar()['index.html'];
   const cab = html.match(/<header class="cabecalho">[\s\S]*?<\/header>/)[0];
-  assert.match(cab, /\/img\/marca\/alinha-horizontal-escuro\.svg/);
-  assert.doesNotMatch(cab, /alinha-horizontal-claro/);
+  assert.match(cab, /\/img\/marca\/assinatura-horizontal-cor-escuro\.svg/);
+  assert.doesNotMatch(cab, /alinha-horizontal-(claro|escuro)/);
   const css = readFileSync(join(RAIZ, 'css/estilo.css'), 'utf8');
-  assert.match(css, /\.cabecalho \{[^}]*linear-gradient\(90deg, var\(--cor-marca\) 0%, var\(--cor-roxo-medio\) 100%\)/);
+  assert.match(css, /\.cabecalho \{[^}]*background: var\(--cor-escuro\);/);
   assert.match(css, /\.cabecalho :focus-visible \{ outline-color: var\(--cor-sol\); \}/);
   assert.match(css, /\.menu__lista a \{[^}]*color: var\(--cor-sobre-escuro\)/);
   assert.match(css, /\.menu__lista \.menu__contato:hover \{ background: var\(--cor-sobre-escuro\); color: var\(--cor-marca\)/);
@@ -398,7 +402,7 @@ test('tema claro permanente: meta only light antes dos estilos, color-scheme no 
   assert.match(css, /html \{ background-color: var\(--cor-superficie\); color: var\(--cor-texto\);/);
   assert.match(css, /body \{[^}]*background: var\(--cor-superficie\);/);
   assert.match(css, /main \{ background-color: var\(--cor-superficie\); color: var\(--cor-texto\); \}/);
-  assert.match(readFileSync(join(RAIZ, 'css/marca.css'), 'utf8'), /--cor-superficie: #ffffff;/);
+  assert.match(readFileSync(join(RAIZ, 'css/marca.css'), 'utf8'), /--superficie: #ffffff;/);
   assert.match(css, /\.campo input, \.campo textarea \{[^}]*background: var\(--cor-superficie\)/);
   const js = ['formulario', 'faixa', 'desenho-topo', 'linha-tempo', 'painel', 'leitor', 'barra-fixa'].map((n) => readFileSync(join(RAIZ, `js/${n}.js`), 'utf8')).join('\n');
   const tudo = css + js + Object.values(saida).join('\n');

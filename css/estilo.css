@@ -20,7 +20,7 @@ a, button, summary, label, input, textarea { touch-action: manipulation; -webkit
 img, svg { display: block; max-width: 100%; }
 h1, h2, h3, h4 { margin: 0; line-height: 1.15; text-wrap: balance; }
 h1, h2, h3, h4 { min-width: 0; }
-h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 700; letter-spacing: -0.02em; }
+h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 500; letter-spacing: -0.02em; }
 h1 { font-size: clamp(1.9rem, 1.25rem + 2.9vw, 3.15rem); }
 h2 { font-size: clamp(1.55rem, 1.2rem + 1.55vw, 2.3rem); }
 p { margin: 0 0 1rem; max-width: 65ch; text-wrap: pretty; }
@@ -42,8 +42,8 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   background: var(--cor-marca); color: var(--cor-sobre-marca); font-weight: 700;
 }
 .pular:hover, .pular:focus { color: var(--cor-sobre-marca); }
-/* O cabeçalho agora é escuro: o link de pular ganha fundo Sol com texto ameixa (8,5:1) ao receber o foco. */
-.pular:focus { top: 1rem; background: var(--cor-sol); color: var(--cor-marca); outline: 3px solid var(--cor-sobre-marca); outline-offset: 2px; }
+/* O cabeçalho agora é escuro: o link de pular ganha fundo Sol com texto Grafite (8,5:1) ao receber o foco. */
+.pular:focus { top: 1rem; background: var(--cor-sol); color: var(--cor-escuro); outline: 3px solid var(--cor-sobre-marca); outline-offset: 2px; }
 
 /* ---------- Botões ---------- */
 .acoes { margin: 2rem 0 0; }
@@ -63,8 +63,8 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 @media (max-width: 30rem) { .botao { gap: 0.5rem; padding-inline: 0.9rem; font-size: 0.97rem; } .botao--grande { font-size: 1rem; } }
 .botao--largo { width: 100%; }
 .botao__icone { width: 1.3rem; height: 1.3rem; flex: none; }
-.botao--primario { --detalhe: var(--cor-sol); }
-/* Ícones: um único detalhe colorido, só sobre ameixa. */
+.botao--primario { --detalhe: var(--cor-sobre-escuro-suave); }
+/* Ícones: um único detalhe colorido, só sobre Grafite. */
 .i-detalhe { stroke: var(--detalhe, currentColor); }
 
 /* Barra de destaque do guia: retângulo reto entre o título ou subtítulo e o restante. */
@@ -74,22 +74,28 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 }
 
 /* ---------- Cabeçalho ---------- */
-/* Cabeçalho escuro (02/12/2026): degradê horizontal ameixa -> roxo médio, texto claro. Fica opaco ao rolar por cima de qualquer seção. */
+/* Cabeçalho escuro (02/12/2026): degradê horizontal Grafite -> roxo médio, texto claro. Fica opaco ao rolar por cima de qualquer seção. */
 .cabecalho {
   position: sticky; top: 0; z-index: 10;
-  background: linear-gradient(90deg, var(--cor-marca) 0%, var(--cor-roxo-medio) 100%);
+  background: var(--cor-escuro);
   border-bottom: 1px solid var(--cor-linha-escura);
   color: var(--cor-sobre-escuro);
 }
+/* Material (apple-design §12): Grafite translúcido com o conteúdo passando por baixo. Pior caso sobre branco: Papel 8,5:1 e Névoa 5,9:1.
+   Sem suporte ou com "reduzir transparência": Grafite liso. */
+@supports (backdrop-filter: blur(1px)) {
+  .cabecalho { background: color-mix(in srgb, var(--cor-escuro) 86%, transparent); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
+}
+@media (prefers-reduced-transparency: reduce) { .cabecalho { background: var(--cor-escuro); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .cabecalho :focus-visible { outline-color: var(--cor-sol); }
 /* Área de proteção do logo: a altura do losango (20 px). No celular, a folga vertical é menor. */
 .cabecalho__linha { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; min-height: 4.75rem; }
 .marca { display: inline-flex; flex: none; align-items: center; min-height: 2.75rem; }
-/* Tamanho mínimo do guia: logo horizontal com 52 px de altura (180 px de largura). */
-.marca__logo { height: max(3.25rem, 52px); width: auto; max-width: none; }
+/* Tamanho mínimo do manual: assinatura horizontal com 49 px de altura. */
+.marca__logo { height: 3.1rem; width: auto; max-width: none; }  /* mínimo do manual: 49 px de altura */
 .menu__lista { display: flex; align-items: center; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
 .menu__lista a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.75rem; color: var(--cor-sobre-escuro); font-weight: 550; text-decoration: none; }
-.menu__lista a:hover { color: var(--cor-sol); text-decoration: underline; text-decoration-color: var(--cor-sol); }
+.menu__lista a:hover { color: var(--cor-sobre-escuro); text-decoration: underline; text-decoration-color: var(--cor-sol); text-underline-offset: 0.4em; }
 .menu__item { display: none; }
 .menu__lista .menu__contato {
   margin-left: 0.5rem; padding-inline: 1rem; border: 1.5px solid var(--cor-sobre-escuro); border-radius: var(--raio-botao);
@@ -117,42 +123,54 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .topo h1 .destaque { color: var(--cor-destaque); }
 .topo__sub { margin-top: 1.5rem; color: var(--cor-texto-suave); font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); }
 .topo__desenho { width: 100%; max-width: 36rem; margin-inline: auto; }
-/* Palco do desenho: superfície suave com sombra curta tingida de ameixa; o papel e a tela (brancos) ganham destaque. */
-.topo__desenho .desenho {
-  padding: clamp(0.75rem, 3.5vw, 1.5rem); border-radius: var(--raio-destaque); background: var(--cor-superficie-suave);
-  box-shadow: 0 1px 2px var(--sombra-fina), 0 22px 44px -22px var(--sombra-funda);
-}
+/* O desenho fica solto no fundo da página, sem quadro nem sombra; sem a margem interna do antigo palco, ele ocupa a largura toda. */
+.topo__desenho .desenho { display: block; width: 100%; height: auto; }
 @media (min-width: 60rem) {
   .topo { display: grid; align-content: center; min-height: min(calc(100svh - 5.75rem), 56rem); }
   .topo__grade { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 4rem; }
 }
 
-/* Desenho do topo: do papel ao sistema. Traços em lavanda-cinza para ganhar contraste;
-   o único Sol é o check da linha ativa da tela (Sol só sobre ameixa). */
-.d-papel { fill: var(--cor-superficie); stroke: var(--cor-borda-campo); stroke-width: 2; }
-.d-rabisco { fill: none; stroke: var(--cor-sobre-escuro-suave); stroke-width: 6; }
-.d-alfinete { fill: var(--cor-destaque); }
-.d-ligacao { fill: none; stroke: var(--cor-texto); stroke-width: 2; }
-.d-seta { fill: var(--cor-texto); }
-.d-evento { fill: var(--cor-superficie); stroke: var(--cor-marca); stroke-width: 2.5; }
-.d-evento--fim { stroke-width: 5; }
-.d-tarefa { fill: var(--cor-superficie); stroke: var(--cor-marca); stroke-width: 2.5; }
-.d-tarefa-linha { fill: none; stroke: var(--cor-sobre-escuro-suave); stroke-width: 5; }
-.d-decisao { fill: var(--cor-marca-suave); stroke: var(--cor-marca); stroke-width: 2.5; }
-.d-pulso { fill: none; stroke: var(--cor-destaque); stroke-width: 4; stroke-dasharray: 18 400; stroke-dashoffset: 18; opacity: 0; }
-.d-tela { fill: var(--cor-superficie); stroke: var(--cor-borda-campo); stroke-width: 2; }
-.d-tela-barra { fill: var(--cor-marca-suave); }
-.d-ponto { fill: var(--cor-borda-campo); }
-.d-menu { fill: none; stroke: var(--cor-sobre-escuro-suave); stroke-width: 6; }
-.d-linha-tela { fill: var(--cor-superficie-suave); }
-.d-linha-tela--ativa { fill: var(--cor-marca); }
-.d-check-fundo { fill: var(--cor-sol); }
-.d-check-fundo--claro { fill: var(--cor-marca); }
-.d-check { fill: none; stroke: var(--cor-marca); stroke-width: 2.4; stroke-linejoin: round; }
-.d-check--escuro { stroke: var(--cor-sobre-marca); }
-.d-check-vazio { fill: none; stroke: var(--cor-borda-campo); stroke-width: 2; }
-.d-texto-tela { fill: none; stroke: var(--cor-sobre-escuro-suave); stroke-width: 5; }
-.d-texto-tela--claro { stroke: var(--cor-sobre-marca); opacity: 0.85; }
+/* Desenho do topo: do papel ao sistema. Sequência montada por js/desenho-topo.js (Web Animations API); aqui só o estado final.
+   Folha com anotações, fluxo BPMN da esquerda para a direita, seta para a tela e quadro de cartões.
+   O único Lima é o check do cartão concluído (Lima como superfície com símbolo Grafite). */
+/* Estilo do desenho: traço Grafite grosso, fundos chapados, um acento Lima (como nas animações de produto). */
+.d-papel { fill: var(--cor-superficie); stroke: var(--cor-escuro); stroke-width: 3.5; stroke-linejoin: round; }
+.d-alfinete { fill: var(--cor-sol); stroke: var(--cor-escuro); stroke-width: 2.5; }
+.d-escrita { fill: none; stroke: var(--cor-sobre-escuro-suave); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; }
+.d-escrita--titulo { stroke: var(--cor-escuro); stroke-width: 7; }
+.d-escrita--onda { stroke: var(--cor-destaque); stroke-width: 3; }
+.d-escrita--solta { stroke-width: 4; }
+.d-caret { fill: var(--cor-escuro); opacity: 0; }
+.d-caixa { fill: none; stroke: var(--cor-escuro); stroke-width: 2.5; }
+.d-ligacao { fill: none; stroke: var(--cor-escuro); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; }
+.d-ponta { fill: var(--cor-escuro); }
+.d-evento { fill: var(--cor-superficie); stroke: var(--cor-escuro); stroke-width: 3.5; }
+.d-evento--fim { stroke-width: 6; }
+.d-tarefa { fill: var(--cor-superficie); stroke: var(--cor-escuro); stroke-width: 3.5; }
+.d-tarefa-linha { fill: none; stroke: var(--cor-sobre-escuro-suave); stroke-width: 5; stroke-linecap: round; }
+.d-decisao { fill: var(--cor-sol); stroke: var(--cor-escuro); stroke-width: 3.5; stroke-linejoin: round; }
+.d-ficha { fill: var(--cor-sol); stroke: var(--cor-escuro); stroke-width: 2.5; opacity: 0; }
+.d-base { fill: var(--cor-escuro); }
+.d-base-entalhe { fill: var(--cor-escuro-2); }
+.d-tela-fundo { fill: var(--cor-superficie); transform-box: fill-box; transform-origin: bottom; }
+.d-tela-barra { fill: var(--cor-escuro-2); }
+.d-ponto { fill: var(--cor-sobre-escuro-suave); }
+.d-contorno { fill: none; stroke: var(--cor-escuro); stroke-width: 4.5; stroke-linejoin: round; stroke-dasharray: 1; }
+.d-brilho { fill: none; stroke: var(--cor-sol); stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 0.07 1; stroke-dashoffset: 0.07; opacity: 0; }
+.d-coluna { fill: var(--cor-superficie-suave); }
+.d-marca--1 { fill: var(--cor-borda-campo); }
+.d-marca--2 { fill: var(--cor-sol); stroke: var(--cor-escuro); stroke-width: 1.2; }
+.d-marca--3 { fill: var(--cor-escuro); }
+.d-titulo-coluna { fill: none; stroke: var(--cor-texto-suave); stroke-width: 4; stroke-linecap: round; }
+.d-cartao { fill: var(--cor-superficie); stroke: var(--cor-escuro); stroke-width: 2; }
+.d-cartao--feito { stroke-width: 2.5; }
+.d-cartao-linha { fill: none; stroke: var(--cor-sobre-escuro-suave); stroke-width: 4; stroke-linecap: round; }
+.d-cartao-linha--forte { stroke: var(--cor-escuro); }
+.d-check-fundo { fill: var(--cor-sol); stroke: var(--cor-escuro); stroke-width: 2; }
+.d-check { fill: none; stroke: var(--cor-escuro); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.d-check-grupo { transform-box: fill-box; transform-origin: center; }
+.k-mov { transform-box: fill-box; transform-origin: center; }
+.d-cursor { fill: var(--cor-superficie); stroke: var(--cor-escuro); stroke-width: 1.8; stroke-linejoin: round; opacity: 0; }
 
 /* ---------- Barra de WhatsApp fixa (só no celular, ligada por js/barra-fixa.js) ---------- */
 .barra-fixa {
@@ -161,7 +179,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   background: var(--cor-superficie); border-top: 1px solid var(--cor-linha);
   box-shadow: 0 -10px 28px -14px var(--sombra-funda);
   transform: translateY(105%); visibility: hidden;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.35s;
+  transition: transform 0.35s var(--ease-out), visibility 0s linear 0.35s;
 }
 .barra-fixa--ativa { transform: none; visibility: visible; transition-delay: 0s; }
 .barra-fixa .botao { width: 100%; }
@@ -183,121 +201,15 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   background-color: var(--cor-escuro);
 }
 
-/* ---------- Fundos BPMN (missão 09: só textura) ----------
-   Um processo extenso e contínuo (fundo-fluxo*.svg, gerado por scripts/gerar-fundos.mjs): muitas etapas pequenas, traço
-   fino, raias que cruzam de ponta a ponta, entrando e saindo pelas bordas, sem moldura. Cada área usa duas máscaras
-   (::before estrutura, ::after caminho em cor de destaque) combinadas com furos em degradê: atrás de títulos, textos,
-   ilustrações, botões, pilares e logos o fundo some; ele só aparece nas margens e nos vãos. Opacidades em marca.css;
-   o contraste do pior caso e "linha do fundo mais fraca que qualquer borda" são conferidos em scripts/contraste.mjs. */
-:root {
-  --fluxo-estrutura: url("/img/marca/fundo-fluxo-movel.svg");
-  --fluxo-caminho: url("/img/marca/fundo-fluxo-caminho-movel.svg");
-  --fluxo-esq-estrutura: url("/img/marca/fundo-fluxo-esq-movel.svg");
-  --fluxo-esq-caminho: url("/img/marca/fundo-fluxo-esq-caminho-movel.svg");
-  --fluxo-proporcao: 800 / 1400;
-  --cheio: linear-gradient(var(--cor-texto), var(--cor-texto));  /* camada neutra de máscara (não esconde nada) */
-}
-@media (min-width: 48rem) {
-  :root {
-    --fluxo-estrutura: url("/img/marca/fundo-fluxo.svg");
-    --fluxo-caminho: url("/img/marca/fundo-fluxo-caminho.svg");
-    --fluxo-esq-estrutura: url("/img/marca/fundo-fluxo-esq.svg");
-    --fluxo-esq-caminho: url("/img/marca/fundo-fluxo-esq-caminho.svg");
-    --fluxo-proporcao: 2 / 1;
-  }
-}
+/* Sem fundos decorativos (10/12/2026): as seções ficam em cores lisas (Papel, branco e Grafite); o ar premium vem de espaço, tipografia e contraste.
+   Os fluxogramas (.bpmn-passos) são conteúdo, não fundo, e continuam. */
 .topo, .texto-legal, .secao--escura, .rodape { overflow: clip; }
 @supports not (overflow: clip) { .topo, .texto-legal, .secao--escura, .rodape { overflow: hidden; } }
-.topo, .texto-legal { --bpmn-cor: var(--cor-marca); --bpmn-cor-caminho: var(--cor-destaque); --bpmn-op: var(--bpmn-claro); --bpmn-op-caminho: var(--bpmn-claro-caminho); }
-.secao--escura, .rodape { --bpmn-cor: var(--cor-sobre-escuro); --bpmn-cor-caminho: var(--cor-sol); --bpmn-op: var(--bpmn-escuro); --bpmn-op-caminho: var(--bpmn-escuro-caminho); }
-
-/* Regra comum: quatro camadas de máscara (desenho, furo 1, furo 2, furo 3), todas em interseção.
-   will-change e contain: strict guardam a camada pronta (sem custo de pintura a cada quadro da animação do topo). */
-.topo__desenho::before, .topo__desenho::after,
-.secao--escura::before, .secao--escura::after, .rodape::before, .rodape::after, .texto-legal::before, .texto-legal::after {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  will-change: transform; contain: strict;
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-  -webkit-mask-size: var(--m-tam, 100% 100%); mask-size: var(--m-tam, 100% 100%);
-  -webkit-mask-position: var(--m-pos, 0 0); mask-position: var(--m-pos, 0 0);
-  -webkit-mask-composite: source-in, source-in, source-in; mask-composite: intersect, intersect, intersect;
-}
-.topo__desenho::before, .secao--escura::before, .rodape::before, .texto-legal::before {
-  -webkit-mask-image: var(--m-desenho), var(--furo-1, var(--cheio)), var(--furo-2, var(--cheio)), var(--furo-3, var(--cheio));
-  mask-image: var(--m-desenho), var(--furo-1, var(--cheio)), var(--furo-2, var(--cheio)), var(--furo-3, var(--cheio));
-  background: var(--bpmn-cor); opacity: var(--bpmn-op);
-}
-.topo__desenho::after, .secao--escura::after, .rodape::after, .texto-legal::after {
-  -webkit-mask-image: var(--m-caminho), var(--furo-1, var(--cheio)), var(--furo-2, var(--cheio)), var(--furo-3, var(--cheio));
-  mask-image: var(--m-caminho), var(--furo-1, var(--cheio)), var(--furo-2, var(--cheio)), var(--furo-3, var(--cheio));
-  background: var(--bpmn-cor-caminho); opacity: var(--bpmn-op-caminho);
-}
-
-/* Topo: caixa centrada na ilustração, bem maior que a seção (o excesso é cortado). Três furos: ilustração, botão
-   "Pausar animação" e coluna de texto (título, parágrafo e "Falar no WhatsApp"). --uw é a largura da ilustração. */
-.topo__desenho {
-  position: relative;
-  --m-desenho: var(--fluxo-estrutura); --m-caminho: var(--fluxo-caminho);
-  --uw: min(36rem, calc(100vw - 2.5rem));
-  --fundo-larg: max(calc(var(--uw) * 2.4), 200vw);
-  /* Celular e uma coluna: furos largos (o fundo fica quase só nas bordas da tela). */
-  --furo-1: radial-gradient(ellipse calc(var(--uw) * 0.8) calc(var(--uw) * 0.74) at 50% calc(50% - 1.375rem), transparent 0, transparent 64%, var(--cor-texto) 100%);
-  --furo-2: radial-gradient(ellipse 11rem 6rem at calc(50% + var(--uw) * 0.5 - 3.75rem) calc(50% + var(--uw) * 0.375 + 0.375rem), transparent 0, transparent 50%, var(--cor-texto) 100%);
-  --furo-3: radial-gradient(ellipse calc(var(--uw) * 0.8) 22rem at 50% calc(50% - var(--uw) * 0.375 - 16rem), transparent 0, transparent 64%, var(--cor-texto) 100%);
-}
-.topo__desenho::before, .topo__desenho::after {
-  left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: var(--fundo-larg); aspect-ratio: var(--fluxo-proporcao);
-}
-@media (min-width: 60rem) {
-  /* Duas colunas: o texto fica à esquerda da ilustração, centrado na mesma altura. */
-  .topo__desenho {
-    --uw: min(36rem, calc((min(100vw - 2.5rem, 72rem) - 4rem) / 2.05));
-    --fundo-larg: max(calc(var(--uw) * 4), 150vw);
-    --furo-1: radial-gradient(ellipse calc(var(--uw) * 0.95) calc(var(--uw) * 0.72) at 50% calc(50% - 1.375rem), transparent 0, transparent 66%, var(--cor-texto) 100%);
-    --furo-3: radial-gradient(ellipse calc(var(--uw) * 1.1) 28rem at calc(50% - var(--uw) * 1.025 - 4rem) 50%, transparent 0, transparent 68%, var(--cor-texto) 100%);
-  }
-}
-
-/* Pilares no celular: o fluxo (espelhado) entra pela borda direita e pelo alto; aparece só numa faixa da borda
-   direita e some antes dos pilares. */
-.secao--escura { --m-desenho: var(--fluxo-esq-estrutura); --m-caminho: var(--fluxo-esq-caminho);
-  --furo-1: linear-gradient(180deg, var(--cor-texto) 0, var(--cor-texto) 26%, transparent 56%);
-  --furo-2: linear-gradient(90deg, transparent 0, transparent 62%, var(--cor-texto) 92%); }
-.secao--escura::before, .secao--escura::after { top: 0; right: -3rem; width: 28rem; aspect-ratio: var(--fluxo-proporcao); }
-/* Rodapé: o fundo cobre o rodapé inteiro (área de cima e faixa do copyright, onde fica ainda mais fraco por baixo do
-   tom escuro da faixa). Furos verticais escondem o logo e o slogan, os contatos e o copyright. */
-.rodape {
-  --m-desenho: var(--fluxo-esq-estrutura); --m-caminho: var(--fluxo-esq-caminho);
-  --m-tam: 46rem auto, 100% 100%, 100% 100%, 100% 100%;
-  --m-pos: 100% 0, 0 0, 0 0, 0 0;
-  --furo-1: linear-gradient(90deg, transparent 0, transparent 72%, var(--cor-texto) 100%);
-}
-.rodape::before, .rodape::after { inset: 0; }
-@media (min-width: 48rem) {
-  .rodape {
-    --cl: max(1.25rem, 50% - 36rem);
-    --cw: min(100% - 2.5rem, 72rem);
-    --m-tam: 112rem auto, 100% 100%, 100% 100%, 100% 100%;
-    --furo-1: linear-gradient(90deg, var(--cor-texto) 0, var(--cor-texto) calc(var(--cl) - 4rem), transparent calc(var(--cl) - 0.5rem), transparent calc(var(--cl) + 19rem), var(--cor-texto) calc(var(--cl) + 25rem));
-    --furo-2: linear-gradient(90deg, var(--cor-texto) 0, var(--cor-texto) calc(var(--cl) + var(--cw) * 0.667 - 5rem), transparent calc(var(--cl) + var(--cw) * 0.667 - 0.5rem), transparent calc(var(--cl) + var(--cw) * 0.667 + 15rem), var(--cor-texto) calc(var(--cl) + var(--cw) * 0.667 + 20rem));
-  }
-}
-
-/* Páginas de texto (aviso de privacidade, 404): só nas margens laterais, no alto da página. */
-.texto-legal {
-  --m-desenho: var(--fluxo-estrutura); --m-caminho: var(--fluxo-caminho);
-  --m-tam: 112rem auto, 100% 100%, 100% 100%, 100% 100%;
-  --m-pos: 50% 0, 0 0, 0 0, 0 0;
-  --furo-1: linear-gradient(90deg, var(--cor-texto) 0, var(--cor-texto) calc(50% - 27rem), transparent calc(50% - 23rem), transparent calc(50% + 23rem), var(--cor-texto) calc(50% + 27rem));
-  --furo-2: linear-gradient(180deg, var(--cor-texto) 0, var(--cor-texto) 40%, transparent 100%);
-}
-.texto-legal::before, .texto-legal::after { top: 0; left: 0; right: 0; height: 44rem; }
 
 /* Problema: um destaque por bloco. Dores = lista limpa de marcadores iguais; citação = só a barra lateral;
    frase de virada = só peso tipográfico. Coluna esquerda (título + citação) fica fixa ao rolar no desktop. */
 /* Seção de impacto: grade e ordem. Cores e painel no bloco da missão 10, abaixo. */
-.impacto { --detalhe: var(--cor-sol); }
+.impacto { --detalhe: var(--cor-sobre-escuro-suave); }
 .impacto__grade { display: grid; gap: 1.75rem; }
 .impacto__lado, .impacto__corpo { display: contents; }
 .impacto h2 { order: 1; margin: 0; max-width: 20ch; font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); line-height: 1.12; }
@@ -305,12 +217,12 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .sinais li { position: relative; padding: 0.6rem 0 0.6rem 1.6rem; font-size: 1.2rem; line-height: 1.45; }
 .sinais li::before {
   content: ""; position: absolute; left: 0.1rem; top: 1.4rem;
-  width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--cor-sol);
+  width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--cor-sobre-escuro-suave);
 }
 .impacto .materia { order: 2; margin: 0; }
 .impacto__fecho {
   order: 4; margin: 0.75rem 0 0; max-width: 32ch;
-  color: var(--cor-sol); font-family: var(--fonte-titulo); font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem); font-weight: 700; line-height: 1.35;
+  color: var(--cor-sobre-escuro); font-family: var(--fonte-titulo); font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem); font-weight: 500; line-height: 1.35;
 }
 .impacto .chamada { order: 5; }
 @media (min-width: 60rem) {
@@ -327,12 +239,12 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   display: grid; grid-template-columns: 2.75rem 1fr; column-gap: 1rem; align-items: start;
   padding: 1.25rem; border: 1px solid var(--cor-linha); border-radius: var(--raio-cartao);
   background: var(--cor-superficie);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.2s ease;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease, border-color 0.2s ease;
 }
 .cartao:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--cor-marca) 35%, var(--cor-linha)); box-shadow: 0 1px 2px var(--sombra-fina), 0 18px 30px -20px var(--sombra-funda); }
 .cartao__icone {
   grid-row: span 2; width: 2.75rem; height: 2.75rem; padding: 0.55rem; border-radius: var(--raio-botao-pequeno);
-  background: var(--cor-marca); color: var(--cor-sobre-marca); --detalhe: var(--cor-sol);
+  background: var(--cor-marca); color: var(--cor-sobre-marca); --detalhe: var(--cor-sobre-escuro-suave);
 }
 .cartao__titulo { margin: 0.15rem 0 0.35rem; font-size: 1.1rem; line-height: 1.25; }
 .cartao p { color: var(--cor-texto-suave); font-size: 1rem; }
@@ -390,7 +302,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   .fase__titulo { padding-right: 1.5rem; font-size: 1.25rem; overflow-wrap: normal; word-break: normal; hyphens: none; }
 }
 
-/* Metodologia BPMN: o fundo vem de .secao--escura (faixa ameixa, missão 10). */
+/* Metodologia BPMN: o fundo vem de .secao--escura (faixa Grafite, missão 10). */
 .exemplo__cabeca { max-width: 44rem; }
 .exemplo__cabeca p:last-child { color: var(--cor-texto-suave); font-size: 1.15rem; }
 
@@ -425,7 +337,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   content: ""; position: absolute; right: 1.25rem; top: 50%;
   width: 0.7rem; height: 0.7rem; margin-top: -0.5rem;
   border-right: 2px solid var(--cor-marca); border-bottom: 2px solid var(--cor-marca);
-  transform: rotate(45deg); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: rotate(45deg); transition: transform 0.25s var(--ease-out);
 }
 .pergunta[open] summary::after { transform: rotate(-135deg); margin-top: -0.1rem; }
 .pergunta summary:hover { background: var(--cor-marca-suave); color: var(--cor-marca); }
@@ -434,7 +346,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 /* Abertura com altura animada onde o navegador permite (Chrome 131+); nos outros, abre direto. */
 @supports (interpolate-size: allow-keywords) {
   .pergunta { interpolate-size: allow-keywords; }
-  .pergunta::details-content { block-size: 0; overflow: clip; transition: block-size 0.3s cubic-bezier(0.16, 1, 0.3, 1), content-visibility 0.3s allow-discrete; }
+  .pergunta::details-content { block-size: 0; overflow: clip; transition: block-size 0.3s var(--ease-out), content-visibility 0.3s allow-discrete; }
   .pergunta[open]::details-content { block-size: auto; }
 }
 @media (min-width: 60rem) {
@@ -442,8 +354,8 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
   .perguntas h2 { position: sticky; top: 7.5rem; }
 }
 
-/* Chamada final e formulário (v2): fechamento em ameixa, o pico da página. O botão direto é o protagonista (Sol com
-   texto ameixa: permitido, pois fica sobre fundo escuro); o formulário é o caminho alternativo, em cartão claro. */
+/* Chamada final e formulário (v2): fechamento em Grafite, o pico da página. O botão direto é o protagonista (Sol com
+   texto Grafite: permitido, pois fica sobre fundo escuro); o formulário é o caminho alternativo, em cartão claro. */
 .final {
   position: relative; color: var(--cor-sobre-escuro);
   background:
@@ -456,12 +368,12 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .final__grade { display: grid; gap: 2.5rem; align-items: start; }
 .final__texto { max-width: 40rem; }
 .final h2 { max-width: 16ch; color: var(--cor-sobre-escuro); font-size: clamp(1.9rem, 1.25rem + 2.9vw, 3.15rem); line-height: 1.12; }
-.final h2.barra::after { background: var(--cor-sol); }
+.final h2.barra::after { background: var(--cor-sobre-escuro-suave); }
 .final__texto > p:first-of-type { max-width: 36ch; font-size: 1.2rem; color: var(--cor-sobre-escuro-suave); }
-.botao--sol { background: var(--cor-sol); color: var(--cor-marca); }
-.botao--sol:hover { background: color-mix(in srgb, var(--cor-sol) 86%, var(--cor-sobre-marca)); color: var(--cor-marca-forte); transform: translateY(-1px); box-shadow: 0 10px 24px -12px var(--cor-sombra); }
+.botao--sol { background: var(--cor-sol); color: var(--cor-escuro); }
+.botao--sol:hover { background: color-mix(in srgb, var(--cor-sol) 86%, var(--cor-sobre-marca)); color: var(--cor-escuro); transform: translateY(-1px); box-shadow: 0 10px 24px -12px var(--cor-sombra); }
 .botao--sol:active { transform: translateY(0) scale(0.98); box-shadow: none; }
-.botao--sol { --detalhe: var(--cor-marca); }
+.botao--sol { --detalhe: var(--cor-escuro); }
 .formulario {
   display: grid; gap: 1.1rem; padding: 1.75rem; color: var(--cor-texto);
   border-radius: var(--raio-formulario); background: var(--cor-superficie);
@@ -532,7 +444,7 @@ a:hover { color: var(--cor-marca-forte); text-decoration-thickness: 2px; }
 .rodape__dados li { margin-bottom: 0.25rem; }
 .rodape a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--cor-sobre-escuro); }
 .rodape a:hover { color: var(--cor-sol); }
-.rodape__marca .rodape__slogan { color: var(--cor-sol); font-family: var(--fonte-titulo); font-size: 1.05rem; font-weight: 700; }
+.rodape__marca .rodape__slogan { color: var(--cor-sobre-escuro-suave); font-family: var(--fonte-titulo); font-size: 1.05rem; font-weight: 500; }
 .rodape__whatsapp { gap: 0.65rem; text-decoration: none; }
 .rodape__whatsapp strong { font-weight: 700; }
 .rodape__whatsapp:hover { text-decoration: underline; }
@@ -582,20 +494,16 @@ body:has(> .texto-legal) > .rodape { flex: none; }
   .tabela-fornecedores td::before { content: none; }
 }
 
+/* Em telas de toque o hover dispara no toque: sem deslocamento (apple-design §14). */
+@media (hover: none) { .botao--primario:hover, .botao--sol:hover, .cartao:hover { transform: none; } }
+
 /* ---------- Movimento (só para quem não pediu menos movimento) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .entrada { animation: subir 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .entrada { animation: subir 0.7s var(--ease-out) both; }
   .entrada--atraso { animation-delay: 0.15s; }
-  .d-pulso { animation: pulso 1.8s ease-in-out 0.9s 1 both; }
 }
 @keyframes subir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes pulso {
-  0% { opacity: 0; stroke-dashoffset: 18; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { opacity: 0; stroke-dashoffset: -330; }
-}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }
   .barra-fixa { transition: none; }
@@ -608,7 +516,7 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 }
 
 /* ---------- Animações (missão 06) ----------
-   Todas só existem com JavaScript e com movimento permitido: os js põem as classes (desenho--vivo,
+   Todas só existem com JavaScript e com movimento permitido: os js criam as animações ou põem as classes (
    linha-tempo--viva, monitor--armado). Sem eles, ou com prefers-reduced-motion, tudo fica no estado final. */
 
 /* Controle discreto (WCAG 2.2.2): Pausar animação do topo */
@@ -625,34 +533,8 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 /* Em tela de toque os controles de pausa e repetição chegam a 44 px de altura; o desenho discreto não muda. */
 @media (pointer: coarse) { .logos__pausa, .desenho__pausa { min-height: 2.75rem; padding-inline: 1rem; } }
 
-/* 1) Topo em ciclo de 12 s: papel parado; o fluxo se monta (0 a 45%), o sistema surge,
-   tudo fica parado até 90% (5,4 s) e some suavemente até 100%, que é igual ao início (sem salto). */
-.desenho { --ciclo: 12s; }
-@media (prefers-reduced-motion: no-preference) {
-  .desenho--vivo .est { animation: var(--ciclo) linear infinite both; }
-  .desenho--vivo .est-1 { animation-name: ciclo-1; }
-  .desenho--vivo .est-2 { animation-name: ciclo-2; }
-  .desenho--vivo .est-3 { animation-name: ciclo-3; }
-  .desenho--vivo .est-4 { animation-name: ciclo-4; }
-  .desenho--vivo .est-5 { animation-name: ciclo-5; }
-  .desenho--vivo .est-6 { animation-name: ciclo-6; }
-  .desenho--vivo .est-7 { animation-name: ciclo-7; }
-  .desenho--vivo .d-pulso { animation: ciclo-pulso var(--ciclo) linear infinite both; }
-  .desenho--vivo.desenho--pausado .est, .desenho--vivo.desenho--pausado .d-pulso { animation-play-state: paused; }
-}
-@keyframes ciclo-1 { 0%, 6% { opacity: 0; } 9%, 90% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes ciclo-2 { 0%, 11% { opacity: 0; } 15%, 90% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes ciclo-3 { 0%, 17% { opacity: 0; } 21%, 90% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes ciclo-4 { 0%, 23% { opacity: 0; } 27%, 90% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes ciclo-5 { 0%, 29% { opacity: 0; } 33%, 90% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes ciclo-6 { 0%, 34% { opacity: 0; } 37%, 90% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes ciclo-7 { 0%, 38% { opacity: 0; } 45%, 90% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes ciclo-pulso {
-  0%, 33% { opacity: 0; stroke-dashoffset: 18; }
-  34% { opacity: 1; stroke-dashoffset: 18; }
-  40% { opacity: 1; stroke-dashoffset: -330; }
-  41%, 100% { opacity: 0; stroke-dashoffset: -330; }
-}
+/* 1) Topo: sequência única (cerca de 8 s) montada em js/desenho-topo.js, com botão de pausa (WCAG 2.2.2). Sem JavaScript ou com menos movimento, o desenho fica no estado final. */
+.desenho { overflow: hidden; }
 
 /* 2) Linha do "Como funciona": o trilho fica claro e o progresso (cor da fase) o preenche conforme a rolagem. */
 .fase__progresso { display: none; }
@@ -697,7 +579,7 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 
 /* Impacto: citação curta com a fonte e o link da matéria. */
 .citacao__trecho { margin: 0; padding-left: 1rem; border-left: 3px solid var(--cor-destaque); }
-.citacao__trecho p { max-width: none; margin: 0; color: var(--cor-texto); font-family: var(--fonte-titulo); font-size: clamp(1.08rem, 1rem + 0.4vw, 1.25rem); font-weight: 600; line-height: 1.4; }
+.citacao__trecho p { max-width: none; margin: 0; color: var(--cor-texto); font-family: var(--fonte-titulo); font-size: clamp(1.08rem, 1rem + 0.4vw, 1.25rem); font-weight: 500; line-height: 1.4; }
 .citacao__trecho p::before { content: "\201C"; }
 .citacao__trecho p::after { content: "\201D"; }
 
@@ -749,9 +631,9 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 }
 
 /* ---------- Missão 10 (05/12/2026): texto aprovado e direção de design ----------
-   Uma única ousadia: os fluxogramas numa faixa ameixa de largura total, onde o processo atual (apagado, com retornos
+   Uma única ousadia: os fluxogramas numa faixa Grafite de largura total, onde o processo atual (apagado, com retornos
    tracejados) se monta antes do aprovado (nítido, com o sistema em Sol). O resto é sóbrio: um estilo de cartão,
-   fundos claros alternados, ouro queimado no claro e Sol só sobre ameixa. Tokens só de marca.css. */
+   fundos claros alternados, ouro queimado no claro e Lima só sobre Grafite. Tokens só de marca.css. */
 
 /* Topo: dois parágrafos sob o título. */
 .topo__sub { max-width: 36rem; font-size: clamp(1.06rem, 1rem + 0.3vw, 1.2rem); }
@@ -759,7 +641,7 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 .topo__sub p:first-child { color: var(--cor-texto); }
 @media (min-width: 60rem) { .topo h1 { max-width: 15ch; } }
 
-/* Impacto: fundo névoa; título e citação à esquerda; itens com marcador em ouro; consequência e ação num painel ameixa. */
+/* Impacto: fundo névoa; título e citação à esquerda; itens com marcador em ouro; consequência e ação num painel Grafite. */
 .impacto { background: var(--cor-fundo); border-top: 1px solid var(--cor-linha); }
 .impacto h2 { color: var(--cor-texto); }
 .impacto .sinais li { font-size: clamp(1.06rem, 1rem + 0.3vw, 1.18rem); border-bottom: 1px solid var(--cor-linha); padding-block: 0.85rem; }
@@ -793,8 +675,8 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 .cartao .cartao__rotulo { display: block; font-weight: 700; margin-bottom: 0.15rem; color: var(--cor-destaque); font-size: 0.85rem; letter-spacing: 0.02em; }
 @media (min-width: 64rem) { .cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } .cartao { padding: 1.5rem; } }
 
-/* Metodologia BPMN: a faixa ameixa (usa o degradê e a textura de .secao--escura). */
-.exemplo { border-top: 0; --detalhe: var(--cor-sol); }
+/* Metodologia BPMN: a faixa Grafite (usa o degradê e a textura de .secao--escura). */
+.exemplo { border-top: 0; --detalhe: var(--cor-sobre-escuro-suave); }
 .exemplo :focus-visible { outline-color: var(--cor-sol); }
 .exemplo h2 { color: var(--cor-sobre-escuro); }
 .exemplo .exemplo__cabeca p:last-child { color: var(--cor-sobre-escuro-suave); }
@@ -807,7 +689,7 @@ body:has(> .texto-legal) > .rodape { flex: none; }
   .sobre__grade--foto h2 { align-self: end; }
 }
 
-/* Fechamento e rodapé: o degradê do fechamento termina exatamente na cor do rodapé (ameixa mais escura). */
+/* Fechamento e rodapé: o degradê do fechamento termina exatamente na cor do rodapé (Grafite mais escura). */
 .final {
   background:
     radial-gradient(60% 70% at 0% 0%, var(--cor-brilho), var(--cor-brilho-fim) 70%),
@@ -837,7 +719,7 @@ body:has(> .texto-legal) > .rodape { flex: none; }
 
 /* ---------- Revisão 11 (06/12/2026): texto revisado, tema claro fixo, leitor da matéria e painel do projeto ---------- */
 
-/* Tema claro: fundo branco explícito no conteúdo principal e na abertura. As faixas de marca em ameixa continuam;
+/* Tema claro: fundo branco explícito no conteúdo principal e na abertura. As faixas de marca em Grafite continuam;
    o Método mantém a névoa (os anéis da linha do tempo usam --cor-fundo). */
 main { background-color: var(--cor-superficie); color: var(--cor-texto); }
 .topo { background-color: var(--cor-superficie); }
@@ -859,7 +741,7 @@ main { background-color: var(--cor-superficie); color: var(--cor-texto); }
 .materia .citacao__trecho p { font-size: clamp(1.02rem, 0.98rem + 0.3vw, 1.15rem); }
 .materia__acao { margin-top: 1.4rem; }
 .materia__acao .apoio { margin-top: 0.5rem; }
-/* Botão da matéria: contorno ameixa (o diagnóstico continua sendo o único botão cheio da seção). */
+/* Botão da matéria: contorno Grafite (o diagnóstico continua sendo o único botão cheio da seção). */
 .botao--materia { min-height: 3rem; padding-inline: 1.15rem; border: 1.5px solid var(--cor-marca); background: transparent; color: var(--cor-marca); --detalhe: var(--cor-destaque); }
 .botao--materia:hover { background: var(--cor-marca-suave); color: var(--cor-marca-forte); }
 .botao--materia:active { transform: scale(0.98); }
@@ -922,13 +804,13 @@ html.leitor-aberto { overflow: hidden; }
   background: color-mix(in srgb, var(--cor-escuro-2) 75%, transparent); box-shadow: inset 0 0 0 1px var(--cor-linha-escura);
 }
 .bpmn-passo__titulo { margin: 0 0 0.6rem; color: var(--cor-sobre-escuro); font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); line-height: 1.3; }
-.bpmn-passo__num { color: var(--cor-sol); }
+.bpmn-passo__num { color: var(--cor-sobre-escuro-suave); }
 .bpmn-passo p { color: var(--cor-sobre-escuro-suave); }
 .bpmn-passo + .bpmn-passo::before {
   content: ""; position: absolute; left: 1.9rem; top: -1.6rem; width: 0.85rem; height: 0.85rem;
-  border-top: 2px solid var(--cor-sol); border-right: 2px solid var(--cor-sol); transform: rotate(135deg);
+  border-top: 2px solid var(--cor-sobre-escuro-suave); border-right: 2px solid var(--cor-sobre-escuro-suave); transform: rotate(135deg);
 }
-.bpmn-leitura { max-width: 46rem; margin-top: 2.25rem; padding-left: 1rem; border-left: 3px solid var(--cor-sol); }
+.bpmn-leitura { max-width: 46rem; margin-top: 2.25rem; padding-left: 1rem; border-left: 3px solid var(--cor-sobre-escuro-suave); }
 .bpmn-leitura__titulo { margin: 0 0 0.5rem; color: var(--cor-sobre-escuro); font-size: 1.1rem; }
 .bpmn-leitura p { color: var(--cor-sobre-escuro-suave); }
 .exemplo .chamada { align-items: flex-start; text-align: left; }
@@ -938,46 +820,43 @@ html.leitor-aberto { overflow: hidden; }
 }
 
 /* Painel do projeto: monitor com quadro Kanban (desenho próprio da Alinha, organização em colunas).
-   Moldura ameixa, barra no degradê do cabeçalho, tela branca, colunas em lilás e cartões brancos.
-   Sol só sobre ameixa (ponto da barra e marca de conclusão); no claro, ouro queimado. Tamanhos pela largura do
+   Moldura Grafite, barra no degradê do cabeçalho, tela branca, colunas em lilás e cartões brancos.
+   Lima só sobre Grafite (ponto da barra e marca de conclusão); no claro, ouro queimado. Tamanhos pela largura do
    monitor (container queries). A altura das listas comporta dois cartões: nada salta durante a animação. */
-.monitor { max-width: 34rem; margin: 2rem 0 0; container-type: inline-size; }
+.monitor { max-width: 30rem; margin: 2rem 0 0; container-type: inline-size; }
 .monitor__tela {
-  padding: 0.5rem; border-radius: var(--raio-destaque); background: var(--cor-marca-forte);
-  box-shadow: 0 1px 2px var(--sombra-fina), 0 24px 44px -24px var(--sombra-funda);
+  position: relative; overflow: hidden; border: 4px solid var(--cor-escuro); border-radius: 14px; background: var(--cor-superficie);
 }
 .monitor .monitor__barra {
   display: flex; align-items: center; gap: 0.6rem; max-width: none; margin: 0; padding: 0.45rem 0.75rem;
-  border-radius: 0.5rem 0.5rem 0 0; background: linear-gradient(90deg, var(--cor-marca) 0%, var(--cor-roxo-medio) 100%);
-  color: var(--cor-sobre-escuro); font-family: var(--fonte-titulo); font-size: clamp(0.75rem, 0.6rem + 1.2cqi, 0.9rem); font-weight: 700; line-height: 1.3;
+  border-radius: 0; background: var(--cor-escuro-2);
+  color: var(--cor-sobre-escuro); font-family: var(--fonte-titulo); font-size: clamp(0.75rem, 0.6rem + 1.2cqi, 0.9rem); font-weight: 500; line-height: 1.3;
 }
-.monitor__pontos { flex: none; width: 0.45rem; height: 0.45rem; margin-right: 1.25rem; border-radius: 50%; background: var(--cor-sol); box-shadow: 0.65rem 0 0 var(--cor-sobre-escuro-suave), 1.3rem 0 0 var(--cor-sobre-escuro-suave); }
+.monitor__pontos { flex: none; width: 0.45rem; height: 0.45rem; margin-right: 1.25rem; border-radius: 50%; background: var(--cor-sobre-escuro-suave); box-shadow: 0.65rem 0 0 var(--cor-sobre-escuro-suave), 1.3rem 0 0 var(--cor-sobre-escuro-suave); }
 .kanban {
   --cartao-alt: calc(3 * 1.25em + 1.1em);
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; padding: 0.5rem;
-  border-radius: 0 0 0.5rem 0.5rem; background: var(--cor-superficie);
+  border-radius: 0; background: var(--cor-superficie);
   font-size: clamp(0.75rem, 0.55rem + 1.6cqi, 0.95rem);
 }
 .kanban__coluna { display: flex; flex-direction: column; min-width: 0; padding: 0.45em; border-radius: var(--raio-botao); background: var(--cor-superficie-suave); }
-.monitor .kanban__titulo { display: flex; align-items: center; gap: 0.35em; max-width: none; margin: 0 0 0.45em; color: var(--cor-texto); font-family: var(--fonte-titulo); font-size: 0.85em; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.monitor .kanban__titulo { display: flex; align-items: center; gap: 0.35em; max-width: none; margin: 0 0 0.45em; color: var(--cor-texto); font-family: var(--fonte-titulo); font-size: 0.85em; font-weight: 500; line-height: 1.2; white-space: nowrap; }
 .kanban__titulo::before { content: ""; flex: none; width: 0.5em; height: 0.5em; background: var(--cor-borda-campo); }
-.kanban__coluna--andamento .kanban__titulo::before { background: var(--cor-destaque); }
+.kanban__coluna--andamento .kanban__titulo::before { background: var(--cor-sol); box-shadow: 0 0 0 1.5px var(--cor-escuro); }
 .kanban__coluna--concluido .kanban__titulo::before { background: var(--cor-marca); }
 .kanban__lista { display: flex; flex-direction: column; gap: 0.45em; min-height: calc(2 * var(--cartao-alt) + 0.45em); margin: 0; padding: 0; list-style: none; }
 .kanban__cartao {
   position: relative; min-height: var(--cartao-alt); padding: 0.55em 0.6em;
-  border: 1px solid var(--cor-linha); border-left: 3px solid var(--cor-borda-campo); border-radius: var(--raio-botao-pequeno);
+  border: 2px solid var(--cor-escuro); border-radius: 7px;
   background: var(--cor-superficie); color: var(--cor-texto); font-weight: 600; line-height: 1.25; hyphens: manual; overflow-wrap: break-word;
-  box-shadow: 0 1px 2px var(--sombra-fina); transition: border-color 0.4s ease;
+  transition: transform 0.2s var(--ease-out);
 }
 .kanban__nome { display: block; }
-.kanban__coluna--andamento .kanban__cartao { border-left-color: var(--cor-destaque); }
-.kanban__coluna--concluido .kanban__cartao { border-left-color: var(--cor-marca); }
-.kanban__cartao--movendo { z-index: 2; box-shadow: 0 2px 4px var(--sombra-fina), 0 16px 26px -12px var(--sombra-funda); }
-/* Marca de conclusão: discreta, no canto do cartão (check Sol sobre ameixa, pontas retas). */
-.kanban__check { position: absolute; top: -0.45em; right: -0.45em; width: 1.35em; height: 1.35em; opacity: 0; transform: scale(0.6); transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-.kanban__check circle { fill: var(--cor-marca); }
-.kanban__check path { fill: none; stroke: var(--cor-sol); stroke-width: 2.2; stroke-linejoin: miter; }
+.kanban__cartao--movendo { z-index: 2; }
+/* Marca de conclusão: discreta, no canto do cartão (check Sol sobre Grafite, pontas retas). */
+.kanban__check { position: absolute; top: -0.45em; right: -0.45em; width: 1.35em; height: 1.35em; opacity: 0; transform: scale(0.6); transition: opacity 0.3s ease, transform 0.35s var(--ease-out); }
+.kanban__check circle { fill: var(--cor-sol); stroke: var(--cor-escuro); stroke-width: 1.6; }
+.kanban__check path { fill: none; stroke: var(--cor-escuro); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 .kanban__cartao--feito .kanban__check { opacity: 1; transform: none; }
 @container (min-width: 30rem) { .kanban { --cartao-alt: calc(2 * 1.25em + 1.1em); } }
 /* Monitor estreito (celular): as colunas viram faixas empilhadas, com os cartões lado a lado; o cartão desce de uma
@@ -987,9 +866,11 @@ html.leitor-aberto { overflow: hidden; }
   .kanban__lista { flex-direction: row; min-height: var(--cartao-alt); }
   .kanban__cartao { flex: 0 0 calc(50% - 0.225em); }
 }
-.monitor__pe { position: relative; height: 1.6rem; }
-.monitor__pe::before { content: ""; position: absolute; left: 50%; top: 0; width: 14%; height: 1.15rem; transform: translateX(-50%); background: var(--cor-marca-forte); }
-.monitor__pe::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 34%; height: 0.45rem; transform: translateX(-50%); border-radius: var(--raio-botao-pequeno) var(--raio-botao-pequeno) 0 0; background: var(--cor-marca); }
+.monitor__pe { position: relative; height: 0.95rem; margin-inline: -3.5%; }
+.monitor__pe::after { content: ""; position: absolute; inset: 0 0 auto; height: 0.8rem; border-radius: 0 0 0.9rem 0.9rem; background: var(--cor-escuro); }
+.monitor__pe::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 0; width: 12%; height: 0.3rem; transform: translateX(-50%); border-radius: 0 0 0.3rem 0.3rem; background: var(--cor-escuro-2); }
+/* Cursor que arrasta os cartões (js/painel.js): flutua sobre o quadro, sem capturar o ponteiro. */
+.monitor__cursor { position: absolute; left: 0; top: 0; z-index: 4; width: 0.95rem; height: auto; overflow: visible; opacity: 0; pointer-events: none; fill: var(--cor-superficie); stroke: var(--cor-escuro); stroke-width: 1.6; stroke-linejoin: round; }
 /* Telas largas: o monitor fica junto da introdução, na coluna da esquerda (mais larga para ele caber). */
 @media (min-width: 72rem) {
   .metodo > .envoltorio { grid-template-columns: minmax(0, 28rem) minmax(0, 1fr); }
@@ -1000,3 +881,22 @@ html.leitor-aberto { overflow: hidden; }
 /* Formulário: instrução antes dos campos e o fecho visível logo abaixo do botão, já no estado inicial. */
 .formulario .formulario__instrucao { margin: 0; color: var(--cor-texto-suave); font-size: 0.95rem; }
 .formulario .formulario__aguardo { margin: -0.2rem 0 0; color: var(--cor-texto); font-weight: 600; text-align: center; }
+
+/* Fluxo com raias (seção do método em BPMN): mesmo estilo do desenho do topo, sobre a faixa Grafite.
+   Traço Névoa grosso, formas chapadas, um único acento Lima (a decisão). Sem texto. O estado final está aqui; js/fluxo.js desenha aos poucos. */
+.fluxo { max-width: 60rem; margin: 2.25rem 0 0; }
+.fluxo__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.f-quadro { fill: none; stroke: var(--cor-sobre-escuro-suave); stroke-width: 3.5; stroke-dasharray: 1; }
+.f-raia { fill: none; stroke: var(--escuro-borda); stroke-width: 2.5; stroke-dasharray: 1; }
+.f-raia--cabeca { stroke: var(--cor-sobre-escuro-suave); stroke-width: 3; }
+.f-nome rect { fill: var(--escuro-borda); transform-box: fill-box; transform-origin: center; }
+.f-evento { fill: var(--cor-escuro-2); stroke: var(--cor-sobre-escuro); stroke-width: 3.5; }
+.f-evento--fim { stroke-width: 6; }
+.f-tarefa { fill: var(--cor-escuro-2); stroke: var(--cor-sobre-escuro); stroke-width: 3.5; }
+.f-linha { fill: none; stroke: var(--cor-texto-suave); stroke-width: 5; stroke-linecap: round; }
+.f-decisao { fill: var(--cor-sol); stroke: var(--cor-sobre-escuro); stroke-width: 3.5; stroke-linejoin: round; }
+.f-lig { fill: none; stroke: var(--cor-sobre-escuro); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.f-ponta { fill: var(--cor-sobre-escuro); }
+.f-ficha { fill: var(--cor-sobre-escuro); stroke: var(--cor-escuro); stroke-width: 2.5; opacity: 0; }
+.fluxo .desenho__pausa { margin-top: 0.5rem; border-color: var(--escuro-borda); color: var(--cor-sobre-escuro-suave); }
+.fluxo .desenho__pausa:hover { border-color: var(--cor-sobre-escuro-suave); color: var(--cor-sobre-escuro); }

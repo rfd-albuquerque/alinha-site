@@ -128,8 +128,8 @@ try {
     const medidas = await aba.avaliar(`({
       cls: Number(window.__cls.toFixed(4)),
       violacoesCsp: window.__violacoes,
-      fonteMontserrat: [...document.fonts].filter(f => f.family.includes('Montserrat')).map(f => f.status),
-      foraDasDuasFamilias: [...document.querySelectorAll('body *')].filter(e => !(e.tagName === 'INPUT' && e.type === 'hidden') && !/^"?(system-ui|Montserrat)/.test(getComputedStyle(e).fontFamily)).map(e => e.tagName + '.' + (e.getAttribute('class') || '') + ': ' + getComputedStyle(e).fontFamily.slice(0, 30)),
+      fonteInstrumentSans: [...document.fonts].filter(f => f.family.includes('Instrument Sans')).map(f => f.status),
+      foraDasDuasFamilias: [...document.querySelectorAll('body *')].filter(e => !(e.tagName === 'INPUT' && e.type === 'hidden') && !/^"?(system-ui|Instrument Sans)/.test(getComputedStyle(e).fontFamily)).map(e => e.tagName + '.' + (e.getAttribute('class') || '') + ': ' + getComputedStyle(e).fontFamily.slice(0, 30)),
       familias: [...new Set([...document.querySelectorAll('body *')].map(e => getComputedStyle(e).fontFamily.split(',')[0].replace(/"/g, '')))],
       logos: [...document.querySelectorAll('img[src*="/img/marca/"]')].map(i => { const r = i.getBoundingClientRect(); return { src: i.getAttribute('src'), l: Math.round(r.width * 10) / 10, a: Math.round(r.height * 10) / 10, ok: i.complete && i.naturalWidth > 0 }; }),
       cabecalho: (() => { const m = document.querySelector('.marca').getBoundingClientRect(); const c = document.querySelector('.menu__contato').getBoundingClientRect(); const h = document.querySelector('.cabecalho').getBoundingClientRect(); return { folgaHorizontal: Math.round(c.left - m.right), alturaCabecalho: Math.round(h.height), direitaContato: Math.round(c.right) }; })(),
@@ -249,7 +249,7 @@ try {
       resultado.links.internos[h] = r.status;
     }
     resultado.links.whatsapp = links.filter((h) => h.startsWith('https://wa.me/')).map((h) => new URL(h).searchParams.get('text'));
-    for (const pagina of ['/privacidade', '/404', '/nao-existe', '/privacidade.html', '/config.json', '/sitemap.xml', '/robots.txt', '/og.png', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/fontes/montserrat-latin-400-700.woff', '/img/marca/fundo-fluxo.svg', '/img/whatsapp.svg', '/img/foto-rafael-480.webp', '/img/foto-rafael-800.webp']) {
+    for (const pagina of ['/privacidade', '/404', '/nao-existe', '/privacidade.html', '/config.json', '/sitemap.xml', '/robots.txt', '/og.png', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/fontes/InstrumentSans-wght.woff2', '/img/marca/assinatura-horizontal-cor-escuro.svg', '/img/whatsapp.svg', '/img/foto-rafael-480.webp', '/img/foto-rafael-800.webp']) {
       const r = await fetch(BASE + pagina, { redirect: 'manual' });
       resultado.links.internos[pagina] = r.status + (r.headers.get('location') ? ' -> ' + r.headers.get('location') : '');
     }
@@ -266,7 +266,7 @@ try {
       const aba = await novaAba({ largura, altura, movel });
       await aba.abrir(`${BASE}${pagina}`);
       resultado.outrasPaginas[`${nome}-${largura}`] = {
-        ...await aba.avaliar(`({ estouroLateral: document.documentElement.scrollWidth > window.innerWidth, fonte: document.fonts.check('700 20px Montserrat') })`),
+        ...await aba.avaliar(`({ estouroLateral: document.documentElement.scrollWidth > window.innerWidth, fonte: document.fonts.check('500 20px "Instrument Sans"') })`),
         externas: externas(aba.registro.requisicoes),
         console: aba.registro.console.filter((c) => !(nome === '404' && c.includes('404'))),
       };
@@ -368,7 +368,7 @@ for (const [largura, m] of Object.entries(resultado.larguras)) {
   alerta(m.externas.length === 0, `${r}: requisições externas: ${m.externas.join(', ')}`);
   alerta(m.console.length === 0, `${r}: mensagens no console: ${m.console.join(' | ')}`);
   alerta(!m.estouroLateral, `${r}: estouro lateral`);
-  alerta(m.fonteMontserrat.length > 0 && m.fonteMontserrat.every((f) => f === 'loaded'), `${r}: fonte Montserrat não carregou`);
+  alerta(m.fonteInstrumentSans.length > 0 && m.fonteInstrumentSans.every((f) => f === 'loaded'), `${r}: fonte Instrument Sans não carregou`);
   alerta(m.foraDasDuasFamilias.length === 0, `${r}: elementos fora das duas famílias de fonte: ${m.foraDasDuasFamilias.join(', ')}`);
   alerta(m.textoEstourado.length === 0, `${r}: texto estourando a caixa: ${m.textoEstourado.join(', ')}`);
   alerta(m.h1 === 1, `${r}: ${m.h1} elementos h1 (deveria ser 1)`);

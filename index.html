@@ -9,7 +9,7 @@
   <meta name="description" content="Mapeamento de processos em BPMN, POPs, treinamento e sistemas sob medida em Caruaru-PE. Agende um diagnóstico gratuito pelo WhatsApp.">
   <link rel="canonical" href="https://alinha-processos.pages.dev/">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#2d1e3a">
+  <meta name="theme-color" content="#1A1D1F">
   <meta name="format-detection" content="telephone=no">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -22,19 +22,21 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Alinha Processos e Sistemas: Do papel ao sistema">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/fontes/montserrat-latin-400-700.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/css/marca.css?v=c6da4801">
-  <link rel="stylesheet" href="/css/estilo.css?v=2df61dc7">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/fontes/InstrumentSans-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/marca.css?v=80716e7f">
+  <link rel="stylesheet" href="/css/estilo.css?v=24d1e77f">
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Alinha Processos e Sistemas","slogan":"Do papel ao sistema","description":"Mapeamento de processos em BPMN, POPs, treinamento e sistemas sob medida em Caruaru-PE. Agende um diagnóstico gratuito pelo WhatsApp.","url":"https://alinha-processos.pages.dev/","image":"https://alinha-processos.pages.dev/og.png","telephone":"+5581991239087","address":{"@type":"PostalAddress","addressLocality":"Caruaru","addressRegion":"PE","addressCountry":"BR"},"inLanguage":"pt-BR"}</script>
   <script src="/js/formulario.js?v=a12793fc" defer></script>
   <script src="/js/faixa.js?v=458dece1" defer></script>
-  <script src="/js/desenho-topo.js?v=8b44c08f" defer></script>
+  <script src="/js/desenho-topo.js?v=5e47bbd0" defer></script>
+  <script src="/js/fluxo.js?v=6f531ade" defer></script>
   <script src="/js/linha-tempo.js?v=71194765" defer></script>
-  <script src="/js/painel.js?v=b77daf89" defer></script>
+  <script src="/js/painel.js?v=778e3cd6" defer></script>
   <script src="/js/leitor.js?v=0811b9ac" defer></script>
   <script src="/js/barra-fixa.js?v=8414df35" defer></script>
 </head>
@@ -53,7 +55,7 @@
   <header class="cabecalho">
     <div class="envoltorio cabecalho__linha">
       <a class="marca" href="#topo" aria-label="Alinha Processos e Sistemas, início">
-        <img class="marca__logo" src="/img/marca/alinha-horizontal-escuro.svg" alt="" width="195" height="56" fetchpriority="high">
+        <img class="marca__logo" src="/img/marca/assinatura-horizontal-cor-escuro.svg" alt="" width="1356" height="336" fetchpriority="high">
       </a>
       <nav class="menu" aria-label="Principal">
         <ul class="menu__lista">
@@ -84,38 +86,49 @@
         <div class="topo__desenho entrada entrada--atraso">
           <svg class="desenho" viewBox="0 0 560 420" role="img" aria-labelledby="desenho-topo-titulo" xmlns="http://www.w3.org/2000/svg">
             <title id="desenho-topo-titulo">Do papel ao sistema: anotações de trabalho se transformam em um fluxo organizado e, em seguida, na interface de um sistema.</title>
-            <defs>
-              <marker id="seta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-seta" d="M0 0 10 5 0 10z"/></marker>
-            </defs>
-            <!-- Papel: fica sempre visível (é o ponto de partida do ciclo) -->
-            <g transform="rotate(-6 100 150)">
-              <rect class="d-papel" x="24" y="48" width="152" height="196"/>
-              <path class="d-rabisco" d="M46 84h96M46 106h108M46 128h74M46 150h100M46 172h60M46 194h92M46 216h50"/>
-              <circle class="d-alfinete" cx="100" cy="58" r="5"/>
-            </g>
-            <!-- Fluxo: aparece em etapas (est-1 a est-6) e some no fim do ciclo -->
-            <g class="est est-1"><path class="d-ligacao" d="M184 128h24" marker-end="url(#seta)"/><circle class="d-evento" cx="222" cy="128" r="12"/></g>
-            <g class="est est-2"><path class="d-ligacao" d="M234 128h16" marker-end="url(#seta)"/><rect class="d-tarefa" x="252" y="106" width="78" height="44" rx="9"/><path class="d-tarefa-linha" d="M266 124h50M266 134h34"/></g>
-            <g class="est est-3"><path class="d-ligacao" d="M330 128h14" marker-end="url(#seta)"/><path class="d-decisao" d="M370 104 394 128 370 152 346 128z"/></g>
-            <g class="est est-4"><path class="d-ligacao" d="M394 128h14" marker-end="url(#seta)"/><rect class="d-tarefa" x="410" y="106" width="78" height="44" rx="9"/><path class="d-tarefa-linha" d="M424 124h50M424 134h30"/></g>
-            <g class="est est-5"><path class="d-ligacao" d="M488 128h22" marker-end="url(#seta)"/><circle class="d-evento d-evento--fim" cx="524" cy="128" r="12"/></g>
-            <g class="est est-6"><path class="d-ligacao" d="M370 152v30" marker-end="url(#seta)"/></g>
-            <path class="d-pulso" d="M184 128h326"/>
-            <!-- Sistema: a tela surge por último (est-7) -->
-            <g class="est est-7">
-              <rect class="d-tela" x="196" y="188" width="340" height="208" rx="12"/>
-              <path class="d-tela-barra" d="M196 200a12 12 0 0 1 12-12h316a12 12 0 0 1 12 12v16H196z"/>
-              <circle class="d-ponto" cx="214" cy="202" r="3.5"/><circle class="d-ponto" cx="227" cy="202" r="3.5"/><circle class="d-ponto" cx="240" cy="202" r="3.5"/>
-              <path class="d-menu" d="M216 240h52M216 260h40M216 280h46M216 300h34"/>
-              <rect class="d-linha-tela d-linha-tela--ativa" x="290" y="230" width="226" height="40"/>
-              <circle class="d-check-fundo" cx="310" cy="250" r="9"/><path class="d-check" d="m305.5 250 3.2 3.2 6-6.4"/>
-              <path class="d-texto-tela d-texto-tela--claro" d="M330 246h96M330 256h58"/>
-              <rect class="d-linha-tela" x="290" y="280" width="226" height="40"/>
-              <circle class="d-check-fundo d-check-fundo--claro" cx="310" cy="300" r="9"/><path class="d-check d-check--escuro" d="m305.5 300 3.2 3.2 6-6.4"/>
-              <path class="d-texto-tela" d="M330 296h84M330 306h52"/>
-              <rect class="d-linha-tela" x="290" y="330" width="226" height="40"/>
-              <circle class="d-check-vazio" cx="310" cy="350" r="8.5"/>
-              <path class="d-texto-tela" d="M330 346h104M330 356h40"/>
+            
+            <g class="d-camera">
+              <g class="d-folha">
+                <g transform="translate(-8 -10) rotate(-6 100 150)">
+                  <rect class="d-papel" x="24" y="48" width="152" height="196" rx="4"/>
+                  <circle class="d-alfinete" cx="100" cy="58" r="5.500"/>
+                  <path class="d-escrita d-escrita--titulo" pathLength="1" d="M46 82h62"/>
+                  <rect class="d-caret" x="109" y="74" width="2.500" height="16" rx="1"/>
+                  <path class="d-escrita d-escrita--onda" pathLength="1" d="M46 93q6-5 12 0t12 0t12 0t12 0t12 0"/>
+                  <g class="d-linha-nota"><rect class="d-caixa" x="46" y="105" width="10" height="10" rx="2"/><path class="d-escrita" pathLength="1" d="M66 110h74"/></g>
+                  <g class="d-linha-nota"><rect class="d-caixa" x="46" y="132" width="10" height="10" rx="2"/><path class="d-escrita" pathLength="1" d="M66 137h60"/></g>
+                  <g class="d-linha-nota"><rect class="d-caixa" x="46" y="159" width="10" height="10" rx="2"/><path class="d-escrita" pathLength="1" d="M66 164h68"/></g>
+                  <path class="d-escrita d-escrita--solta" pathLength="1" d="M46 196h92"/>
+                  <path class="d-escrita d-escrita--solta" pathLength="1" d="M46 214h54"/>
+                </g>
+              </g>
+              <g class="est est-1"><path class="d-ligacao" pathLength="1" d="M184 128h24"/><path class="d-ponta" d="M201.500 123.500 209 128 201.500 132.500z"/><circle class="d-evento" cx="222" cy="128" r="12"/></g>
+              <g class="est est-2"><path class="d-ligacao" pathLength="1" d="M234 128h16"/><path class="d-ponta" d="M243.500 123.500 251 128 243.500 132.500z"/><rect class="d-tarefa" x="252" y="106" width="78" height="44" rx="9"/><path class="d-tarefa-linha" d="M266 124h50M266 134h34"/></g>
+              <g class="est est-3"><path class="d-ligacao" pathLength="1" d="M330 128h14"/><path class="d-ponta" d="M337.500 123.500 345 128 337.500 132.500z"/><path class="d-decisao" d="M370 104 394 128 370 152 346 128z"/></g>
+              <g class="est est-4"><path class="d-ligacao" pathLength="1" d="M394 128h14"/><path class="d-ponta" d="M401.500 123.500 409 128 401.500 132.500z"/><rect class="d-tarefa" x="410" y="106" width="78" height="44" rx="9"/><path class="d-tarefa-linha" d="M424 124h50M424 134h30"/></g>
+              <g class="est est-5"><path class="d-ligacao" pathLength="1" d="M488 128h22"/><path class="d-ponta" d="M503.500 123.500 511 128 503.500 132.500z"/><circle class="d-evento d-evento--fim" cx="524" cy="128" r="12"/></g>
+              <g class="est est-6"><path class="d-ligacao" pathLength="1" d="M370 152v28"/><path class="d-ponta" d="M365.500 174.500 370 183 374.500 174.500z"/></g>
+              <circle class="d-ficha" cx="222" cy="128" r="5"/>
+              <g class="d-tela-grupo">
+                <path class="d-base" d="M182 372h368v8a8 8 0 0 1-8 8H190a8 8 0 0 1-8-8z"/>
+                <path class="d-base-entalhe" d="M344 372h44v4h-44z"/>
+                <rect class="d-tela-fundo" x="198" y="188" width="336" height="182"/>
+                <path class="d-tela-barra" d="M198 210V198a10 10 0 0 1 10-10h316a10 10 0 0 1 10 10v12z"/>
+                <circle class="d-ponto" cx="213" cy="199" r="3"/><circle class="d-ponto" cx="224" cy="199" r="3"/><circle class="d-ponto" cx="235" cy="199" r="3"/>
+                <path class="d-contorno" pathLength="1" d="M196 372V196a10 10 0 0 1 10-10h320a10 10 0 0 1 10 10v176"/>
+                <path class="d-brilho" pathLength="1" d="M196 372V196a10 10 0 0 1 10-10h320a10 10 0 0 1 10 10v176"/>
+                <rect class="d-coluna" x="206" y="218" width="100" height="144" rx="6"/>
+                <rect class="d-coluna" x="316" y="218" width="100" height="144" rx="6"/>
+                <rect class="d-coluna" x="426" y="218" width="100" height="144" rx="6"/>
+                <rect class="d-marca d-marca--1" x="214" y="226" width="7" height="7" rx="1.500"/><path class="d-titulo-coluna" d="M227 229.500h34"/>
+                <rect class="d-marca d-marca--2" x="324" y="226" width="7" height="7" rx="1.500"/><path class="d-titulo-coluna" d="M337 229.500h44"/>
+                <rect class="d-marca d-marca--3" x="434" y="226" width="7" height="7" rx="1.500"/><path class="d-titulo-coluna" d="M447 229.500h38"/>
+                <g transform="translate(214 244)"><g class="k-mov k-t"><rect class="d-cartao" width="84" height="28" rx="5"/><path class="d-cartao-linha d-cartao-linha--forte" d="M11 11h44"/><path class="d-cartao-linha" d="M11 20h28"/></g></g>
+                <g transform="translate(214 282)"><g class="k-mov k-f"><rect class="d-cartao" width="84" height="28" rx="5"/><path class="d-cartao-linha d-cartao-linha--forte" d="M11 11h38"/><path class="d-cartao-linha" d="M11 20h46"/></g></g>
+                <g transform="translate(324 244)"><g class="k-mov k-d"><rect class="d-cartao" width="84" height="28" rx="5"/><path class="d-cartao-linha d-cartao-linha--forte" d="M11 11h50"/><path class="d-cartao-linha" d="M11 20h32"/></g></g>
+                <g transform="translate(434 244)"><g class="k-mov k-c"><rect class="d-cartao d-cartao--feito" width="84" height="28" rx="5"/><path class="d-cartao-linha d-cartao-linha--forte" d="M11 11h42"/><path class="d-cartao-linha" d="M11 20h30"/><g class="d-check-grupo"><circle class="d-check-fundo" cx="76" cy="2" r="9"/><path class="d-check" d="m71.500 2 3.200 3.200 6-6.400"/></g></g></g>
+                <path class="d-cursor" d="M0 0V17l4.600-4 3 7 2.700-1.200-3-6.800H13z"/>
+              </g>
             </g>
           </svg>
 
@@ -270,6 +283,27 @@
           <h2 id="fluxogramas-titulo">Metodologia de trabalho BPMN</h2>
           <p>BPMN é uma linguagem visual para representar processos. Além dos POPs, dos manuais e dos demais documentos da empresa, eu uso essa linguagem para registrar com a equipe como o trabalho acontece hoje. A partir desse mapa, eu desenho com a diretoria o fluxo que a empresa vai implantar.</p>
         </div>
+        <figure class="fluxo" data-fluxo>
+          
+          <svg class="fluxo__svg" viewBox="0 0 800 300" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <rect class="f-quadro" pathLength="1" x="10" y="10" width="780" height="280" rx="12"/>
+            <path class="f-raia" pathLength="1" d="M10 103H790"/>
+            <path class="f-raia" pathLength="1" d="M10 197H790"/>
+            <path class="f-raia f-raia--cabeca" pathLength="1" d="M52 10V290"/>
+            <g class="f-nome"><rect x="23" y="48" width="16" height="18" rx="4"/><rect x="23" y="141" width="16" height="18" rx="4"/><rect x="23" y="234" width="16" height="18" rx="4"/></g>
+            <g class="f-passo f-passo--1"><circle class="f-evento" cx="96" cy="57" r="11"/></g>
+            <g class="f-passo f-passo--2"><path class="f-lig" pathLength="1" d="M107 57H134"/><path class="f-ponta" d="M133 52.500 141 57 133 61.500z"/><rect class="f-tarefa" x="140" y="37" width="90" height="40" rx="9"/><path class="f-linha" d="M156 52h44M156 62h28"/></g>
+            <g class="f-passo f-passo--3"><path class="f-lig" pathLength="1" d="M230 57H274"/><path class="f-ponta" d="M273 52.500 281 57 273 61.500z"/><path class="f-decisao" d="M300 33 324 57 300 81 276 57z"/></g>
+            <g class="f-passo f-passo--4"><path class="f-lig" pathLength="1" d="M324 57H360"/><path class="f-ponta" d="M359 52.500 367 57 359 61.500z"/><rect class="f-tarefa" x="360" y="37" width="90" height="40" rx="9"/><path class="f-linha" d="M376 52h44M376 62h30"/></g>
+            <g class="f-passo f-passo--5"><path class="f-lig" pathLength="1" d="M300 81V150H322"/><path class="f-ponta" d="M321 145.500 329 150 321 154.500z"/><rect class="f-tarefa" x="330" y="130" width="90" height="40" rx="9"/><path class="f-linha" d="M346 145h38M346 155h46"/></g>
+            <g class="f-passo f-passo--6"><path class="f-lig" pathLength="1" d="M450 57H487V150H512"/><path class="f-lig" pathLength="1" d="M420 150H512"/><path class="f-ponta" d="M511 145.500 519 150 511 154.500z"/><rect class="f-tarefa" x="520" y="130" width="90" height="40" rx="9"/><path class="f-linha" d="M536 145h50M536 155h26"/></g>
+            <g class="f-passo f-passo--7"><path class="f-lig" pathLength="1" d="M565 170V243H592"/><path class="f-ponta" d="M591 238.500 599 243 591 247.500z"/><rect class="f-tarefa" x="600" y="223" width="90" height="40" rx="9"/><path class="f-linha" d="M616 238h40M616 248h32"/></g>
+            <g class="f-passo f-passo--8"><path class="f-lig" pathLength="1" d="M690 243H724"/><path class="f-ponta" d="M723 238.500 731 243 723 247.500z"/><circle class="f-evento f-evento--fim" cx="745" cy="243" r="12"/></g>
+            <circle class="f-ficha" cx="96" cy="57" r="5.500"/>
+          </svg>
+          <button type="button" class="desenho__pausa" data-pausar="Pausar animação" data-continuar="Retomar animação" hidden>Pausar animação</button>
+        </figure>
+
         <ol class="bpmn-passos">
           <li class="bpmn-passo" value="1">
             <h3 class="bpmn-passo__titulo"><span class="bpmn-passo__num">1.</span> Fluxograma do processo atual (AS IS)</h3>
@@ -300,6 +334,7 @@
           
           <figure class="monitor" data-painel>
             <div class="monitor__tela" role="img" aria-label="Quadro de acompanhamento do projeto. Os cartões mostram as entregas a fazer, em andamento e concluídas.">
+              <svg class="monitor__cursor" viewBox="0 0 14 21" aria-hidden="true" focusable="false"><path d="M1 1V17l4.600-4 3 7 2.700-1.200-3-6.800H13z"/></svg>
               <p class="monitor__barra" aria-hidden="true"><span class="monitor__pontos"></span>Painel do projeto</p>
               <div class="kanban" aria-hidden="true">
                 <div class="kanban__coluna" data-coluna="0"><p class="kanban__titulo">A fazer</p><ul class="kanban__lista">
@@ -314,6 +349,7 @@
               </div>
             </div>
             <div class="monitor__pe" aria-hidden="true"></div>
+            <button type="button" class="desenho__pausa" data-pausar="Pausar animação" data-continuar="Retomar animação" hidden>Pausar animação</button>
           </figure>
         </div>
         <div class="linha-tempo">
@@ -490,13 +526,13 @@
   <footer class="rodape">
     <div class="envoltorio rodape__grade">
       <div class="rodape__marca">
-        <img class="rodape__logo" src="/img/marca/alinha-horizontal-escuro.svg" alt="Alinha Processos e Sistemas" width="224" height="64" loading="lazy">
+        <img class="rodape__logo" src="/img/marca/assinatura-horizontal-cor-escuro.svg" alt="Alinha Processos e Sistemas" width="1356" height="336" loading="lazy">
         <p class="rodape__slogan">Do papel ao sistema</p>
         <p>Caruaru–PE</p>
       </div>
       <ul class="rodape__dados">
         
-        <li><a class="rodape__whatsapp" href="https://wa.me/5581991239087?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Alinha%20e%20gostaria%20de%20agendar%20um%20diagn%C3%B3stico%20gratuito%20para%20a%20minha%20empresa." data-origem="rodape" aria-label="WhatsApp: (81) 99123-9087"><img class="rodape__whatsapp-icone" src="/img/whatsapp.svg" alt="" width="20" height="20" loading="lazy"><span>WhatsApp</span> <strong>(81) 99123-9087</strong></a></li>
+        <li><a class="rodape__whatsapp" href="https://wa.me/5581991239087?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Alinha%20e%20gostaria%20de%20agendar%20um%20diagn%C3%B3stico%20gratuito%20para%20a%20minha%20empresa." data-origem="rodape" aria-label="WhatsApp: (81) 99123-9087"><img class="rodape__whatsapp-icone" src="/img/whatsapp.svg" alt="" width="20" height="20" loading="lazy"><strong>(81) 99123-9087</strong></a></li>
         
         
         

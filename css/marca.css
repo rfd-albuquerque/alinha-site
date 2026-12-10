@@ -1,78 +1,110 @@
 /*
-  Identidade FINAL — Alinha Processos e Sistemas (paleta Ameixa e Sol, 01/12/2026).
-  Cores e fontes vivem SÓ aqui. Depois de alterar, rode node scripts/contraste.mjs
-  e node scripts/gerar.mjs. O guia da marca fica fora deste repositório.
-  Fonte: Montserrat (SIL OFL 1.1), hospedada no próprio site, em fontes/.
+  Identidade 2.0 — Alinha Processos e Sistemas (Grafite e Lima, oficial desde 10/12/2026).
+  Fonte da verdade: kit em Marca e site/Identidade 2.0/kit/ (manual-da-marca.pdf, p. 11 e 12). Cores e fonte vivem SÓ aqui.
+  Depois de alterar, rode node scripts/contraste.mjs e node scripts/gerar.mjs.
+  Regras: Lima nunca é texto no fundo claro (o destaque no claro é o Musgo); no escuro, uma Lima por tela;
+  só a Instrument Sans (SIL OFL 1.1, hospedada em fontes/); o nome Alinha nunca é digitado em título.
+  Os nomes das variáveis (--cor-marca, --cor-sol…) são herdados da identidade anterior e agora apontam para os papéis novos.
 */
 @font-face {
-  font-family: "Montserrat";
-  src: url("../fontes/montserrat-latin-400-700.woff") format("woff");
+  font-family: "Instrument Sans";
+  src: url("../fontes/InstrumentSans-wght.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
-  /* Fundos */
-  --cor-fundo: #f7f5f8;          /* névoa */
-  --cor-superficie: #ffffff;
-  --cor-superficie-suave: #efeaf3;
-  --cor-linha: #ddd6e3;
-  --cor-borda-campo: #6f6580;    /* borda de campo de formulário: mínimo 3:1 */
+  /* Escalas de 11 tons (manual p. 12) */
+  --lima-50: #f0fdd8;  --lima-100: #e2faaf; --lima-200: #c8f25a; --lima-300: #addb1d; --lima-400: #93c100;
+  --lima-500: #77a500; --lima-600: #5d8b00; --lima-700: #46700a; --lima-800: #32560f; --lima-900: #1e380d; --lima-950: #122407;
+  --grafite-50: #f4f7f9; --grafite-100: #eff0ec; --grafite-200: #dadfe1; --grafite-300: #c3cacc; --grafite-400: #a9afb2;
+  --grafite-500: #8f9599; --grafite-600: #757b80; --grafite-700: #5a6266; --grafite-800: #464b4f; --grafite-900: #2d3134; --grafite-950: #1a1d1f;
+
+  /* Papéis no claro (manual p. 12): o site é de tema claro fixo; as faixas escuras usam os papéis do escuro abaixo */
+  --fundo: #eff0ec;          /* Papel: fundo da página */
+  --superficie: #ffffff;     /* cartões e painéis */
+  --texto: #1a1d1f;          /* Grafite: títulos e texto corrido */
+  --texto-2: #5a6266;        /* Aço: texto secundário e legendas */
+  --borda: #dadfe1;          /* linhas e divisões */
+  --simbolo-sistemas: #46700a; /* Musgo */
+  --destaque: #46700a;       /* Musgo: links, foco e rótulos no claro */
+  --botao: #1a1d1f;          /* Grafite: fundo do botão principal */
+  --botao-texto: #eff0ec;    /* Papel: texto do botão principal */
+
+  /* Papéis no escuro (faixas escuras do site) */
+  --escuro-fundo: #1a1d1f;
+  --escuro-superficie: #2d3134;
+  --escuro-texto: #eff0ec;
+  --escuro-texto-2: #c3cacc;
+  --escuro-borda: #464b4f;
+  --escuro-destaque: #c8f25a; /* Lima: uma por tela */
+  --escuro-botao: #c8f25a;
+  --escuro-botao-texto: #1a1d1f;
+
+  /* Fundos (nomes herdados) */
+  --cor-fundo: var(--fundo);
+  --cor-superficie: var(--superficie);
+  --cor-superficie-suave: #f4f7f9;
+  --cor-linha: var(--borda);
+  --cor-borda-campo: #757b80;    /* borda de campo de formulário: mínimo 3:1 */
 
   /* Texto */
-  --cor-texto: #22172c;
-  --cor-texto-suave: #5e5468;
+  --cor-texto: var(--texto);
+  --cor-texto-suave: var(--texto-2);
 
   /* Marca */
-  --cor-marca: #2d1e3a;          /* ameixa */
-  --cor-marca-forte: #1e1428;
-  --cor-marca-suave: #eae3f0;
+  --cor-marca: var(--botao);
+  --cor-marca-forte: #2d3134;
+  --cor-marca-suave: #e5e8e9;   /* tom entre Papel e Grafite 200: Musgo sobre ele passa de 4,5:1 */
   --cor-sobre-marca: #ffffff;
-  --cor-destaque: #8a5a00;       /* ouro queimado: texto e detalhes sobre fundo claro */
-  --cor-sol: #f2b731;            /* sol: só sobre ameixa (fundo escuro) e em botões com texto ameixa */
-  --cor-ouro-logo: #a0700a;      /* losango do logo sobre fundo claro (elemento gráfico) */
+  --cor-destaque: var(--destaque);
+  --cor-sol: var(--escuro-destaque);   /* Lima: só sobre Grafite (fundo escuro) ou como superfície com texto Grafite */
+  --cor-ouro-logo: #46700a;            /* sem uso gráfico no logo novo; mantido para o verificador */
 
-  /* Cabeçalho (02/12/2026): degradê horizontal do ameixa (esquerda) ao roxo médio (direita), que é o mesmo roxo da fase 3 do método.
-     Texto claro em toda a largura: névoa sobre o roxo médio tem 8,3:1 (conferido em scripts/contraste.mjs). */
-  --cor-roxo-medio: #4f3f7e;
+  /* Cabeçalho: Grafite liso (a Lima fica só no símbolo do logo) */
+  --cor-roxo-medio: #2d3134;
 
   /* Faixa escura */
-  --cor-escuro: #2d1e3a;
-  --cor-escuro-2: #3a2a4a;
-  --cor-sobre-escuro: #f7f5f8;
-  --cor-sobre-escuro-suave: #cfc6da;
+  --cor-escuro: #1a1d1f;
+  --cor-escuro-2: #2d3134;
+  --cor-sobre-escuro: #eff0ec;
+  --cor-sobre-escuro-suave: #c3cacc;
 
-  /* Fases do método */
-  --fase-1: #2d1e3a;
-  --fase-2: #8a5a00;
-  --fase-3: #4f3f7e;
-  --fase-4: #36604e;
+  /* Fases do método: Grafite, Musgo, Aço e Lima 800 (todas com 4,5:1 sobre o Papel) */
+  --fase-1: #1a1d1f;
+  --fase-2: #46700a;
+  --fase-3: #5a6266;
+  --fase-4: #32560f;
 
   /* Estados */
   --cor-erro: #b42318;
-  --cor-foco: #8a5a00;
+  --cor-foco: #46700a;
 
-  /* Tipografia */
-  --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --fonte-titulo: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Tipografia: só a Instrument Sans (500 nos títulos e rótulos, 400 no texto) */
+  --fonte-texto: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fonte-titulo: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 /* ---------- Complementos do site (derivados da paleta do guia) ---------- */
 :root {
-  /* Degradê tonal das faixas escuras: do ameixa claro ao quase preto */
-  --cor-escuro-claro: #46325c;
-  --cor-escuro-fundo: #1a1024;
+  /* Degradê tonal das faixas escuras: do Grafite 900 ao Grafite 950 */
+  --cor-escuro-claro: #2d3134;
+  --cor-escuro-fundo: #1a1d1f;
 
   /* Transparências */
-  --cor-brilho: color-mix(in srgb, var(--cor-sol) 10%, transparent);
-  --cor-brilho-fim: color-mix(in srgb, var(--cor-sol) 0%, transparent);
+  --cor-brilho: transparent;      /* sem brilho Lima: uma Lima por tela */
+  --cor-brilho-fim: transparent;
   --cor-sombra: color-mix(in srgb, var(--cor-escuro-fundo) 45%, transparent);
-  /* Sombras tingidas de ameixa (v2): uma curta de contato e uma funda e suave; nunca preto puro. */
+  /* Sombras tingidas de Grafite (v2): uma curta de contato e uma funda e suave; nunca preto puro. */
   --sombra-fina: color-mix(in srgb, var(--cor-escuro-fundo) 14%, transparent);
   --sombra-funda: color-mix(in srgb, var(--cor-escuro-fundo) 38%, transparent);
   --cor-linha-escura: color-mix(in srgb, var(--cor-sobre-marca) 15%, transparent);
   --cor-estria: color-mix(in srgb, var(--cor-sobre-marca) 7%, transparent);
+
+  /* Curvas de movimento (emil-design-eng): ease-out forte para entradas, ease-in-out forte para movimento na tela */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
   /* Cantos arredondados (aprovado pelo Rafael em 01/12/2026): uma só família, sem cápsula.
      Formas BPMN, fios, barras, divisórias e traços de ícone seguem com pontas retas e não usam estes tokens. */
@@ -82,13 +114,4 @@
   --raio-cartao: 0.75rem;          /* 12 px: cartões e foto */
   --raio-destaque: 0.875rem;       /* 14 px: chamada do meio e painel do exemplo */
   --raio-formulario: 1rem;         /* 16 px: formulário */
-
-  /* Fundos BPMN (aprovado pelo Rafael em 01/12/2026): máscaras em img/marca/fundo-fluxo*.svg, pintadas pelo CSS.
-     Fundo claro: ameixa (estrutura) e ouro queimado (caminho). Fundo escuro: névoa e Sol (Sol só sobre ameixa).
-     Opacidades conferidas em scripts/contraste.mjs, no pior caso (traço sob o texto). Missão 09: só textura,
-     com a linha do fundo sempre mais fraca que qualquer borda de componente (também conferido). */
-  --bpmn-claro: 0.07;
-  --bpmn-claro-caminho: 0.14;
-  --bpmn-escuro: 0.09;
-  --bpmn-escuro-caminho: 0.09;
 }

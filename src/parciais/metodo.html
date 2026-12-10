@@ -8,6 +8,7 @@
               e, ao entrar na tela, move um cartão por vez: Mapeamento vai para Concluído, depois Desenho entra em andamento. }}
           <figure class="monitor" data-painel>
             <div class="monitor__tela" role="img" aria-label="{{t.metodo.painel.descricao}}">
+              <svg class="monitor__cursor" viewBox="0 0 14 21" aria-hidden="true" focusable="false"><path d="M1 1V17l4.600-4 3 7 2.700-1.200-3-6.800H13z"/></svg>
               <p class="monitor__barra" aria-hidden="true"><span class="monitor__pontos"></span>{{t.metodo.painel.titulo}}</p>
               <div class="kanban" aria-hidden="true">
                 <div class="kanban__coluna" data-coluna="0"><p class="kanban__titulo">{{t.metodo.painel.colunas.0}}</p><ul class="kanban__lista">
@@ -22,6 +23,7 @@
               </div>
             </div>
             <div class="monitor__pe" aria-hidden="true"></div>
+            <button type="button" class="desenho__pausa" data-pausar="{{t.topo.animacao_pausar}}" data-continuar="{{t.topo.animacao_retomar}}" hidden>{{t.topo.animacao_pausar}}</button>
           </figure>
         </div>
         <div class="linha-tempo">
